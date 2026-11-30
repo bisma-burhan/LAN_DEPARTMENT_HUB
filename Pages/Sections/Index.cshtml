@@ -1,0 +1,200 @@
+﻿@page
+@model LAN_Department_Hub.Pages.Sections.IndexModel
+
+@{
+    ViewData["Title"] = "Sections";
+}
+
+@if (TempData["DeleteSectionMessage"] != null)
+{
+    <div class="alert alert-warning mt-3">
+        @TempData["DeleteSectionMessage"]
+    </div>
+}
+
+<div class="section-page-header">
+    <div>
+        <h2>Section Management</h2>
+        <p>Create and manage class sections within academic batches.</p>
+    </div>
+</div>
+
+@if (User.IsInRole("Admin"))
+{
+    <div class="section-form-card">
+        <h4>Add New Section</h4>
+        <p class="form-description">Enter the details of the new class section.</p>
+
+        <form method="post">
+
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <div class="row g-3">
+
+
+                <div class="col-md-6">
+                    <label asp-for="SelectedProgramId">Select Program</label>
+
+                    <select asp-for="SelectedProgramId"
+                            asp-items="Model.ProgramList"
+                            class="form-select"
+                            id="programSelect">
+                        <option value="">-- Select Program --</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="NewSection.BatchId">Select Batch</label>
+
+                    <select asp-for="NewSection.BatchId"
+                            class="form-select"
+                            id="batchSelect">
+
+                        <option value="">-- Select Batch --</option>
+
+                        @foreach (var batch in Model.BatchList)
+                        {
+                            <option value="@batch.BatchId"
+                                    data-program-id="@batch.ProgramId">
+                                @batch.BatchName
+                            </option>
+                        }
+                    </select>
+                </div>
+
+
+                <div class="col-md-6">
+                    <label asp-for="NewSection.SectionName">Section Name</label>
+                    <input asp-for="NewSection.SectionName"
+                           class="form-control"
+                           placeholder="Example: A or Morning A" />
+                </div>
+
+                <div class="col-12">
+                    <div class="form-check">
+                        <input asp-for="NewSection.IsActive"
+                               class="form-check-input" />
+                        <label asp-for="NewSection.IsActive"
+                               class="form-check-label">
+                            Active Section
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary">
+                    + Save Section
+                </button>
+            </div>
+
+        </form>
+    </div>
+}
+
+<div class="section-list-header">
+    <div>
+        <h4>All Class Sections</h4>
+        <p>View all registered sections.</p>
+    </div>
+
+    <span class="section-count">
+        Total: @Model.Sections.Count
+    </span>
+</div>
+
+<div class="row g-4">
+
+    @foreach (var item in Model.Sections)
+    {
+        <div class="col-md-6 col-xl-4">
+            <div class="section-card">
+
+                <div class="section-card-top">
+                    <span class="section-icon">◫</span>
+
+                    <span class="section-status @(item.IsActive ? "active-status" : "inactive-status")">
+                        @(item.IsActive ? "Active" : "Inactive")
+                    </span>
+                </div>
+
+                <h5>Section @item.SectionName</h5>
+
+                <div class="section-details">
+                    <p>Program: <strong>@item.ProgramName</strong></p>
+                    <p>Batch: <strong>@item.BatchName</strong></p>
+                    <p>Section ID: <strong>@item.SectionId</strong></p>
+                    <p>Batch ID: <strong>@item.BatchId</strong></p>
+                </div>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <div class="mt-3 d-flex gap-2">
+                        <a asp-page="/Sections/Edit"
+                           asp-route-id="@item.SectionId"
+                           class="btn btn-sm btn-outline-primary">
+                            Edit
+                        </a>
+
+                        <a asp-page="/Sections/Delete"
+                           asp-route-id="@item.SectionId"
+                           class="btn btn-sm btn-outline-danger">
+                            Delete
+                        </a>
+                    </div>
+                }
+
+            </div>
+        </div>
+    }
+
+</div>
+
+@if (!Model.Sections.Any())
+{
+    <div class="empty-sections">
+        No sections found. Add your first class section above.
+    </div>
+}
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const programSelect = document.getElementById("programSelect");
+        const batchSelect = document.getElementById("batchSelect");
+
+        if (!programSelect || !batchSelect) {
+            return;
+        }
+
+        const allBatchOptions = Array.from(batchSelect.options)
+            .filter(option => option.value !== "");
+
+        function filterBatches() {
+
+            const selectedProgramId = programSelect.value;
+
+            batchSelect.innerHTML = "";
+
+            const defaultOption = document.createElement("option");
+            defaultOption.value = "";
+            defaultOption.text = "-- Select Batch --";
+            batchSelect.appendChild(defaultOption);
+
+            allBatchOptions.forEach(option => {
+
+                if (option.dataset.programId === selectedProgramId) {
+                    batchSelect.appendChild(option.cloneNode(true));
+                }
+
+            });
+        }
+
+        programSelect.addEventListener("change", filterBatches);
+
+        filterBatches();
+    });
+</script>
+

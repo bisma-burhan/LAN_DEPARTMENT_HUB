@@ -1,0 +1,50 @@
+﻿@page
+@model LAN_Department_Hub.Pages.StudentDashboardModel
+
+@{
+    ViewData["Title"] = "Student Dashboard";
+}
+
+<div class="container mt-5">
+
+    <h2>Student Dashboard</h2>
+
+    <p>Welcome to LAN Department Hub!</p>
+
+    <hr />
+
+    <h4>Student Controls</h4>
+
+    <div class="row mt-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-3">
+                <h5>My Attendance</h5>
+                <p>View your attendance records.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-3">
+                <h5>Quizzes</h5>
+                <p>View and attempt available quizzes.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-3">
+                <h5>Timetable</h5>
+                <p>View your class schedule.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <form method="post" asp-page="/Logout">
+        <button type="submit" class="btn btn-danger">
+            Logout
+        </button>
+    </form>
+
+</div>
+

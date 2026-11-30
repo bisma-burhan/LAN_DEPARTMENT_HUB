@@ -1,0 +1,65 @@
+﻿
+@page
+@model LAN_Department_Hub.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="dashboard-header">
+    <div>
+        <h2>Welcome to LAN Department Hub</h2>
+        <p>Manage your university's academic structure in one place.</p>
+    </div>
+</div>
+
+<div class="row g-4 mt-2">
+
+    <div class="col-md-6 col-xl-3">
+        <div class="dashboard-card">
+            <div class="dashboard-icon">▦</div>
+            <h6>Departments</h6>
+            <h2>Academic Units</h2>
+            <a asp-page="/Departments/Index">Manage Departments →</a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="dashboard-card">
+            <div class="dashboard-icon">▤</div>
+            <h6>Programs</h6>
+            <h2>Degree Programs</h2>
+            <a asp-page="/Programs/Index">Manage Programs →</a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="dashboard-card">
+            <div class="dashboard-icon">▣</div>
+            <h6>Batches</h6>
+            <h2>Academic Batches</h2>
+            <a asp-page="/Batches/Index">Manage Batches →</a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="dashboard-card">
+            <div class="dashboard-icon">◫</div>
+            <h6>Sections</h6>
+            <h2>Class Sections</h2>
+            <a asp-page="/Sections/Index">Manage Sections →</a>
+        </div>
+    </div>
+
+</div>
+
+<div class="dashboard-bottom">
+    <div>
+        <h4>Academic Hierarchy</h4>
+        <p>View the complete structure from departments to programs, batches, and sections.</p>
+        <a asp-page="/Hierarchy/Index" class="btn btn-primary">
+            Explore Academic Hierarchy
+        </a>
+    </div>
+    <div class="hierarchy-symbol">⌘</div>
+</div>

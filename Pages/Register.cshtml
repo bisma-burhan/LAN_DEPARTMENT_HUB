@@ -1,0 +1,72 @@
+﻿@page
+@model LAN_Department_Hub.Pages.RegisterModel
+
+@{
+    ViewData["Title"] = "Register User";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <h2 class="text-center mb-4">Register New User</h2>
+
+            <form method="post">
+
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label">
+                        Full Name
+                    </label>
+                    <input asp-for="FullName"
+                           class="form-control"
+                           placeholder="Enter full name" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">
+                        Email
+                    </label>
+                    <input asp-for="Email"
+                           type="email"
+                           class="form-control"
+                           placeholder="Enter email address" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">
+                        Password
+                    </label>
+                    <input asp-for="Password"
+                           type="password"
+                           class="form-control"
+                           placeholder="Enter password" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Role" class="form-label">
+                        Select Role
+                    </label>
+                    <select asp-for="Role" class="form-select">
+                        <option value="">-- Select Role --</option>
+                        <option value="Teacher">Teacher</option>
+                        <option value="Student">Student</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Register
+                </button>
+
+            </form>
+
+            @if (!string.IsNullOrEmpty(Model.Message))
+            {
+                <div class="alert alert-info mt-3">
+                    @Model.Message
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+

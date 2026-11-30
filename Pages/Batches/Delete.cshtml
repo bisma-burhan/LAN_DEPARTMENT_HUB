@@ -1,0 +1,34 @@
+﻿
+@page "{id:int}"
+@model LAN_Department_Hub.Pages.Batches.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete Batch";
+}
+
+<div class="department-page-header">
+    <div>
+        <h2>Delete Academic Batch</h2>
+        <p>Confirm before deleting this batch.</p>
+    </div>
+</div>
+
+<div class="program-form-card">
+    <h4>@Model.Batch.BatchName</h4>
+
+    <p>Are you sure you want to delete this batch?</p>
+
+    <form method="post">
+        <input type="hidden" asp-for="Batch.BatchId" />
+
+        <button type="submit" class="btn btn-danger">
+            Yes, Delete
+        </button>
+
+        <a asp-page="/Batches/Index"
+           class="btn btn-secondary ms-2">
+            Cancel
+        </a>
+    </form>
+</div>
+

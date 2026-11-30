@@ -1,0 +1,176 @@
+﻿@{
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+
+    var userName = string.IsNullOrWhiteSpace(User.Identity?.Name)
+        ? "Logged In"
+        : User.Identity.Name;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - LAN Department Hub</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/LAN_Department_Hub.styles.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">L</div>
+
+                <div>
+                    <h5>LAN HUB</h5>
+                    <small>University System</small>
+                </div>
+            </div>
+
+            <div class="sidebar-label">MAIN MENU</div>
+
+            <nav class="sidebar-nav">
+
+                <a asp-page="/Index" class="sidebar-link">
+                    <span class="nav-icon">⌂</span>
+                    Dashboard
+                </a>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <div class="sidebar-label">ACADEMIC MANAGEMENT</div>
+
+                    <a asp-page="/Departments/Index" class="sidebar-link">
+                        <span class="nav-icon">▦</span>
+                        Departments
+                    </a>
+
+                    <a asp-page="/Programs/Index" class="sidebar-link">
+                        <span class="nav-icon">▤</span>
+                        Programs
+                    </a>
+
+                    <a asp-page="/Batches/Index" class="sidebar-link">
+                        <span class="nav-icon">▣</span>
+                        Batches
+                    </a>
+
+                    <a asp-page="/Sections/Index" class="sidebar-link">
+                        <span class="nav-icon">◫</span>
+                        Sections
+                    </a>
+
+                    <a asp-page="/Hierarchy/Index" class="sidebar-link">
+                        <span class="nav-icon">⌘</span>
+                        Academic Hierarchy
+                    </a>
+                }
+
+                <div class="sidebar-label">ACCOUNT</div>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="sidebar-user">
+                        <div class="user-avatar">U</div>
+
+                        <div>
+                            <strong>@userName</strong>
+                            <small>@(User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value ?? "User")</small>
+                        </div>
+                    </div>
+
+                    <form method="post" asp-page="/Logout" class="logout-form">
+                        <button type="submit" class="sidebar-link logout-link">
+                            <span class="nav-icon">↪</span>
+                            Logout
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-page="/Login"
+                       class="sidebar-link @(currentPage == "/Login" ? "active" : "")">
+                        <span class="nav-icon">↪</span>
+                        Login
+                    </a>
+                }
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <small>LAN Department Hub</small>
+                <small>Academic Management System</small>
+                <small>© 2026</small>
+            </div>
+
+        </aside>
+
+        <!-- MAIN AREA -->
+        <div class="main-wrapper">
+
+            <!-- TOP HEADER -->
+            <header class="top-header">
+
+                <div>
+                    <h5>Academic Management</h5>
+                    <small>Manage your university operations</small>
+                </div>
+
+                <div class="header-right">
+                    <span class="system-status">
+                        <span class="status-dot"></span>
+                        System Online
+                    </span>
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="header-avatar">U</div>
+                    }
+                </div>
+
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <main class="page-content">
+
+                @RenderBody()
+
+            </main>
+
+            <!-- FOOTER -->
+            <footer class="main-footer">
+                <span>© 2026 LAN Department Hub</span>
+                <span>University Academic Management System</span>
+            </footer>
+
+        </div>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

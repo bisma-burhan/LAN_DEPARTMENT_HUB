@@ -1,0 +1,63 @@
+﻿
+@page "{id:int}"
+@model LAN_Department_Hub.Pages.Programs.EditModel
+
+@{
+    ViewData["Title"] = "Edit Program";
+}
+
+<div class="department-page-header">
+    <div>
+        <h2>Edit Program</h2>
+        <p>Update academic program information.</p>
+    </div>
+</div>
+
+<div class="program-form-card">
+    <form method="post">
+
+        <input type="hidden" asp-for="Program.ProgramId" />
+
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Program.DepartmentId">Department</label>
+            <select asp-for="Program.DepartmentId"
+                    asp-items="Model.DepartmentList"
+                    class="form-select">
+                <option value="">Select Department</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Program.ProgramName">Program Name</label>
+            <input asp-for="Program.ProgramName" class="form-control" />
+            <span asp-validation-for="Program.ProgramName"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Program.Duration">Duration (Years)</label>
+            <input asp-for="Program.Duration"
+                   type="number"
+                   class="form-control" />
+        </div>
+
+        <div class="form-check mb-4">
+            <input asp-for="Program.IsActive" class="form-check-input" />
+            <label asp-for="Program.IsActive" class="form-check-label">
+                Active Program
+            </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Save Changes
+        </button>
+
+        <a asp-page="/Programs/Index"
+           class="btn btn-secondary ms-2">
+            Cancel
+        </a>
+
+    </form>
+</div>

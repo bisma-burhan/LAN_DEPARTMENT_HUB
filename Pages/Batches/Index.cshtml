@@ -1,0 +1,148 @@
+﻿@page
+@model LAN_Department_Hub.Pages.Batches.IndexModel
+
+@{
+    ViewData["Title"] = "Batches";
+}
+@if (TempData["DeleteBatchMessage"] != null)
+{
+    <div class="alert alert-warning mt-3">
+        @TempData["DeleteBatchMessage"]
+    </div>
+}
+
+<div class="batch-page-header">
+    <div>
+        <h2>Batch Management</h2>
+        <p>Create and manage academic batches for university programs.</p>
+    </div>
+</div>
+@if (User.IsInRole("Admin"))
+{
+    <div class="batch-form-card">
+        <h4>Add New Batch</h4>
+        <p class="form-description">Enter the academic batch information below.</p>
+
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label asp-for="NewBatch.ProgramId">Select Program</label>
+                    <select asp-for="NewBatch.ProgramId"
+                    asp-items="Model.ProgramList"
+                    class="form-select">
+                        <option value="">-- Select Program --</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="NewBatch.BatchName">Batch Name</label>
+                    <input asp-for="NewBatch.BatchName"
+                    class="form-control"
+                    placeholder="Example: Fall 2026" />
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="NewBatch.StartYear">Start Year</label>
+                    <input asp-for="NewBatch.StartYear"
+                    type="number"
+                    class="form-control"
+                    placeholder="2026" />
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="NewBatch.EndYear">End Year</label>
+                    <input asp-for="NewBatch.EndYear"
+                    type="number"
+                    class="form-control"
+                    placeholder="2030" />
+                </div>
+
+                <div class="col-12">
+                    <div class="form-check">
+                        <input asp-for="NewBatch.IsActive"
+                        class="form-check-input" />
+                        <label asp-for="NewBatch.IsActive"
+                        class="form-check-label">
+                            Active Batch
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary">
+                    + Save Batch
+                </button>
+            </div>
+        </form>
+    </div>
+}
+
+<div class="batch-list-header">
+    <div>
+        <h4>All Academic Batches</h4>
+        <p>View all registered batches.</p>
+    </div>
+
+    <span class="batch-count">
+        Total: @Model.Batches.Count
+    </span>
+</div>
+
+<div class="row g-4">
+
+    @foreach (var batch in Model.Batches)
+    {
+        <div class="col-md-6 col-xl-4">
+            <div class="batch-card">
+
+                <div class="batch-card-top">
+                    <span class="batch-icon">▣</span>
+
+                    <span class="batch-status @(batch.IsActive ? "active-status" : "inactive-status")">
+                        @(batch.IsActive ? "Active" : "Inactive")
+                    </span>
+                </div>
+
+                <h5>@batch.BatchName</h5>
+
+                <div class="batch-details">
+                    <p>Batch ID: <strong>@batch.BatchId</strong></p>
+                    <p>Program: <strong>@batch.ProgramName</strong></p>
+                    <p>Program ID: <strong>@batch.ProgramId</strong></p>
+                    <p>Start Year: <strong>@(batch.StartYear?.ToString() ?? "Not specified")</strong></p>
+                    <p>End Year: <strong>@(batch.EndYear?.ToString() ?? "Not specified")</strong></p>
+                </div>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <div class="mt-3 d-flex gap-2">
+                        <a asp-page="/Batches/Edit"
+                           asp-route-id="@batch.BatchId"
+                           class="btn btn-sm btn-outline-primary">
+                            Edit
+                        </a>
+
+                        <a asp-page="/Batches/Delete"
+                           asp-route-id="@batch.BatchId"
+                           class="btn btn-sm btn-outline-danger">
+                            Delete
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+</div>
+
+@if (!Model.Batches.Any())
+{
+    <div class="empty-batches">
+        No batches found. Add your first academic batch above.
+    </div>
+}

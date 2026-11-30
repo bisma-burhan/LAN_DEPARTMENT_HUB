@@ -1,0 +1,1299 @@
+
+/* =================================
+   DEPARTMENT COLOR IDENTITIES
+================================= */
+
+/* Software Engineering - Light Green */
+.department-software {
+    --dept-bg: #E5F4E9;
+    --dept-primary: #397B50;
+    --dept-accent: #75B98A;
+}
+
+/* Data Science - Light Blue */
+.department-data {
+    --dept-bg: #E5EFFC;
+    --dept-primary: #356CA9;
+    --dept-accent: #78A9E0;
+}
+
+/* Applied Computing - Light Purple */
+.department-applied {
+    --dept-bg: #EEE8FA;
+    --dept-primary: #7454A5;
+    --dept-accent: #A58BD0;
+}
+
+/* Business Data Analytics - Light Pink */
+.department-business {
+    --dept-bg: #FCE8EF;
+    --dept-primary: #A84F73;
+    --dept-accent: #E69AB5;
+}
+
+/* Reusable department card */
+.department-card {
+    background: var(--dept-bg);
+    border: 1px solid var(--dept-accent);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+    .department-card h3,
+    .department-card h4 {
+        color: var(--dept-primary);
+    }
+
+    .department-card .btn-primary {
+        background: var(--dept-primary);
+        border-color: var(--dept-primary);
+    }
+
+        .department-card .btn-primary:hover {
+            opacity: 0.88;
+        }
+
+/* =====================================
+   PROFESSIONAL UNIVERSITY MAIN LAYOUT
+===================================== */
+
+body {
+    background: #F8F9FC;
+    margin: 0;
+}
+
+/* Main layout */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: #FFFFFF;
+    border-right: 1px solid #EAE6F0;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 16px;
+    min-height: 100vh;
+}
+
+/* Brand */
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 30px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    background: #8064A8;
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.sidebar-brand h5 {
+    margin: 0;
+    color: #624783;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.sidebar-brand small {
+    color: #92879E;
+    font-size: 11px;
+}
+
+/* Sidebar headings */
+
+.sidebar-label {
+    color: #A39AAA;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    padding: 16px 10px 9px;
+}
+
+/* Navigation links */
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 13px;
+    border-radius: 10px;
+    color: #62596F;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+    .sidebar-link:hover {
+        background: #F0EBF8;
+        color: #74569B;
+        transform: translateX(3px);
+    }
+
+.nav-icon {
+    width: 23px;
+    font-size: 19px;
+    text-align: center;
+    color: #8064A8;
+}
+
+/* User information */
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: #F6F2FA;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 8px;
+}
+
+.user-avatar,
+.header-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #8064A8;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.sidebar-user strong {
+    display: block;
+    font-size: 13px;
+    color: #493B5C;
+}
+
+.sidebar-user small {
+    color: #9489A0;
+    font-size: 11px;
+}
+
+/* Sidebar footer */
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px 8px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #A39AAA;
+    font-size: 11px;
+}
+
+/* Main wrapper */
+
+.main-wrapper {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top header */
+
+.top-header {
+    height: 82px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #EAE6F0;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+    .top-header h5 {
+        margin: 0;
+        color: #493B5C;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .top-header small {
+        color: #93899D;
+        font-size: 12px;
+    }
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.system-status {
+    color: #438A69;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #54B987;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+/* Page content */
+
+.page-content {
+    flex: 1;
+    padding: 30px;
+    background: #F8F9FC;
+}
+
+/* Footer */
+
+.main-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 17px 30px;
+    background: white;
+    border-top: 1px solid #EAE6F0;
+    color: #9A92A3;
+    font-size: 11px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .top-header {
+        padding: 15px;
+    }
+
+    .page-content {
+        padding: 18px;
+    }
+
+    .main-footer {
+        padding: 15px;
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+/* DASHBOARD DESIGN */
+
+.dashboard-header {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid #EAE6F0;
+    margin-bottom: 25px;
+}
+
+    .dashboard-header h2 {
+        color: #624783;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .dashboard-header p {
+        color: #91879C;
+        margin: 0;
+    }
+
+.dashboard-card {
+    background: white;
+    border: 1px solid #EAE6F0;
+    border-radius: 16px;
+    padding: 23px;
+    height: 100%;
+    transition: 0.25s ease;
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(83,59,115,0.10);
+    }
+
+.dashboard-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: #EEE8F7;
+    color: #8064A8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.dashboard-card h6 {
+    color: #93899D;
+    font-size: 13px;
+}
+
+.dashboard-card h2 {
+    color: #493B5C;
+    font-size: 19px;
+    margin: 12px 0 20px;
+}
+
+.dashboard-card a {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dashboard-bottom {
+    margin-top: 28px;
+    padding: 28px;
+    background: white;
+    border: 1px solid #EAE6F0;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .dashboard-bottom p {
+        color: #91879C;
+    }
+
+.hierarchy-symbol {
+    font-size: 65px;
+    color: #B7A4D0;
+}
+
+@media(max-width:768px) {
+    .dashboard-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
+
+/* DEPARTMENT MANAGEMENT PAGE */
+
+.department-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 25px;
+    border: 1px solid #EAE6F0;
+    border-radius: 16px;
+}
+
+    .department-page-header h2 {
+        margin-bottom: 7px;
+    }
+
+    .department-page-header p {
+        color: #93899D;
+        margin: 0;
+    }
+
+.department-card {
+    min-height: 220px;
+    transition: 0.25s ease;
+}
+
+    .department-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(83,59,115,0.10);
+    }
+
+.department-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.department-symbol {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: var(--dept-primary);
+}
+
+.department-status {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.75);
+}
+
+.active-status {
+    color: #328052;
+}
+
+.inactive-status {
+    color: #B34E60;
+}
+
+.department-card h4 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.department-card p {
+    color: #756D7D;
+    font-size: 13px;
+    min-height: 38px;
+}
+
+.department-card-footer {
+    border-top: 1px solid var(--dept-accent);
+    padding-top: 13px;
+    margin-top: 18px;
+    color: var(--dept-primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.empty-departments {
+    background: white;
+    border: 1px dashed #CFC3DD;
+    border-radius: 14px;
+    padding: 35px;
+    text-align: center;
+    color: #82778F;
+}
+
+@media(max-width:768px) {
+    .department-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* PROGRAM MANAGEMENT DESIGN */
+
+.program-page-header {
+    background: white;
+    border: 1px solid #EAE6F0;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+    .program-page-header h2 {
+        margin-bottom: 7px;
+    }
+
+    .program-page-header p,
+    .form-description,
+    .program-list-header p {
+        color: #93899D;
+        margin-bottom: 0;
+    }
+
+.program-form-card {
+    background: white;
+    border: 1px solid #EAE6F0;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+    .program-form-card h4,
+    .program-list-header h4 {
+        color: #624783;
+        font-weight: 700;
+    }
+
+    .program-form-card .form-description {
+        margin-bottom: 22px;
+    }
+
+.program-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.program-count {
+    background: #EEE8F7;
+    color: #74569B;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.program-card {
+    background: white;
+    border: 1px solid #EAE6F0;
+    border-radius: 16px;
+    padding: 22px;
+    height: 100%;
+    transition: 0.25s ease;
+}
+
+    .program-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(83,59,115,0.09);
+    }
+
+.program-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.program-icon {
+    width: 43px;
+    height: 43px;
+    background: #EEE8F7;
+    color: #8064A8;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.program-card h5 {
+    color: #493B5C;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.program-details {
+    border-top: 1px solid #EEE8F7;
+    padding-top: 13px;
+}
+
+    .program-details p {
+        color: #82778F;
+        font-size: 13px;
+        margin-bottom: 9px;
+    }
+
+    .program-details strong {
+        color: #493B5C;
+    }
+
+.empty-programs {
+    background: white;
+    border: 1px dashed #CFC3DD;
+    border-radius: 14px;
+    padding: 30px;
+    text-align: center;
+    color: #82778F;
+}
+
+@media(max-width:768px) {
+    .program-list-header {
+        align-items: flex-start;
+        gap: 12px;
+        flex-direction: column;
+    }
+}
+
+/* BATCH MANAGEMENT DESIGN */
+
+.batch-page-header,
+.batch-form-card {
+    background: white;
+    border: 1px solid #EAE6F0;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.batch-page-header {
+    margin-bottom: 22px;
+}
+
+    .batch-page-header h2 {
+        margin-bottom: 7px;
+    }
+
+    .batch-page-header p,
+    .batch-form-card .form-description,
+    .batch-list-header p {
+        color: #93899D;
+        margin-bottom: 0;
+    }
+
+.batch-form-card {
+    margin-bottom: 30px;
+}
+
+    .batch-form-card h4,
+    .batch-list-header h4 {
+        color: #624783;
+        font-weight: 700;
+    }
+
+    .batch-form-card .form-description {
+        margin-bottom: 22px;
+    }
+
+.batch-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.batch-count {
+    background: #EEE8F7;
+    color: #74569B;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.batch-card {
+    background: white;
+    border: 1px solid #EAE6F0;
+    border-radius: 16px;
+    padding: 22px;
+    height: 100%;
+    transition: 0.25s ease;
+}
+
+    .batch-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(83,59,115,0.09);
+    }
+
+.batch-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.batch-icon {
+    width: 43px;
+    height: 43px;
+    background: #EEE8F7;
+    color: #8064A8;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.batch-card h5 {
+    color: #493B5C;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.batch-details {
+    border-top: 1px solid #EEE8F7;
+    padding-top: 13px;
+}
+
+    .batch-details p {
+        color: #82778F;
+        font-size: 13px;
+        margin-bottom: 9px;
+    }
+
+    .batch-details strong {
+        color: #493B5C;
+    }
+
+.empty-batches {
+    background: white;
+    border: 1px dashed #CFC3DD;
+    border-radius: 14px;
+    padding: 30px;
+    text-align: center;
+    color: #82778F;
+}
+
+@media(max-width:768px) {
+    .batch-list-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+
+/* SECTION MANAGEMENT DESIGN */
+
+.section-page-header,
+.section-form-card {
+    background: white;
+    border: 1px solid #EAE6F0;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.section-page-header {
+    margin-bottom: 22px;
+}
+
+    .section-page-header h2 {
+        margin-bottom: 7px;
+    }
+
+    .section-page-header p,
+    .section-form-card .form-description,
+    .section-list-header p {
+        color: #93899D;
+        margin-bottom: 0;
+    }
+
+.section-form-card {
+    margin-bottom: 30px;
+}
+
+    .section-form-card h4,
+    .section-list-header h4 {
+        color: #624783;
+        font-weight: 700;
+    }
+
+    .section-form-card .form-description {
+        margin-bottom: 22px;
+    }
+
+.section-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-count {
+    background: #EEE8F7;
+    color: #74569B;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.section-card {
+    background: white;
+    border: 1px solid #EAE6F0;
+    border-radius: 16px;
+    padding: 22px;
+    height: 100%;
+    transition: 0.25s ease;
+}
+
+    .section-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(83,59,115,0.09);
+    }
+
+.section-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-icon {
+    width: 43px;
+    height: 43px;
+    background: #EEE8F7;
+    color: #8064A8;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.section-card h5 {
+    color: #493B5C;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.section-details {
+    border-top: 1px solid #EEE8F7;
+    padding-top: 13px;
+}
+
+    .section-details p {
+        color: #82778F;
+        font-size: 13px;
+        margin-bottom: 9px;
+    }
+
+    .section-details strong {
+        color: #493B5C;
+    }
+
+.empty-sections {
+    background: white;
+    border: 1px dashed #CFC3DD;
+    border-radius: 14px;
+    padding: 30px;
+    text-align: center;
+    color: #82778F;
+}
+
+@media(max-width:768px) {
+    .section-list-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+
+/* ACADEMIC HIERARCHY DESIGN */
+
+.hierarchy-page-header {
+    background: white;
+    padding: 25px;
+    border: 1px solid #EAE6F0;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+    .hierarchy-page-header h2 {
+        margin-bottom: 7px;
+    }
+
+    .hierarchy-page-header p {
+        color: #93899D;
+        margin: 0;
+    }
+
+.hierarchy-intro {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: white;
+    border: 1px solid #EAE6F0;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.hierarchy-intro-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: #EEE8F7;
+    color: #8064A8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+}
+
+.hierarchy-intro h5 {
+    margin: 0 0 5px;
+    color: #493B5C;
+}
+
+.hierarchy-intro p {
+    margin: 0;
+    color: #93899D;
+    font-size: 13px;
+}
+
+.hierarchy-department {
+    background: white;
+    border: 1px solid var(--dept-accent);
+    border-radius: 17px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.hierarchy-department-header {
+    background: var(--dept-bg);
+    border-bottom: 1px solid var(--dept-accent);
+    padding: 22px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .hierarchy-department-header h4 {
+        color: var(--dept-primary);
+        font-weight: 700;
+        margin: 5px 0;
+    }
+
+    .hierarchy-department-header p {
+        color: #756D7D;
+        margin: 0;
+        font-size: 13px;
+    }
+
+.hierarchy-level-label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.1px;
+    color: var(--dept-primary);
+    font-weight: 750;
+    margin-bottom: 5px;
+}
+
+.hierarchy-main-icon {
+    font-size: 34px;
+    color: var(--dept-primary);
+}
+
+.hierarchy-department-body {
+    padding: 22px;
+}
+
+.hierarchy-program {
+    border-left: 3px solid var(--dept-accent);
+    padding-left: 18px;
+    margin-bottom: 22px;
+}
+
+    .hierarchy-program:last-child {
+        margin-bottom: 0;
+    }
+
+.hierarchy-program-heading,
+.hierarchy-batch-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hierarchy-node-icon {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--dept-bg);
+    color: var(--dept-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.hierarchy-program-heading h5 {
+    color: #493B5C;
+    font-weight: 700;
+    margin: 0 0 4px;
+}
+
+.hierarchy-program-heading small,
+.hierarchy-batch-heading small {
+    display: block;
+    color: #93899D;
+    font-size: 12px;
+}
+
+.hierarchy-batches {
+    margin: 15px 0 0 18px;
+    padding-left: 18px;
+    border-left: 2px dashed var(--dept-accent);
+}
+
+.hierarchy-batch {
+    background: #FBFAFD;
+    border: 1px solid #EEE8F4;
+    border-radius: 13px;
+    padding: 17px;
+    margin-bottom: 13px;
+}
+
+.hierarchy-batch-heading {
+    margin-bottom: 14px;
+}
+
+    .hierarchy-batch-heading strong {
+        color: #493B5C;
+        font-size: 14px;
+    }
+
+.hierarchy-sections {
+    border-top: 1px solid #EEE8F4;
+    padding-top: 12px;
+    margin-left: 49px;
+}
+
+.section-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.section-chip {
+    background: var(--dept-bg);
+    border: 1px solid var(--dept-accent);
+    color: var(--dept-primary);
+    border-radius: 8px;
+    padding: 6px 13px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.no-sections,
+.hierarchy-empty {
+    color: #9A92A3;
+    font-size: 12px;
+}
+
+.hierarchy-empty {
+    margin: 12px 0 0;
+}
+
+.hierarchy-empty-main {
+    background: white;
+    padding: 35px;
+    text-align: center;
+    border: 1px dashed #CFC3DD;
+    border-radius: 14px;
+    color: #82778F;
+}
+
+@media(max-width:768px) {
+    .hierarchy-department-header {
+        padding: 18px;
+    }
+
+    .hierarchy-department-body {
+        padding: 15px;
+    }
+
+    .hierarchy-batches {
+        margin-left: 5px;
+        padding-left: 12px;
+    }
+
+    .hierarchy-sections {
+        margin-left: 0;
+    }
+}
+
+/* LOGIN PAGE DESIGN */
+
+.login-page {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    border: 1px solid #EAE6F0;
+    border-radius: 20px;
+    padding: 38px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(83,59,115,0.08);
+}
+
+.login-brand-icon {
+    width: 60px;
+    height: 60px;
+    background: #8064A8;
+    color: white;
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 750;
+    margin: 0 auto 18px;
+}
+
+.login-card h2 {
+    color: #624783;
+    font-weight: 750;
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.login-subtitle {
+    color: #93899D;
+    font-size: 12px;
+}
+
+.login-divider {
+    height: 1px;
+    background: #EEE8F7;
+    margin: 25px 0;
+}
+
+.login-card h4 {
+    color: #493B5C;
+    font-weight: 700;
+}
+
+.login-instruction {
+    color: #93899D;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.login-card form {
+    text-align: left;
+}
+
+.login-input {
+    padding: 12px 14px;
+    background: #FCFBFE;
+}
+
+.login-button {
+    width: 100%;
+    padding: 12px;
+    font-weight: 650;
+    margin-top: 5px;
+}
+
+.login-footer {
+    border-top: 1px solid #EEE8F7;
+    margin-top: 28px;
+    padding-top: 18px;
+    color: #A39AAA;
+    font-size: 11px;
+}
+
+@media(max-width:480px) {
+    .login-card {
+        padding: 25px 20px;
+    }
+}
+
+/* SIDEBAR ACTIVE LINK */
+
+.sidebar-link {
+    transition: all 0.2s ease;
+}
+
+    .sidebar-link.active {
+        background: #EEE8F7;
+        color: #624783 !important;
+        font-weight: 700;
+        border-left: 4px solid #8064A8;
+        padding-left: 16px;
+    }
+
+        .sidebar-link.active .nav-icon {
+            color: #624783;
+        }
+
+    .sidebar-link:hover {
+        background: #F5F1FA;
+        color: #624783 !important;
+    }
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 12px;
+    margin: 10px 8px;
+    background: #F8F6FC;
+    border: 1px solid #EEE8F7;
+    border-radius: 12px;
+}
+
+    .sidebar-user strong {
+        display: block;
+        color: #493B5C;
+        font-size: 13px;
+        max-width: 150px;
+        overflow-wrap: anywhere;
+    }
+
+    .sidebar-user small {
+        display: block;
+        color: #93899D;
+        font-size: 11px;
+    }
+
+.header-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #EEE8F7;
+    color: #624783;
+    font-weight: 700;
+}
+
+/* LOGOUT BUTTON */
+
+.logout-form {
+    margin: 5px 8px;
+}
+
+.logout-link {
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+    .logout-link:hover {
+        background: #FCECEF;
+        color: #B34E60 !important;
+    }
+
+
+
+
+
+
+
+
+

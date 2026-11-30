@@ -1,0 +1,69 @@
+﻿
+@page "{id:int}"
+@model LAN_Department_Hub.Pages.Batches.EditModel
+
+@{
+    ViewData["Title"] = "Edit Batch";
+}
+
+<div class="department-page-header">
+    <div>
+        <h2>Edit Academic Batch</h2>
+        <p>Update batch information.</p>
+    </div>
+</div>
+
+<div class="program-form-card">
+    <form method="post">
+
+        <input type="hidden" asp-for="Batch.BatchId" />
+
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Batch.ProgramId">Program</label>
+            <select asp-for="Batch.ProgramId"
+                    asp-items="Model.ProgramList"
+                    class="form-select">
+                <option value="">Select Program</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Batch.BatchName">Batch Name</label>
+            <input asp-for="Batch.BatchName" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Batch.StartYear">Start Year</label>
+            <input asp-for="Batch.StartYear"
+                   type="number"
+                   class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Batch.EndYear">End Year</label>
+            <input asp-for="Batch.EndYear"
+                   type="number"
+                   class="form-control" />
+        </div>
+
+        <div class="form-check mb-4">
+            <input asp-for="Batch.IsActive" class="form-check-input" />
+            <label asp-for="Batch.IsActive" class="form-check-label">
+                Active Batch
+            </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Save Changes
+        </button>
+
+        <a asp-page="/Batches/Index"
+           class="btn btn-secondary ms-2">
+            Cancel
+        </a>
+
+    </form>
+</div>
+

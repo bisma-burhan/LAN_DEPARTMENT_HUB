@@ -1,0 +1,126 @@
+﻿@page
+@model LAN_Department_Hub.Pages.Hierarchy.IndexModel
+
+@{
+    ViewData["Title"] = "Academic Hierarchy";
+}
+
+<div class="hierarchy-page-header">
+    <div>
+        <h2>Academic Hierarchy</h2>
+        <p>Explore the complete university academic structure.</p>
+    </div>
+</div>
+
+<div class="hierarchy-intro">
+    <div class="hierarchy-intro-icon">⌘</div>
+    <div>
+        <h5>University Academic Structure</h5>
+        <p>Departments contain degree programs, programs contain batches, and batches contain sections.</p>
+    </div>
+</div>
+
+@foreach (var dept in Model.Departments)
+{
+    var departmentClass = dept.DepartmentName.Contains("Software", StringComparison.OrdinalIgnoreCase)
+        ? "department-software"
+        : dept.DepartmentName.Contains("Data Science", StringComparison.OrdinalIgnoreCase)
+            ? "department-data"
+            : dept.DepartmentName.Contains("Applied", StringComparison.OrdinalIgnoreCase)
+                ? "department-applied"
+                : "department-business";
+
+    <div class="hierarchy-department @departmentClass">
+
+        <div class="hierarchy-department-header">
+            <div>
+                <span class="hierarchy-level-label">DEPARTMENT</span>
+                <h4>@dept.DepartmentName</h4>
+                <p>@dept.Description</p>
+            </div>
+
+            <span class="hierarchy-main-icon">▦</span>
+        </div>
+
+        <div class="hierarchy-department-body">
+
+            @foreach (var program in Model.Programs
+                .Where(p => p.DepartmentId == dept.DepartmentId))
+            {
+                <div class="hierarchy-program">
+
+                    <div class="hierarchy-program-heading">
+                        <span class="hierarchy-node-icon">▤</span>
+                        <div>
+                            <span class="hierarchy-level-label">PROGRAM</span>
+                            <h5>@program.ProgramName</h5>
+                            <small>Duration: @(program.Duration?.ToString() ?? "Not specified") Years</small>
+                        </div>
+                    </div>
+
+                    <div class="hierarchy-batches">
+
+                        @foreach (var batch in Model.Batches
+                            .Where(b => b.ProgramId == program.ProgramId))
+                        {
+                            <div class="hierarchy-batch">
+
+                                <div class="hierarchy-batch-heading">
+                                    <span class="hierarchy-node-icon">▣</span>
+                                    <div>
+                                        <span class="hierarchy-level-label">BATCH</span>
+                                        <strong>@batch.BatchName</strong>
+                                        <small>
+                                            @(batch.StartYear?.ToString() ?? "—")
+                                            -
+                                            @(batch.EndYear?.ToString() ?? "—")
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <div class="hierarchy-sections">
+                                    <span class="hierarchy-level-label">SECTIONS</span>
+
+                                    <div class="section-chips">
+                                        @foreach (var item in Model.Sections
+                                            .Where(s => s.BatchId == batch.BatchId))
+                                        {
+                                            <span class="section-chip">
+                                                @item.SectionName
+                                            </span>
+                                        }
+
+                                        @if (!Model.Sections.Any(s => s.BatchId == batch.BatchId))
+                                        {
+                                            <span class="no-sections">No sections added</span>
+                                        }
+                                    </div>
+                                </div>
+
+                            </div>
+                        }
+
+                        @if (!Model.Batches.Any(b => b.ProgramId == program.ProgramId))
+                        {
+                            <p class="hierarchy-empty">No batches added to this program.</p>
+                        }
+
+                    </div>
+                </div>
+            }
+
+            @if (!Model.Programs.Any(p => p.DepartmentId == dept.DepartmentId))
+            {
+                <p class="hierarchy-empty">No programs added to this department.</p>
+            }
+
+        </div>
+    </div>
+}
+
+@if (!Model.Departments.Any())
+{
+    <div class="hierarchy-empty-main">
+        No departments found. Add departments to view the academic hierarchy.
+    </div>
+}
