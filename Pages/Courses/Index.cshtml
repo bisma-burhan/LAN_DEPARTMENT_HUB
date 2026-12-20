@@ -1,0 +1,317 @@
+﻿@page
+@model LAN_Department_Hub.Pages.Courses.IndexModel
+
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<style>
+    .courses-page {
+        max-width: 1250px;
+        margin: 0 auto;
+    }
+
+    .courses-header {
+        background: linear-gradient(135deg, #42B99B, #A9DDB7);
+        color: #24483E;
+        padding: 28px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+        .courses-header h2 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .courses-header p {
+            margin: 0;
+        }
+
+    .btn-add-course {
+        background: #FFFFFF;
+        color: #258765;
+        border: 1px solid #D9EEE5;
+        border-radius: 9px;
+        padding: 11px 20px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+        .btn-add-course:hover {
+            background: #EAF7EF;
+            color: #24483E;
+        }
+
+    .courses-card {
+        background: #FFFFFF;
+        border: 1px solid #D9EEE5;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(36, 72, 62, 0.06);
+    }
+
+    .courses-card-header {
+        background: #EAF7EF;
+        color: #24483E;
+        padding: 18px 22px;
+        font-weight: 700;
+        border-bottom: 1px solid #D9EEE5;
+    }
+
+    .courses-table {
+        margin-bottom: 0;
+    }
+
+        .courses-table thead th {
+            background: #F5FBF7;
+            color: #24483E;
+            font-weight: 700;
+            padding: 15px;
+            white-space: nowrap;
+            border-bottom: 2px solid #D9EEE5;
+        }
+
+        .courses-table tbody td {
+            padding: 14px 15px;
+            vertical-align: middle;
+            color: #526B60;
+        }
+
+        .courses-table tbody tr:hover {
+            background: #F5FBF7;
+        }
+
+    .course-code {
+        background: #EAF7EF;
+        color: #258765;
+        padding: 6px 10px;
+        border-radius: 7px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .course-name {
+        color: #24483E;
+        font-weight: 600;
+    }
+
+    .status-active {
+        background: #EAF7EF;
+        color: #258765;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 12px;
+    }
+
+    .status-inactive {
+        background: #F1F2F1;
+        color: #68736D;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 12px;
+    }
+
+    .btn-edit-course {
+        background: #EAF7EF;
+        color: #258765;
+        border: 1px solid #D9EEE5;
+        border-radius: 7px;
+        padding: 6px 12px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .btn-edit-course:hover {
+            background: #D9EEE5;
+            color: #24483E;
+        }
+
+    .btn-delete-course {
+        background: #FFF1EF;
+        color: #C45B52;
+        border: 1px solid #F4D8D4;
+        border-radius: 7px;
+        padding: 6px 12px;
+        font-weight: 600;
+    }
+
+        .btn-delete-course:hover {
+            background: #FCE2DE;
+            color: #A83D35;
+        }
+
+    .message-success {
+        background: #EAF7EF;
+        color: #24483E;
+        border: 1px solid #A9DDB7;
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 18px;
+    }
+
+    .message-error {
+        background: #FFF1EF;
+        color: #A83D35;
+        border: 1px solid #F4D8D4;
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 18px;
+    }
+
+    .empty-courses {
+        text-align: center;
+        padding: 35px;
+        color: #71847B;
+    }
+</style>
+
+<div class="courses-page">
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="message-success">
+            <strong>Success:</strong> @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="message-error">
+            <strong>Notice:</strong> @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="courses-header">
+
+        <div>
+            <h2>Course Management</h2>
+            <p>View and manage available courses.</p>
+        </div>
+
+        <a asp-page="Create" class="btn-add-course">
+            + Add Course
+        </a>
+
+    </div>
+
+    <div class="courses-card">
+
+        <div class="courses-card-header">
+            All Available Courses
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table courses-table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Course Name</th>
+                        <th>Program ID</th>
+                        <th>Credit Hours</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Courses != null && Model.Courses.Any())
+                    {
+                        @foreach (var course in Model.Courses)
+                        {
+                            <tr>
+
+                                <td>
+                                    <span class="course-code">
+                                        @course.CourseCode
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="course-name">
+                                        @course.CourseName
+                                    </span>
+                                </td>
+
+                                <td>@course.ProgramId</td>
+
+                                <td>@course.CreditHours</td>
+
+                                <td>
+                                    @(string.IsNullOrWhiteSpace(course.Description)
+                                        ? "No description"
+                                        : course.Description)
+                                </td>
+
+                                <td>
+                                    @if (course.IsActive)
+                                    {
+                                        <span class="status-active">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-inactive">Inactive</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <div class="d-flex gap-2">
+
+                                        <a asp-page="Edit"
+                                           asp-route-id="@course.CourseId"
+                                           class="btn-edit-course">
+                                            Edit
+                                        </a>
+
+                                        <form method="post"
+                                              asp-page-handler="Delete"
+                                              asp-route-id="@course.CourseId"
+                                              style="display:inline;">
+
+                                            <button type="submit"
+                                                    class="btn-delete-course"
+                                                    onclick="return confirm('Are you sure you want to delete this course?');">
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7">
+                                <div class="empty-courses">
+                                    <h5>No Courses Found</h5>
+                                    <p class="mb-0">
+                                        Add your first course to get started.
+                                    </p>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>

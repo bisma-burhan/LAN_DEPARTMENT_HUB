@@ -1,10 +1,19 @@
-using Microsoft.AspNetCore.Authentication.Cookies;
-using LAN_Department_Hub.Services;
+
 using LAN_Department_Hub.DATA;
+using LAN_Department_Hub.Services;
+using LAN_Department_Hub.SERVICES;
+using Microsoft.AspNetCore.Authentication.Cookies;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// ==========================================
+// 1. RAZOR PAGES
+// ==========================================
 builder.Services.AddRazorPages();
+
+// ==========================================
+// 2. AUTHENTICATION
+// ==========================================
 builder.Services.AddAuthentication(
     CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
@@ -14,21 +23,70 @@ builder.Services.AddAuthentication(
         options.ExpireTimeSpan = TimeSpan.FromHours(2);
         options.SlidingExpiration = true;
     });
+
+// ==========================================
+// 3. DATABASE CONNECTION
+// ==========================================
 builder.Services.AddScoped<DatabaseConnection>();
+
+// ==========================================
+// 4. USER MANAGEMENT
+// ==========================================
 builder.Services.AddScoped<UserService>();
-// Module 2: Department Hierarchy
+
+// ==========================================
+// 5. DEPARTMENT HIERARCHY
+// ==========================================
 builder.Services.AddScoped<DepartmentRepository>();
 builder.Services.AddScoped<ProgramRepository>();
 builder.Services.AddScoped<BatchRepository>();
 builder.Services.AddScoped<SectionRepository>();
 
+// ==========================================
+// 6. STUDENT, COURSE AND ENROLLMENT
+// ==========================================
+builder.Services.AddScoped<StudentRepository>();
+builder.Services.AddScoped<CourseRepository>();
+builder.Services.AddScoped<EnrollmentRepository>();
+
+builder.Services.AddScoped<StudentService>();
+builder.Services.AddScoped<CourseService>();
+builder.Services.AddScoped<EnrollmentService>();
+
+// ==========================================
+// 7. TEACHER MANAGEMENT
+// ==========================================
+builder.Services.AddScoped<TeacherRepository>();
+builder.Services.AddScoped<TeacherService>();
+
+builder.Services.AddScoped<TeacherCourseRepository>();
+builder.Services.AddScoped<TeacherCourseService>();
+
+// ==========================================
+// 8. BATCH COURSE MANAGEMENT
+// ==========================================
+builder.Services.AddScoped<BatchCourseRepository>();
+builder.Services.AddScoped<BatchCourseService>();
+
+// ==========================================
+// 9. ASSIGNMENTS, LAB TASKS AND GRADING
+// ==========================================
+builder.Services.AddScoped<AssignmentRepository>();
+builder.Services.AddScoped<LabTaskRepository>();
+builder.Services.AddScoped<SubmissionRepository>();
+builder.Services.AddScoped<GradeRepository>();
+
+// ==========================================
+// 10. BUILD APPLICATION
+// ==========================================
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// ==========================================
+// 11. HTTP REQUEST PIPELINE
+// ==========================================
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -41,6 +99,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
 app.MapRazorPages()
    .WithStaticAssets();
 

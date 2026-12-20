@@ -5,12 +5,100 @@
     ViewData["Title"] = "Access Denied";
 }
 
-<div class="container mt-5 text-center">
-    <h2 class="text-danger">Access Denied!</h2>
+<style>
+    .access-denied-page {
+        min-height: 65vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 15px;
+    }
 
-    <p>You are not authorized to access this page.</p>
+    .access-denied-card {
+        width: 100%;
+        max-width: 600px;
+        background: #FFFFFF;
+        border: 1px solid #D9EEE5;
+        border-radius: 20px;
+        padding: 45px 30px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(36, 72, 62, 0.08);
+    }
 
-    <a href="/Index" class="btn btn-primary">
-        Go to Home
-    </a>
+    .access-denied-icon {
+        width: 85px;
+        height: 85px;
+        border-radius: 50%;
+        background: #EAF7EF;
+        color: #42B99B;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        margin: 0 auto 22px;
+    }
+
+    .access-denied-card h2 {
+        color: #24483E;
+        font-weight: 700;
+        margin-bottom: 14px;
+    }
+
+    .access-denied-card p {
+        color: #71847D;
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 28px;
+    }
+
+    .access-home-btn {
+        display: inline-block;
+        background: #42B99B;
+        color: #FFFFFF;
+        text-decoration: none;
+        padding: 12px 28px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: 0.2s ease;
+    }
+
+        .access-home-btn:hover {
+            background: #319F83;
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+    .access-denied-note {
+        margin-top: 22px;
+        font-size: 13px;
+        color: #91A39A;
+    }
+</style>
+
+<div class="access-denied-page">
+
+    <div class="access-denied-card">
+
+        <div class="access-denied-icon">
+            🔒
+        </div>
+
+        <h2>Access Denied!</h2>
+
+        <p>
+            Sorry, you are not authorized to access this page.
+            Please make sure you are logged in with an account
+            that has the required permissions.
+        </p>
+
+        <a href="/Index" class="access-home-btn">
+            ← Go to Home
+        </a>
+
+        <div class="access-denied-note">
+            LAN Department Hub · Academic Management System
+        </div>
+
+    </div>
+
 </div>

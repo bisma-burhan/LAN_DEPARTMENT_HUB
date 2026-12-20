@@ -1,0 +1,320 @@
+﻿@page
+@model LAN_Department_Hub.Pages.StudentTasks.MySubmissionsModel
+
+@{
+    ViewData["Title"] = "My Submissions";
+}
+
+<style>
+    .submission-page {
+        padding: 10px 0 30px;
+    }
+
+    .submission-header {
+        background: linear-gradient(135deg, #eaf7ef, #d9eee5);
+        border: 1px solid #d1e9dc;
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 24px;
+    }
+
+        .submission-header h2 {
+            color: #24483e;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .submission-header p {
+            color: #60766d;
+            margin-bottom: 0;
+        }
+
+    .submission-count {
+        background: #fff;
+        color: #299b7e;
+        border: 1px solid #cde7da;
+        padding: 9px 15px;
+        border-radius: 30px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .submission-card {
+        background: #fff;
+        border: 1px solid #dcece3;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(36, 72, 62, 0.06);
+    }
+
+    .submission-card-header {
+        background: #42b99b;
+        color: #fff;
+        padding: 16px 20px;
+        font-weight: 600;
+        font-size: 17px;
+    }
+
+    .submission-table {
+        margin-bottom: 0;
+    }
+
+        .submission-table thead th {
+            background: #eaf7ef;
+            color: #24483e;
+            font-weight: 700;
+            font-size: 13px;
+            white-space: nowrap;
+            border-bottom: 2px solid #cde7da;
+            padding: 14px 12px;
+        }
+
+        .submission-table tbody td {
+            color: #405b52;
+            padding: 14px 12px;
+            vertical-align: middle;
+            font-size: 13px;
+        }
+
+        .submission-table tbody tr:hover {
+            background: #f5fbf7;
+        }
+
+    .submission-title {
+        color: #24483e;
+        font-weight: 600;
+    }
+
+    .submission-badge {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .badge-reviewed {
+        background: #d8f0df;
+        color: #28784a;
+    }
+
+    .badge-late {
+        background: #fce5df;
+        color: #b94d3c;
+    }
+
+    .badge-submitted {
+        background: #dcefe8;
+        color: #27836a;
+    }
+
+    .badge-on-time {
+        background: #d8f0df;
+        color: #28784a;
+    }
+
+    .badge-was-late {
+        background: #fce5df;
+        color: #b94d3c;
+    }
+
+    .view-file-btn {
+        background: #fff;
+        color: #299b7e;
+        border: 1px solid #42b99b;
+        border-radius: 7px;
+        padding: 6px 11px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+        .view-file-btn:hover {
+            background: #42b99b;
+            color: #fff;
+        }
+
+    .submission-text {
+        display: inline-block;
+        max-width: 220px;
+        overflow-wrap: anywhere;
+    }
+
+    .empty-submission {
+        text-align: center;
+        padding: 45px 20px;
+        color: #60766d;
+    }
+
+        .empty-submission .empty-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+    .submission-date {
+        white-space: nowrap;
+    }
+
+    @@media (max-width: 768px) {
+        .submission-header {
+            padding: 18px;
+        }
+
+            .submission-header h2 {
+                font-size: 22px;
+            }
+    }
+</style>
+
+<div class="container-fluid submission-page">
+
+    <div class="submission-header">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h2>My Submissions</h2>
+                <p>Track your submitted assignments, lab tasks and grading results.</p>
+            </div>
+
+            <div class="submission-count">
+                📄 @(Model.Submissions?.Count ?? 0) Submissions
+            </div>
+        </div>
+    </div>
+
+    <div class="submission-card">
+
+        <div class="submission-card-header">
+            Submission History
+        </div>
+
+        <div class="card-body p-0">
+
+            @if (Model.Submissions == null || !Model.Submissions.Any())
+            {
+                <div class="empty-submission">
+                    <div class="empty-icon">📂</div>
+                    <h5 class="fw-bold">No Submissions Yet</h5>
+                    <p class="mb-0">
+                        You have not submitted any assignments or lab tasks yet.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle submission-table">
+
+                        <thead>
+                            <tr>
+                                <th>Task Title</th>
+                                <th>Task Type</th>
+                                <th>Submitted At</th>
+                                <th>Status</th>
+                                <th>Late Submission</th>
+                                <th>Submission</th>
+                                <th>Marks</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var submission in Model.Submissions)
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="submission-title">
+                                            @submission.TaskTitle
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @submission.TaskType
+                                    </td>
+
+                                    <td class="submission-date">
+                                        @submission.SubmittedAt.ToString("dd MMM yyyy hh:mm tt")
+                                    </td>
+
+                                    <td>
+                                        @if (submission.Status == "Reviewed")
+                                        {
+                                            <span class="submission-badge badge-reviewed">
+                                                Reviewed
+                                            </span>
+                                        }
+                                        else if (submission.Status == "Late")
+                                        {
+                                            <span class="submission-badge badge-late">
+                                                Late
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="submission-badge badge-submitted">
+                                                Submitted
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @if (submission.WasLate)
+                                        {
+                                            <span class="submission-badge badge-was-late">
+                                                Was Late
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="submission-badge badge-on-time">
+                                                On Time
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(submission.FilePath))
+                                        {
+                                            <a href="@submission.FilePath"
+                                               target="_blank"
+                                               rel="noopener noreferrer"
+                                               class="view-file-btn">
+                                                View File
+                                            </a>
+                                        }
+                                        else if (!string.IsNullOrEmpty(submission.SubmissionText))
+                                        {
+                                            <span class="submission-text">
+                                                @submission.SubmissionText
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">No attachment</span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @if (submission.MarksObtained.HasValue)
+                                        {
+                                            <strong>@submission.MarksObtained.Value</strong>
+                                            <span>/ @submission.TotalMarks</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Not Graded</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

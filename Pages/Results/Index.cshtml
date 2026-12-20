@@ -1,0 +1,192 @@
+﻿@page
+@model LAN_Department_Hub.Pages.Results.IndexModel
+
+@{
+    ViewData["Title"] = "My Results";
+}
+
+<style>
+    .results-page {
+        padding: 10px 0 30px;
+        color: #263C3B;
+    }
+
+    .results-header {
+        background: linear-gradient(135deg, #EAF7EF, #D9EEE5);
+        border-left: 5px solid #42B99B;
+        border-radius: 14px;
+        padding: 24px 28px;
+        margin-bottom: 25px;
+    }
+
+        .results-header h2 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .results-header p {
+            color: #60766D;
+            margin: 0;
+        }
+
+    .results-card {
+        background: #fff;
+        border: 1px solid #D9EEE5;
+        border-radius: 14px;
+        box-shadow: 0 4px 14px rgba(36, 72, 62, 0.07);
+        overflow: hidden;
+    }
+
+    .results-card-header {
+        background: #42B99B;
+        color: white;
+        padding: 17px 22px;
+        font-weight: 600;
+        font-size: 16px;
+    }
+
+    .results-card-body {
+        padding: 22px;
+    }
+
+    .results-table {
+        margin-bottom: 0;
+        vertical-align: middle;
+    }
+
+        .results-table thead th {
+            background: #EAF7EF;
+            color: #24483E;
+            font-weight: 700;
+            border-bottom: 2px solid #A9DDB7;
+            white-space: nowrap;
+            padding: 14px;
+        }
+
+        .results-table tbody td {
+            padding: 13px 14px;
+            color: #405650;
+            border-color: #E4F0E9;
+        }
+
+        .results-table tbody tr:hover {
+            background: #F4FBF6;
+        }
+
+    .grade-badge {
+        display: inline-block;
+        background: #D9EEE5;
+        color: #24765F;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 700;
+    }
+
+    .empty-results {
+        background: #EAF7EF;
+        border: 1px solid #A9DDB7;
+        color: #315D4D;
+        border-radius: 12px;
+        padding: 20px;
+    }
+
+    .back-button {
+        display: inline-block;
+        background: #42B99B;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+        .back-button:hover {
+            background: #319B80;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+    @@media (max-width: 768px) {
+        .results-header {
+            padding: 20px;
+        }
+
+        .results-card-body {
+            padding: 12px;
+        }
+    }
+</style>
+
+<div class="results-page">
+
+    <div class="results-header">
+        <h2>My Results</h2>
+        <p>View your graded assignments and lab task performance.</p>
+    </div>
+
+    @if (Model.Grades.Count > 0)
+    {
+        <div class="results-card">
+
+            <div class="results-card-header">
+                Assignment and Lab Task Results
+            </div>
+
+            <div class="results-card-body table-responsive">
+
+                <table class="table table-hover results-table">
+
+                    <thead>
+                        <tr>
+                            <th>Task</th>
+                            <th>Type</th>
+                            <th>Total Marks</th>
+                            <th>Obtained Marks</th>
+                            <th>Letter Grade</th>
+                            <th>Feedback</th>
+                            <th>Graded Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var grade in Model.Grades)
+                        {
+                            <tr>
+                                <td><strong>@grade.TaskTitle</strong></td>
+                                <td>@grade.TaskType</td>
+                                <td>@grade.TotalMarks</td>
+                                <td>@grade.MarksObtained</td>
+                                <td>
+                                    <span class="grade-badge">
+                                        @(grade.GradeLetter ?? "Not assigned")
+                                    </span>
+                                </td>
+                                <td>@grade.Feedback</td>
+                                <td>@grade.GradedAt.ToString("dd-MMM-yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="empty-results">
+            <strong>No Results Available</strong>
+            <p class="mb-0 mt-2">
+                You do not have any graded assignments or lab tasks yet.
+            </p>
+        </div>
+    }
+
+    <a asp-page="/StudentDashboard" class="back-button mt-4">
+        ← Back to Dashboard
+    </a>
+
+</div>

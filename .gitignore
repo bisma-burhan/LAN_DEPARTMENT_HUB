@@ -4,3 +4,9 @@ bin/
 obj/
 *.user
 *.suo
+.vscode/
+.idea/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

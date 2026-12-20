@@ -4,6 +4,8 @@
     var userName = string.IsNullOrWhiteSpace(User.Identity?.Name)
         ? "Logged In"
         : User.Identity.Name;
+
+    var userRole = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value ?? "User";
 }
 
 <!DOCTYPE html>
@@ -38,7 +40,7 @@
             <div class="sidebar-brand">
                 <div class="brand-icon">L</div>
 
-                <div>
+                <div class="brand-text">
                     <h5>LAN HUB</h5>
                     <small>University System</small>
                 </div>
@@ -48,41 +50,173 @@
 
             <nav class="sidebar-nav">
 
-                <a asp-page="/Index" class="sidebar-link">
+                <a asp-page="/Index"
+                   class="sidebar-link @(currentPage == "/Index" ? "active" : "")">
                     <span class="nav-icon">⌂</span>
-                    Dashboard
+                    <span>Dashboard</span>
                 </a>
 
+                <!-- ADMIN MENU -->
                 @if (User.IsInRole("Admin"))
                 {
                     <div class="sidebar-label">ACADEMIC MANAGEMENT</div>
 
-                    <a asp-page="/Departments/Index" class="sidebar-link">
+                    <a asp-page="/Departments/Index"
+                       class="sidebar-link @(currentPage.StartsWith("/Departments") ? "active" : "")">
                         <span class="nav-icon">▦</span>
-                        Departments
+                        <span>Departments</span>
                     </a>
 
-                    <a asp-page="/Programs/Index" class="sidebar-link">
+                    <a asp-page="/Programs/Index"
+                       class="sidebar-link @(currentPage.StartsWith("/Programs") ? "active" : "")">
                         <span class="nav-icon">▤</span>
-                        Programs
+                        <span>Programs</span>
                     </a>
 
-                    <a asp-page="/Batches/Index" class="sidebar-link">
+                    <a asp-page="/Batches/Index"
+                       class="sidebar-link @(currentPage.StartsWith("/Batches") ? "active" : "")">
                         <span class="nav-icon">▣</span>
-                        Batches
+                        <span>Batches</span>
                     </a>
 
-                    <a asp-page="/Sections/Index" class="sidebar-link">
+                    <a asp-page="/Sections/Index"
+                       class="sidebar-link @(currentPage.StartsWith("/Sections") ? "active" : "")">
                         <span class="nav-icon">◫</span>
-                        Sections
+                        <span>Sections</span>
                     </a>
 
-                    <a asp-page="/Hierarchy/Index" class="sidebar-link">
+                    <a asp-page="/Students/Index"
+                       class="sidebar-link @(currentPage.StartsWith("/Students") ? "active" : "")">
+                        <span class="nav-icon">♟</span>
+                        <span>Students</span>
+                    </a>
+
+                    
+                    <a asp-page="/Users/LinkStudent"
+                       class="sidebar-link @(currentPage == "/Users/LinkStudent" ? "active" : "")">
+                        <span class="nav-icon">🔗</span>
+                        <span>Link Student Account</span>
+                    </a>
+                    
+                    <a asp-page="/Register"
+                       class="sidebar-link @(currentPage == "/Register" ? "active" : "")">
+                        <span class="nav-icon">📝</span>
+                        <span>Register User</span>
+                    </a>
+
+
+
+                    <a asp-page="/Courses/Index"
+                       class="sidebar-link @(currentPage.StartsWith("/Courses") ? "active" : "")">
+                        <span class="nav-icon">📚</span>
+                        <span>Courses</span>
+                    </a>
+
+                    <a asp-page="/Enrollments/Index"
+                       class="sidebar-link @(currentPage.StartsWith("/Enrollments") ? "active" : "")">
+                        <span class="nav-icon">📝</span>
+                        <span>Enrollments</span>
+                    </a>
+
+                    <a asp-page="/BatchCourses/Assign"
+                       class="sidebar-link @(currentPage.StartsWith("/BatchCourses") ? "active" : "")">
+                        <span class="nav-icon">📅</span>
+                        <span>Semester Management</span>
+                    </a>
+
+                    <a asp-page="/Teacher/Index"
+                       class="sidebar-link @(currentPage.StartsWith("/Teacher") ? "active" : "")">
+                        <span class="nav-icon">👨‍🏫</span>
+                        <span>Teacher Management</span>
+                    </a>
+
+                    <a asp-page="/TeacherCourses/Index"
+                       class="sidebar-link @(currentPage.StartsWith("/TeacherCourses") ? "active" : "")">
+                        <span class="nav-icon">📚</span>
+                        <span>Teacher Course Assignment</span>
+                    </a>
+
+                    <a asp-page="/Hierarchy/Index"
+                       class="sidebar-link @(currentPage.StartsWith("/Hierarchy") ? "active" : "")">
                         <span class="nav-icon">⌘</span>
-                        Academic Hierarchy
+                        <span>Academic Hierarchy</span>
                     </a>
                 }
 
+                <!-- TEACHER MENU -->
+                @if (User.IsInRole("Teacher"))
+                {
+                    <div class="sidebar-label">TEACHER MANAGEMENT</div>
+
+                    <a asp-page="/TeacherDashboard"
+                       class="sidebar-link @(currentPage == "/TeacherDashboard" ? "active" : "")">
+                        <span class="nav-icon">📚</span>
+                        <span>My Assigned Courses</span>
+                    </a>
+
+                    <a asp-page="/Assignments/Index"
+                       class="sidebar-link @(currentPage.StartsWith("/Assignments") ? "active" : "")">
+                        <span class="nav-icon">📝</span>
+                        <span>Assignments</span>
+                    </a>
+
+                    <a asp-page="/LabTasks/Index"
+                       class="sidebar-link @(currentPage.StartsWith("/LabTasks") ? "active" : "")">
+                        <span class="nav-icon">🔬</span>
+                        <span>Lab Tasks</span>
+                    </a>
+
+                    <a asp-page="/Grading/Index"
+                       class="sidebar-link @(currentPage.StartsWith("/Grading") ? "active" : "")">
+                        <span class="nav-icon">📊</span>
+                        <span>Student Submissions & Grading</span>
+                    </a>
+                }
+
+                <!-- STUDENT MENU -->
+                @if (User.IsInRole("Student"))
+                {
+                    <div class="sidebar-label">STUDENT PORTAL</div>
+
+                    <a asp-page="/Students/AvailableCourses"
+                       class="sidebar-link @(currentPage == "/Students/AvailableCourses" ? "active" : "")">
+                        <span class="nav-icon">📖</span>
+                        <span>Available Courses</span>
+                    </a>
+
+
+                    <a asp-page="/Students/MyEnrollments"
+                       class="sidebar-link @(currentPage == "/Students/MyEnrollments" ? "active" : "")">
+                        <span class="nav-icon">📋</span>
+                        <span>My Enrollments</span>
+                    </a>
+
+                    <a asp-page="/StudentTasks/Index"
+                       class="sidebar-link @(currentPage == "/StudentTasks/Index" ? "active" : "")">
+                        <span class="nav-icon">📚</span>
+                        <span>My Assignments & Lab Tasks</span>
+                    </a>
+
+                    <a asp-page="/StudentTasks/Index"
+                       class="sidebar-link">
+                        <span class="nav-icon">📤</span>
+                        <span>Submit Work</span>
+                    </a>
+
+                    <a asp-page="/StudentTasks/MySubmissions"
+                       class="sidebar-link @(currentPage == "/StudentTasks/MySubmissions" ? "active" : "")">
+                        <span class="nav-icon">📋</span>
+                        <span>My Submissions</span>
+                    </a>
+
+                    <a asp-page="/Results/Index"
+                       class="sidebar-link @(currentPage.StartsWith("/Results") ? "active" : "")">
+                        <span class="nav-icon">🏆</span>
+                        <span>My Results</span>
+                    </a>
+                }
+
+                <!-- ACCOUNT MENU -->
                 <div class="sidebar-label">ACCOUNT</div>
 
                 @if (User.Identity?.IsAuthenticated == true)
@@ -90,17 +224,21 @@
                     <div class="sidebar-user">
                         <div class="user-avatar">U</div>
 
-                        <div>
+                        <div class="user-details">
                             <strong>@userName</strong>
-                            <small>@(User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value ?? "User")</small>
+                            <small>@userRole</small>
                         </div>
                     </div>
 
-                    <form method="post" asp-page="/Logout" class="logout-form">
+                    <form method="post"
+                          asp-page="/Logout"
+                          class="logout-form">
+
                         <button type="submit" class="sidebar-link logout-link">
                             <span class="nav-icon">↪</span>
-                            Logout
+                            <span>Logout</span>
                         </button>
+
                     </form>
                 }
                 else
@@ -108,13 +246,14 @@
                     <a asp-page="/Login"
                        class="sidebar-link @(currentPage == "/Login" ? "active" : "")">
                         <span class="nav-icon">↪</span>
-                        Login
+                        <span>Login</span>
                     </a>
                 }
 
             </nav>
 
             <div class="sidebar-footer">
+                <div class="footer-leaf">✿</div>
                 <small>LAN Department Hub</small>
                 <small>Academic Management System</small>
                 <small>© 2026</small>
@@ -125,15 +264,16 @@
         <!-- MAIN AREA -->
         <div class="main-wrapper">
 
-            <!-- TOP HEADER -->
             <header class="top-header">
 
-                <div>
+                <div class="header-heading">
+                    <span class="header-tag">WELCOME TO LAN HUB</span>
                     <h5>Academic Management</h5>
-                    <small>Manage your university operations</small>
+                    <small>Your university, organized beautifully.</small>
                 </div>
 
                 <div class="header-right">
+
                     <span class="system-status">
                         <span class="status-dot"></span>
                         System Online
@@ -141,23 +281,26 @@
 
                     @if (User.Identity?.IsAuthenticated == true)
                     {
-                        <div class="header-avatar">U</div>
+                        <div class="header-user">
+                            <div class="header-avatar">U</div>
+                            <div class="header-user-info">
+                                <strong>@userName</strong>
+                                <small>@userRole</small>
+                            </div>
+                        </div>
                     }
+
                 </div>
 
             </header>
 
-            <!-- PAGE CONTENT -->
             <main class="page-content">
-
                 @RenderBody()
-
             </main>
 
-            <!-- FOOTER -->
             <footer class="main-footer">
                 <span>© 2026 LAN Department Hub</span>
-                <span>University Academic Management System</span>
+                <span>Made for Better Academic Management ✿</span>
             </footer>
 
         </div>
@@ -165,9 +308,7 @@
     </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
-
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)

@@ -1,0 +1,325 @@
+﻿@page
+@model LAN_Department_Hub.Pages.TeacherCourses.IndexModel
+
+@{
+    ViewData["Title"] = "Teacher Course Assignment";
+}
+
+<style>
+    .teacher-course-page {
+        padding: 25px 10px;
+        color: #263C3B;
+    }
+
+    .teacher-course-header {
+        margin-bottom: 25px;
+    }
+
+        .teacher-course-header h2 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .teacher-course-header p {
+            color: #71847C;
+            margin-bottom: 0;
+        }
+
+    .teacher-course-card {
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 14px;
+        padding: 25px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 15px rgba(36, 72, 62, 0.06);
+    }
+
+        .teacher-course-card h4 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+    .teacher-course-page .form-label {
+        color: #24483E;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .teacher-course-page .form-select {
+        border: 1px solid #D9EEE5;
+        border-radius: 8px;
+        padding: 11px 12px;
+    }
+
+        .teacher-course-page .form-select:focus {
+            border-color: #42B99B;
+            box-shadow: 0 0 0 0.2rem rgba(66, 185, 155, 0.15);
+        }
+
+    .assign-btn {
+        background: #42B99B;
+        color: white;
+        border: none;
+        padding: 11px 23px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+        .assign-btn:hover {
+            background: #278F76;
+            color: white;
+        }
+
+    .assignment-table-card {
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 4px 15px rgba(36, 72, 62, 0.05);
+    }
+
+        .assignment-table-card h4 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+    .assignment-table {
+        margin-bottom: 0;
+        vertical-align: middle;
+    }
+
+        .assignment-table thead th {
+            background: #EAF7EF;
+            color: #24483E;
+            font-weight: 700;
+            padding: 14px 12px;
+            border-bottom: 2px solid #D9EEE5;
+            white-space: nowrap;
+        }
+
+        .assignment-table tbody td {
+            padding: 13px 12px;
+            color: #405B50;
+            border-color: #EAF2ED;
+        }
+
+        .assignment-table tbody tr:hover {
+            background: #F5FBF7;
+        }
+
+    .teacher-name {
+        font-weight: 600;
+        color: #27866D;
+    }
+
+    .delete-assignment-btn {
+        background: #FFF0ED;
+        color: #C45B4B;
+        border: 1px solid #F3D6CD;
+        padding: 7px 13px;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+        .delete-assignment-btn:hover {
+            background: #C45B4B;
+            color: white;
+        }
+
+    .assignment-empty {
+        text-align: center;
+        padding: 35px 15px;
+        background: #F4FBF6;
+        border: 1px dashed #B9DCC9;
+        border-radius: 10px;
+        color: #71847C;
+    }
+
+        .assignment-empty h5 {
+            color: #24483E;
+            font-weight: 700;
+        }
+
+    .back-dashboard-btn {
+        display: inline-block;
+        margin-top: 22px;
+        background: #EAF7EF;
+        color: #27866D;
+        border: 1px solid #D9EEE5;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .back-dashboard-btn:hover {
+            background: #D9EEE5;
+            color: #24483E;
+        }
+
+    @@media (max-width: 768px) {
+        .teacher-course-card,
+        .assignment-table-card {
+            padding: 17px;
+        }
+
+        .teacher-course-page {
+            padding: 15px 5px;
+        }
+    }
+</style>
+
+<div class="teacher-course-page">
+
+    <div class="teacher-course-header">
+        <h2>Teacher Course Assignment</h2>
+        <p>Assign courses to teachers and manage existing assignments.</p>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success rounded-3">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div asp-validation-summary="All"
+         class="text-danger mb-3">
+    </div>
+
+    <div class="teacher-course-card">
+
+        <h4>Assign Course to Teacher</h4>
+
+        <form method="post" asp-page-handler="Assign">
+
+            <div class="mb-3">
+                <label class="form-label">Select Teacher</label>
+
+                <select asp-for="Assignment.TeacherId"
+                        class="form-select"
+                        required>
+
+                    <option value="">-- Select Teacher --</option>
+
+                    @foreach (var teacher in Model.Teachers)
+                    {
+                        <option value="@teacher.TeacherId">
+                            @teacher.TeacherName (@teacher.EmployeeNumber)
+                        </option>
+                    }
+
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Select Batch Course</label>
+
+                <select asp-for="Assignment.BatchCourseId"
+                        class="form-select"
+                        required>
+
+                    <option value="">-- Select Course --</option>
+
+                    @foreach (var course in Model.BatchCourses)
+                    {
+                        <option value="@course.BatchCourseId">
+                            @course.CourseCode - @course.CourseName
+                            | @course.BatchName
+                            | Semester @course.SemesterNumber
+                        </option>
+                    }
+
+                </select>
+            </div>
+
+            <button type="submit" class="assign-btn">
+                Assign Course
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="assignment-table-card">
+
+        <h4>Existing Teacher Course Assignments</h4>
+
+        @if (Model.Assignments.Count > 0)
+        {
+            <div class="table-responsive">
+
+                <table class="table assignment-table">
+
+                    <thead>
+                        <tr>
+                            <th>Teacher</th>
+                            <th>Employee Number</th>
+                            <th>Course Code</th>
+                            <th>Course Name</th>
+                            <th>Batch</th>
+                            <th>Semester</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model.Assignments)
+                        {
+                            <tr>
+                                <td class="teacher-name">
+                                    @item.TeacherName
+                                </td>
+
+                                <td>@item.EmployeeNumber</td>
+
+                                <td>@item.CourseCode</td>
+
+                                <td>@item.CourseName</td>
+
+                                <td>@item.BatchName</td>
+
+                                <td>@item.SemesterNumber</td>
+
+                                <td>
+                                    <form method="post"
+                                          asp-page-handler="Delete"
+                                          asp-route-id="@item.TeacherCourseId"
+                                          onsubmit="return confirm('Are you sure you want to delete this assignment?');">
+
+                                        <button type="submit"
+                                                class="delete-assignment-btn">
+                                            Delete
+                                        </button>
+
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+        else
+        {
+            <div class="assignment-empty">
+                <h5>No Assignments Found</h5>
+                <p class="mb-0">
+                    No teacher course assignments have been created yet.
+                </p>
+            </div>
+        }
+
+    </div>
+
+    <a asp-page="/AdminDashboard" class="back-dashboard-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>

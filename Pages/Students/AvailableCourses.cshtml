@@ -1,0 +1,211 @@
+﻿@page
+@model LAN_Department_Hub.Pages.Students.AvailableCoursesModel
+
+@{
+    ViewData["Title"] = "Available Courses";
+}
+
+<style>
+    .available-courses-page {
+        padding: 10px 0 30px;
+        color: #263C3B;
+    }
+
+    .courses-header {
+        background: linear-gradient(135deg, #EAF7EF, #D9EEE5);
+        border-left: 5px solid #42B99B;
+        border-radius: 14px;
+        padding: 24px 28px;
+        margin-bottom: 25px;
+    }
+
+        .courses-header h2 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .courses-header p {
+            color: #60766D;
+            margin: 0;
+        }
+
+    .course-card {
+        height: 100%;
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 4px 14px rgba(36, 72, 62, 0.06);
+        transition: 0.2s ease;
+    }
+
+        .course-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 7px 18px rgba(36, 72, 62, 0.12);
+        }
+
+    .course-card-top {
+        background: #EAF7EF;
+        padding: 18px 20px;
+        border-bottom: 1px solid #D9EEE5;
+    }
+
+    .course-icon {
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #D9EEE5;
+        color: #319B80;
+        border-radius: 10px;
+        font-size: 22px;
+    }
+
+    .course-card-body {
+        padding: 22px;
+    }
+
+    .course-card h5 {
+        color: #24483E;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .course-code {
+        display: inline-block;
+        background: #F1F8F3;
+        color: #47806A;
+        padding: 5px 11px;
+        border-radius: 20px;
+        font-size: 13px;
+        margin-bottom: 17px;
+    }
+
+    .course-detail {
+        color: #71847B;
+        font-size: 14px;
+        margin-bottom: 12px;
+        line-height: 1.6;
+    }
+
+        .course-detail strong {
+            color: #315D4D;
+        }
+
+    .course-description {
+        min-height: 55px;
+        color: #60766D;
+        line-height: 1.6;
+        font-size: 14px;
+    }
+
+    .enroll-btn {
+        width: 100%;
+        background: #42B99B;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 11px;
+        font-weight: 600;
+        margin-top: 12px;
+        transition: 0.2s;
+    }
+
+        .enroll-btn:hover {
+            background: #319B80;
+            color: white;
+        }
+
+    .empty-courses {
+        background: #FFF8E8;
+        border: 1px solid #F0DFB6;
+        color: #80652E;
+        border-radius: 12px;
+        padding: 22px;
+    }
+</style>
+
+<div class="available-courses-page">
+
+    <div class="courses-header">
+        <h2>Available Courses</h2>
+        <p>Browse available courses and enroll yourself.</p>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="alert alert-info">
+            @Model.Message
+        </div>
+    }
+
+    @if (Model.Courses.Count == 0)
+    {
+        <div class="empty-courses">
+            <strong>No Courses Available</strong>
+            <p class="mb-0 mt-2">
+                No active courses are currently available.
+            </p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var course in Model.Courses)
+            {
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="course-card">
+
+                        <div class="course-card-top">
+                            <div class="course-icon">📚</div>
+                        </div>
+
+                        <div class="course-card-body">
+
+                            <h5>@course.CourseName</h5>
+
+                            <span class="course-code">
+                                Course Code: @course.CourseCode
+                            </span>
+
+                            <p class="course-detail">
+                                <strong>Credit Hours:</strong>
+                                @course.CreditHours
+                            </p>
+
+                            <p class="course-detail mb-2">
+                                <strong>Description:</strong>
+                            </p>
+
+                            <p class="course-description">
+                                @(string.IsNullOrWhiteSpace(course.Description)
+                                    ? "No description available"
+                                    : course.Description)
+                            </p>
+
+                            <form method="post">
+
+                                <input type="hidden"
+                                       name="CourseId"
+                                       value="@course.CourseId" />
+
+                                <button type="submit" class="enroll-btn">
+                                    Enroll Now
+                                </button>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

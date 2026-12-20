@@ -1,0 +1,282 @@
+﻿@page
+@model LAN_Department_Hub.Pages.Teacher.IndexModel
+
+@{
+    ViewData["Title"] = "Manage Teachers";
+}
+
+<style>
+    .teacher-page {
+        padding: 25px 10px;
+        color: #263C3B;
+    }
+
+    .teacher-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+        .teacher-header h2 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .teacher-header p {
+            color: #71817B;
+            margin: 0;
+        }
+
+    .teacher-add-btn {
+        background: #42B99B;
+        color: white;
+        border: none;
+        padding: 11px 20px;
+        border-radius: 9px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+        .teacher-add-btn:hover {
+            background: #329D83;
+            color: white;
+        }
+
+    .teacher-table-card {
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(36, 72, 62, 0.06);
+    }
+
+    .teacher-table {
+        margin-bottom: 0;
+        vertical-align: middle;
+    }
+
+        .teacher-table thead th {
+            background: #EAF7EF;
+            color: #24483E;
+            border-bottom: 2px solid #A9DDB7;
+            padding: 15px 12px;
+            white-space: nowrap;
+            font-size: 13px;
+        }
+
+        .teacher-table tbody td {
+            padding: 14px 12px;
+            color: #405650;
+        }
+
+        .teacher-table tbody tr:hover {
+            background: #F5FBF7;
+        }
+
+    .teacher-status {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-active {
+        background: #D9F3E5;
+        color: #24784E;
+    }
+
+    .status-inactive {
+        background: #FCE5E5;
+        color: #B54747;
+    }
+
+    .teacher-edit-btn,
+    .teacher-delete-btn {
+        display: inline-block;
+        padding: 7px 13px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        margin: 2px;
+    }
+
+    .teacher-edit-btn {
+        background: #EAF7EF;
+        color: #27866D;
+        border: 1px solid #A9DDB7;
+    }
+
+        .teacher-edit-btn:hover {
+            background: #42B99B;
+            color: white;
+        }
+
+    .teacher-delete-btn {
+        background: #FFF0ED;
+        color: #C45B4B;
+        border: 1px solid #F3C9C1;
+    }
+
+        .teacher-delete-btn:hover {
+            background: #C45B4B;
+            color: white;
+        }
+
+    .teacher-empty {
+        text-align: center;
+        padding: 45px 20px;
+        background: #F5FBF7;
+        border-radius: 12px;
+        color: #71817B;
+    }
+
+        .teacher-empty h5 {
+            color: #24483E;
+            font-weight: 700;
+        }
+
+    .teacher-back-btn {
+        display: inline-block;
+        margin-top: 22px;
+        padding: 10px 18px;
+        border-radius: 8px;
+        background: #EAF7EF;
+        color: #27866D;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .teacher-back-btn:hover {
+            background: #D9EEE5;
+            color: #24483E;
+        }
+
+    @@media (max-width: 768px) {
+        .teacher-header {
+            align-items: flex-start;
+        }
+
+        .teacher-table-card {
+            padding: 12px;
+        }
+    }
+</style>
+
+<div class="teacher-page">
+
+    <div class="teacher-header">
+        <div>
+            <h2>Manage Teachers</h2>
+            <p>View and manage department teaching staff.</p>
+        </div>
+
+        <a asp-page="Create" class="teacher-add-btn">
+            + Add New Teacher
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success rounded-3">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (Model.Teachers.Count == 0)
+    {
+        <div class="teacher-empty">
+            <h5>No Teachers Found</h5>
+            <p class="mb-3">There are currently no teachers registered.</p>
+
+            <a asp-page="Create" class="teacher-add-btn">
+                Add First Teacher
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="teacher-table-card">
+
+            <div class="table-responsive">
+                <table class="table teacher-table">
+
+                    <thead>
+                        <tr>
+                            <th>Employee Number</th>
+                            <th>Teacher Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Designation</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var teacher in Model.Teachers)
+                        {
+                            <tr>
+                                <td class="fw-semibold">
+                                    @teacher.EmployeeNumber
+                                </td>
+
+                                <td class="fw-semibold">
+                                    @teacher.TeacherName
+                                </td>
+
+                                <td>@teacher.Email</td>
+
+                                <td>@teacher.Phone</td>
+
+                                <td>@teacher.Designation</td>
+
+                                <td>
+                                    @if (teacher.IsActive)
+                                    {
+                                        <span class="teacher-status status-active">
+                                            Active
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="teacher-status status-inactive">
+                                            Inactive
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <a asp-page="Edit"
+                                       asp-route-id="@teacher.TeacherId"
+                                       class="teacher-edit-btn">
+                                        Edit
+                                    </a>
+
+                                    <a asp-page="Delete"
+                                       asp-route-id="@teacher.TeacherId"
+                                       class="teacher-delete-btn">
+                                        Delete
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    }
+
+    <a href="/AdminDashboard" class="teacher-back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>

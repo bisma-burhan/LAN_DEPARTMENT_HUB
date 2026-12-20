@@ -1,0 +1,310 @@
+﻿@page "{id:int}"
+@model LAN_Department_Hub.Pages.LabTasks.EditModel
+
+@{
+    ViewData["Title"] = "Edit Lab Task";
+}
+
+<div class="lab-form-page">
+
+    <div class="lab-form-heading">
+        <div>
+            <h2>Edit Lab Task</h2>
+            <p>Update the practical task information and course details.</p>
+        </div>
+
+        <a asp-page="/LabTasks/Index" class="back-btn">
+            <i class="bi bi-arrow-left"></i>
+            Back to Lab Tasks
+        </a>
+    </div>
+
+    <div class="lab-form-card">
+
+        <div class="lab-form-card-header">
+            <div class="header-icon">
+                <i class="bi bi-pencil-square"></i>
+            </div>
+
+            <div>
+                <h4>Update Lab Task</h4>
+                <p>Make the required changes below.</p>
+            </div>
+        </div>
+
+        <div class="lab-form-card-body">
+
+            <form method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-4">
+                    <label asp-for="LabTaskData.TeacherCourseId"
+                           class="form-label">Select Course</label>
+
+                    <select asp-for="LabTaskData.TeacherCourseId"
+                            class="form-select">
+
+                        @foreach (var course in Model.AssignedCourses)
+                        {
+                            <option value="@course.TeacherCourseId">
+                                @course.CourseCode - @course.CourseName
+                                (Semester @course.SemesterNumber)
+                            </option>
+                        }
+
+                    </select>
+
+                    <span asp-validation-for="LabTaskData.TeacherCourseId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="LabTaskData.Title"
+                           class="form-label">Lab Task Title</label>
+
+                    <input asp-for="LabTaskData.Title"
+                           class="form-control"
+                           placeholder="Enter lab task title" />
+
+                    <span asp-validation-for="LabTaskData.Title"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="LabTaskData.Description"
+                           class="form-label">Description</label>
+
+                    <textarea asp-for="LabTaskData.Description"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Enter lab task instructions"></textarea>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="LabTaskData.AssignedDate"
+                               class="form-label">Assigned Date</label>
+
+                        <input asp-for="LabTaskData.AssignedDate"
+                               type="date"
+                               class="form-control" />
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="LabTaskData.DueDate"
+                               class="form-label">Due Date</label>
+
+                        <input asp-for="LabTaskData.DueDate"
+                               type="date"
+                               class="form-control" />
+
+                        <span asp-validation-for="LabTaskData.DueDate"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="LabTaskData.TotalMarks"
+                           class="form-label">Total Marks</label>
+
+                    <input asp-for="LabTaskData.TotalMarks"
+                           type="number"
+                           step="0.01"
+                           min="0.01"
+                           class="form-control"
+                           placeholder="Enter total marks" />
+
+                    <span asp-validation-for="LabTaskData.TotalMarks"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="lab-form-actions">
+
+                    <button type="submit" class="save-btn">
+                        <i class="bi bi-check-circle"></i>
+                        Update Lab Task
+                    </button>
+
+                    <a asp-page="/LabTasks/Index" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .lab-form-page {
+        padding: 10px 5px;
+        color: #263C3B;
+    }
+
+    .lab-form-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+        .lab-form-heading h2 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .lab-form-heading p {
+            color: #71847B;
+            margin: 0;
+        }
+
+    .back-btn {
+        text-decoration: none;
+        color: #319D83;
+        font-weight: 600;
+        padding: 10px 15px;
+        border: 1px solid #D9EEE5;
+        border-radius: 9px;
+        background: white;
+    }
+
+        .back-btn:hover {
+            background: #EAF7EF;
+            color: #24483E;
+        }
+
+    .lab-form-card {
+        max-width: 850px;
+        margin: 0 auto;
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(36, 72, 62, 0.06);
+    }
+
+    .lab-form-card-header {
+        background: #EAF7EF;
+        padding: 22px 28px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        border-bottom: 1px solid #D9EEE5;
+    }
+
+    .header-icon {
+        width: 48px;
+        height: 48px;
+        background: #42B99B;
+        color: white;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+    }
+
+    .lab-form-card-header h4 {
+        color: #24483E;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .lab-form-card-header p {
+        color: #71847B;
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .lab-form-card-body {
+        padding: 30px;
+    }
+
+    .lab-form-card .form-label {
+        color: #24483E;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .lab-form-card .form-control,
+    .lab-form-card .form-select {
+        border: 1px solid #D9EEE5;
+        border-radius: 9px;
+        padding: 11px 13px;
+        color: #263C3B;
+        background-color: #FCFEFC;
+    }
+
+        .lab-form-card .form-control:focus,
+        .lab-form-card .form-select:focus {
+            border-color: #42B99B;
+            box-shadow: 0 0 0 3px rgba(66, 185, 155, 0.13);
+        }
+
+    .lab-form-card textarea {
+        resize: vertical;
+    }
+
+    .lab-form-actions {
+        display: flex;
+        gap: 12px;
+        padding-top: 10px;
+        border-top: 1px solid #EAF2ED;
+    }
+
+    .save-btn {
+        background: #42B99B;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 11px 22px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .save-btn:hover {
+            background: #319D83;
+        }
+
+    .cancel-btn {
+        background: #EAF7EF;
+        color: #24483E;
+        text-decoration: none;
+        border-radius: 9px;
+        padding: 11px 22px;
+        font-weight: 600;
+    }
+
+        .cancel-btn:hover {
+            background: #D9EEE5;
+            color: #24483E;
+        }
+
+    @@media (max-width: 576px) {
+        .lab-form-card-body {
+            padding: 20px;
+        }
+
+        .lab-form-card-header {
+            padding: 18px;
+        }
+
+        .lab-form-actions {
+            flex-direction: column;
+        }
+
+            .lab-form-actions a,
+            .lab-form-actions button {
+                text-align: center;
+            }
+    }
+</style>

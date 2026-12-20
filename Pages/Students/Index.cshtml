@@ -1,0 +1,302 @@
+﻿@page
+@model LAN_Department_Hub.Pages.Students.IndexModel
+
+@{
+    ViewData["Title"] = "Students";
+}
+
+<style>
+    .students-page {
+        padding: 10px 5px 30px;
+    }
+
+    .students-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+        .students-header h2 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .students-header p {
+            color: #71817A;
+            margin-bottom: 0;
+        }
+
+    .btn-add-student {
+        background: #42B99B;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 10px 19px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+        .btn-add-student:hover {
+            background: #329E83;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .students-card {
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 15px;
+        box-shadow: 0 5px 18px rgba(36, 72, 62, 0.06);
+        overflow: hidden;
+    }
+
+    .students-card-header {
+        background: #EAF7EF;
+        padding: 17px 22px;
+        border-bottom: 1px solid #D9EEE5;
+    }
+
+        .students-card-header h5 {
+            color: #24483E;
+            font-weight: 700;
+            margin: 0;
+        }
+
+    .students-table {
+        margin-bottom: 0;
+        min-width: 950px;
+    }
+
+        .students-table thead th {
+            background: #F2FAF5;
+            color: #385A4D;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 15px 12px;
+            white-space: nowrap;
+            border-bottom: 1px solid #D9EEE5;
+        }
+
+        .students-table tbody td {
+            padding: 14px 12px;
+            color: #465B52;
+            font-size: 13px;
+            vertical-align: middle;
+            border-color: #EDF5F0;
+        }
+
+        .students-table tbody tr:hover {
+            background: #F7FCF8;
+        }
+
+    .student-name {
+        color: #24483E;
+        font-weight: 700;
+    }
+
+    .student-status {
+        display: inline-block;
+        padding: 5px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .status-active {
+        background: #DDF5E7;
+        color: #26734C;
+    }
+
+    .status-inactive {
+        background: #EEF0EF;
+        color: #68736D;
+    }
+
+    .btn-student-edit {
+        background: #EAF7EF;
+        color: #26765C;
+        border: 1px solid #B9E1CB;
+        border-radius: 6px;
+        padding: 5px 11px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .btn-student-edit:hover {
+            background: #D9EEE5;
+            color: #24483E;
+        }
+
+    .btn-student-delete {
+        background: #FFF0EC;
+        color: #B84F3C;
+        border: 1px solid #F2C8BE;
+        border-radius: 6px;
+        padding: 5px 11px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+        .btn-student-delete:hover {
+            background: #FCE0D9;
+            color: #963C2D;
+        }
+
+    .students-empty {
+        padding: 45px 15px !important;
+        color: #82938A !important;
+        font-size: 14px !important;
+    }
+
+    @@media (max-width: 768px) {
+        .students-header {
+            align-items: flex-start;
+        }
+
+        .btn-add-student {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="container-fluid students-page">
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success rounded-3">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger rounded-3">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="students-header">
+        <div>
+            <h2>Student Management</h2>
+            <p>View and manage registered students.</p>
+        </div>
+
+        <a asp-page="Create" class="btn-add-student">
+            + Add Student
+        </a>
+    </div>
+
+    <div class="students-card">
+
+        <div class="students-card-header">
+            <h5>Registered Students</h5>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table students-table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Roll Number</th>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Batch ID</th>
+                        <th>Section ID</th>
+                        <th>Semester</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Students != null && Model.Students.Any())
+                    {
+                        @foreach (var student in Model.Students)
+                        {
+                            <tr>
+                                <td>@student.RollNumber</td>
+
+                                <td class="student-name">
+                                    @student.StudentName
+                                </td>
+
+                                <td>@student.Email</td>
+
+                                <td>@student.Phone</td>
+
+                                <td>@student.BatchId</td>
+
+                                <td>@student.SectionId</td>
+
+                                <td>
+                                    Semester @student.CurrentSemester
+                                </td>
+
+                                <td>
+                                    @if (student.IsActive)
+                                    {
+                                        <span class="student-status status-active">
+                                            Active
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="student-status status-inactive">
+                                            Inactive
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <div class="d-flex gap-2">
+
+                                        <a asp-page="Edit"
+                                           asp-route-id="@student.StudentId"
+                                           class="btn-student-edit">
+                                            Edit
+                                        </a>
+
+                                        <form method="post"
+                                              asp-page-handler="Delete"
+                                              asp-route-id="@student.StudentId">
+
+                                            <button type="submit"
+                                                    class="btn-student-delete"
+                                                    onclick="return confirm('Are you sure you want to delete this student?');">
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="9" class="text-center students-empty">
+                                No students found.
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>

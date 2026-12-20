@@ -1,0 +1,390 @@
+﻿@page
+@model LAN_Department_Hub.Pages.StudentTasks.IndexModel
+
+@{
+    ViewData["Title"] = "My Tasks";
+}
+
+<style>
+    .student-task-page {
+        padding: 10px 0 30px;
+    }
+
+    .task-page-header {
+        background: linear-gradient(135deg, #eaf7ef, #d9eee5);
+        border: 1px solid #d1e9dc;
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 24px;
+    }
+
+        .task-page-header h2 {
+            color: #24483e;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .task-page-header p {
+            color: #60766d;
+            margin-bottom: 0;
+        }
+
+    .task-count {
+        background: #ffffff;
+        color: #299b7e;
+        border: 1px solid #cde7da;
+        padding: 9px 15px;
+        border-radius: 30px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .task-table-card {
+        background: #ffffff;
+        border: 1px solid #dcece3;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(36, 72, 62, 0.06);
+    }
+
+    .task-card-header {
+        background: #42b99b;
+        color: #ffffff;
+        padding: 16px 20px;
+        font-weight: 600;
+        font-size: 17px;
+    }
+
+    .task-table {
+        margin-bottom: 0;
+    }
+
+        .task-table thead th {
+            background: #eaf7ef;
+            color: #24483e;
+            font-weight: 700;
+            font-size: 13px;
+            white-space: nowrap;
+            border-bottom: 2px solid #cde7da;
+            padding: 14px 12px;
+        }
+
+        .task-table tbody td {
+            color: #405b52;
+            padding: 14px 12px;
+            vertical-align: middle;
+            font-size: 13px;
+        }
+
+        .task-table tbody tr:hover {
+            background: #f5fbf7;
+        }
+
+    .task-title {
+        color: #24483e;
+        font-weight: 600;
+    }
+
+    .task-description {
+        min-width: 160px;
+        max-width: 250px;
+    }
+
+    .task-badge {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .badge-assignment {
+        background: #d9eee5;
+        color: #267c65;
+    }
+
+    .badge-lab {
+        background: #eaf7ef;
+        color: #4c765e;
+    }
+
+    .badge-not-submitted {
+        background: #edf0ed;
+        color: #59665f;
+    }
+
+    .badge-submitted {
+        background: #dcefe8;
+        color: #27836a;
+    }
+
+    .badge-late {
+        background: #fce5df;
+        color: #b94d3c;
+    }
+
+    .badge-reviewed {
+        background: #d8f0df;
+        color: #28784a;
+    }
+
+    .badge-on-time {
+        background: #d8f0df;
+        color: #28784a;
+    }
+
+    .badge-was-late {
+        background: #fce5df;
+        color: #b94d3c;
+    }
+
+    .submit-work-btn {
+        background: #42b99b;
+        color: #ffffff;
+        border: none;
+        border-radius: 7px;
+        padding: 7px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        white-space: nowrap;
+        transition: 0.2s;
+    }
+
+        .submit-work-btn:hover {
+            background: #299b7e;
+            color: #ffffff;
+        }
+
+    .empty-task-state {
+        text-align: center;
+        padding: 45px 20px;
+        color: #60766d;
+    }
+
+        .empty-task-state .empty-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+    .task-date {
+        white-space: nowrap;
+    }
+
+    @@media (max-width: 768px) {
+        .task-page-header {
+            padding: 18px;
+        }
+
+            .task-page-header h2 {
+                font-size: 22px;
+            }
+    }
+</style>
+
+<div class="container-fluid student-task-page">
+
+    <div class="task-page-header">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h2>My Assignments & Lab Tasks</h2>
+                <p>View your assigned work, deadlines, marks and submission status.</p>
+            </div>
+
+            <div class="task-count">
+                📚 @Model.Tasks.Count Available Tasks
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="task-table-card">
+
+        <div class="task-card-header">
+            Available Tasks
+        </div>
+
+        <div class="card-body p-0">
+
+            @if (Model.Tasks.Count == 0)
+            {
+                <div class="empty-task-state">
+                    <div class="empty-icon">📝</div>
+                    <h5 class="fw-bold">No Tasks Available</h5>
+                    <p class="mb-0">
+                        No assignments or lab tasks are available for your batch and semester.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle task-table">
+
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Assigned Date</th>
+                                <th>Due Date</th>
+                                <th>Total Marks</th>
+                                <th>Submission Status</th>
+                                <th>Late Submission</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var task in Model.Tasks)
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="task-title">@task.Title</span>
+                                    </td>
+
+                                    <td>
+                                        @if (task.TaskType == "Assignment")
+                                        {
+                                            <span class="task-badge badge-assignment">
+                                                Assignment
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="task-badge badge-lab">
+                                                Lab Task
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td class="task-description">
+                                        @task.Description
+                                    </td>
+
+                                    <td class="task-date">
+                                        @task.AssignedDate.ToString("dd-MMM-yyyy")
+                                    </td>
+
+                                    <td class="task-date">
+                                        @task.DueDate.ToString("dd-MMM-yyyy")
+                                    </td>
+
+                                    <td>
+                                        <strong>@task.TotalMarks</strong>
+                                    </td>
+
+                                    <td>
+                                        @if (task.SubmissionStatus == "Not Submitted")
+                                        {
+                                            <span class="task-badge badge-not-submitted">
+                                                Not Submitted
+                                            </span>
+                                        }
+                                        else if (task.SubmissionStatus == "Submitted")
+                                        {
+                                            <span class="task-badge badge-submitted">
+                                                Submitted
+                                            </span>
+                                        }
+                                        else if (task.SubmissionStatus == "Late")
+                                        {
+                                            <span class="task-badge badge-late">
+                                                Late
+                                            </span>
+                                        }
+                                        else if (task.SubmissionStatus == "Reviewed")
+                                        {
+                                            <span class="task-badge badge-reviewed">
+                                                Reviewed
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="task-badge badge-not-submitted">
+                                                @task.SubmissionStatus
+                                            </span>
+                                        }
+
+                                        @if (task.SubmittedAt != null)
+                                        {
+                                            <div class="text-muted small mt-1">
+                                                @task.SubmittedAt.Value.ToString("dd-MMM-yyyy")
+                                            </div>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @if (task.WasLate)
+                                        {
+                                            <span class="task-badge badge-was-late">
+                                                Was Late
+                                            </span>
+                                        }
+                                        else if (task.SubmissionStatus != "Not Submitted")
+                                        {
+                                            <span class="task-badge badge-on-time">
+                                                On Time
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @if (task.SubmissionStatus == "Not Submitted")
+                                        {
+                                            if (task.AssignmentId.HasValue)
+                                            {
+                                                <a asp-page="/StudentTasks/Submit"
+                                                   asp-route-assignmentId="@task.AssignmentId.Value"
+                                                   class="submit-work-btn">
+                                                    Submit Work
+                                                </a>
+                                            }
+                                            else if (task.LabTaskId.HasValue)
+                                            {
+                                                <a asp-page="/StudentTasks/Submit"
+                                                   asp-route-labTaskId="@task.LabTaskId.Value"
+                                                   class="submit-work-btn">
+                                                    Submit Work
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted small">
+                                                    Task ID Missing
+                                                </span>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted small">
+                                                Already Submitted
+                                            </span>
+                                        }
+                                    </td>
+
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

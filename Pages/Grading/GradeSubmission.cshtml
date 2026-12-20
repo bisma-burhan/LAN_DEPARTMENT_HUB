@@ -1,0 +1,324 @@
+﻿@page
+@model LAN_Department_Hub.Pages.Grading.GradeSubmissionModel
+
+@{
+    ViewData["Title"] = "Grade Submission";
+}
+
+<style>
+    .grade-page {
+        max-width: 1050px;
+        margin: 25px auto;
+    }
+
+    .grade-header {
+        background: linear-gradient(135deg, #42B99B, #A9DDB7);
+        padding: 28px;
+        border-radius: 16px;
+        color: #24483E;
+        margin-bottom: 25px;
+    }
+
+        .grade-header h2 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .grade-header p {
+            margin: 0;
+        }
+
+    .grade-card {
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 22px;
+        box-shadow: 0 5px 18px rgba(36, 72, 62, 0.06);
+    }
+
+        .grade-card h4 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+    .grade-info-label {
+        color: #6B8079;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+    .grade-info-value {
+        color: #24483E;
+        font-weight: 600;
+        margin-bottom: 18px;
+    }
+
+    .grade-status {
+        display: inline-block;
+        padding: 7px 13px;
+        border-radius: 20px;
+        background: #EAF7EF;
+        color: #24483E;
+        font-weight: 600;
+    }
+
+    .grade-work-box {
+        background: #F5FBF7;
+        border: 1px solid #D9EEE5;
+        border-radius: 10px;
+        padding: 18px;
+        color: #263C3B;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .grade-file-link {
+        display: inline-block;
+        background: #EAF7EF;
+        color: #24483E;
+        padding: 10px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .grade-file-link:hover {
+            background: #D9EEE5;
+            color: #24483E;
+        }
+
+    .grade-form-card {
+        border-top: 4px solid #42B99B;
+    }
+
+        .grade-form-card .form-label {
+            color: #24483E;
+            font-weight: 600;
+        }
+
+        .grade-form-card .form-control {
+            border: 1px solid #D9EEE5;
+            border-radius: 9px;
+            padding: 11px 13px;
+        }
+
+            .grade-form-card .form-control:focus {
+                border-color: #42B99B;
+                box-shadow: 0 0 0 0.2rem rgba(66, 185, 155, 0.15);
+            }
+
+    .btn-save-grade {
+        background: #42B99B;
+        color: white;
+        border: none;
+        padding: 11px 22px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+        .btn-save-grade:hover {
+            background: #319F83;
+            color: white;
+        }
+
+    .btn-back-grade {
+        background: #EAF7EF;
+        color: #24483E;
+        padding: 11px 22px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .btn-back-grade:hover {
+            background: #D9EEE5;
+            color: #24483E;
+        }
+</style>
+
+<div class="grade-page">
+
+    <div class="grade-header">
+        <h2>Grade Student Submission</h2>
+        <p>Review student work, evaluate performance, and provide feedback.</p>
+    </div>
+
+    @if (Model.Submission != null)
+    {
+        <div class="grade-card">
+
+            <h4>Submission Details</h4>
+
+            <div class="row">
+
+                <div class="col-md-6">
+                    <div class="grade-info-label">Student Name</div>
+                    <div class="grade-info-value">
+                        @Model.Submission.StudentName
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="grade-info-label">Roll Number</div>
+                    <div class="grade-info-value">
+                        @Model.Submission.RollNumber
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="grade-info-label">Task Title</div>
+                    <div class="grade-info-value">
+                        @Model.Submission.TaskTitle
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="grade-info-label">Task Type</div>
+                    <div class="grade-info-value">
+                        @Model.Submission.TaskType
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="grade-info-label">Submitted At</div>
+                    <div class="grade-info-value">
+                        @Model.Submission.SubmittedAt.ToString("dd-MMM-yyyy hh:mm tt")
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="grade-info-label">Submission Status</div>
+                    <div class="grade-info-value">
+                        <span class="grade-status">
+                            @Model.Submission.Status
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="grade-info-label">Total Marks</div>
+                    <div class="grade-info-value">
+                        @Model.Submission.TotalMarks
+                    </div>
+                </div>
+
+                @if (Model.Submission.MarksObtained.HasValue)
+                {
+                    <div class="col-md-6">
+                        <div class="grade-info-label">Previously Awarded Marks</div>
+                        <div class="grade-info-value">
+                            @Model.Submission.MarksObtained
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+            <hr style="border-color:#D9EEE5;" />
+
+            <h4>Student's Work</h4>
+
+            @if (!string.IsNullOrEmpty(Model.Submission.SubmissionText))
+            {
+                <div class="grade-work-box mb-3">
+                    @Model.Submission.SubmissionText
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">
+                    No written submission provided.
+                </p>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.Submission.FilePath))
+            {
+                <div class="mt-3">
+                    <div class="grade-info-label mb-2">
+                        Submitted File
+                    </div>
+
+                    <a href="@Model.Submission.FilePath"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="grade-file-link">
+                        View Submitted File
+                    </a>
+                </div>
+            }
+
+        </div>
+
+        <div class="grade-card grade-form-card">
+
+            <h4>Enter or Update Grade</h4>
+
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger">
+                    @Model.ErrorMessage
+                </div>
+            }
+
+            <form method="post"
+                  asp-route-id="@Model.Submission.SubmissionId">
+
+                <div class="mb-4">
+
+                    <label asp-for="MarksObtained"
+                           class="form-label">
+                        Marks Obtained
+                    </label>
+
+                    <input type="number"
+                           asp-for="MarksObtained"
+                           class="form-control"
+                           min="0"
+                           max="@Model.Submission.TotalMarks"
+                           step="0.01"
+                           required />
+
+                    <small class="text-muted">
+                        Enter marks between 0 and
+                        @Model.Submission.TotalMarks
+                    </small>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label asp-for="Feedback"
+                           class="form-label">
+                        Teacher Feedback
+                    </label>
+
+                    <textarea asp-for="Feedback"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Write feedback for the student">
+                    </textarea>
+
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+
+                    <button type="submit" class="btn-save-grade">
+                        <i class="bi bi-check-circle"></i>
+                        Save Grade
+                    </button>
+
+                    <a asp-page="/Grading/Index"
+                       class="btn-back-grade">
+                        Back to Submissions
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    }
+</div>

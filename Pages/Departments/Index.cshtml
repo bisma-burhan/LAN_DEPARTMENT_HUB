@@ -5,86 +5,245 @@
 @{
     ViewData["Title"] = "Departments";
 }
-@if (TempData["DeleteMessage"] != null)
-{
-    <div class="alert alert-warning mt-3">
-        @TempData["DeleteMessage"]
-    </div>
-}
 
-<div class="department-page-header">
-    <div>
-        <h2>Department Management</h2>
-        <p>Manage and view all university departments.</p>
-    </div>
+<style>
+    .department-page {
+        padding-top: 25px;
+        padding-bottom: 30px;
+    }
 
-    @if (User.IsInRole("Admin"))
-{
-    <a asp-page="/Departments/Create" class="btn btn-primary">
-        + Add New Department
-    </a>
-}
-</div>
+    .department-page-header {
+        background: linear-gradient(135deg, #42B99B, #A9DDB7);
+        border-radius: 18px;
+        padding: 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        color: #24483E;
+    }
 
-<div class="row g-4 mt-2">
+    .department-page-header h2 {
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
 
-    @foreach (var department in Model.Departments)
+    .department-page-header p {
+        margin: 0;
+    }
+
+    .btn-add-department {
+        background: white;
+        color: #24483E;
+        border: 1px solid #D9EEE5;
+        border-radius: 9px;
+        padding: 11px 20px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .btn-add-department:hover {
+        background: #EAF7EF;
+        color: #24483E;
+    }
+
+    .department-card {
+        height: 100%;
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 16px;
+        padding: 23px;
+        box-shadow: 0 4px 15px rgba(36, 72, 62, 0.06);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .department-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 22px rgba(36, 72, 62, 0.11);
+    }
+
+    .department-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .department-symbol {
+        width: 48px;
+        height: 48px;
+        background: #EAF7EF;
+        color: #329E83;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+    }
+
+    .department-status {
+        padding: 6px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .active-status {
+        background: #DDF4E5;
+        color: #26764F;
+    }
+
+    .inactive-status {
+        background: #FCE6E6;
+        color: #B84B4B;
+    }
+
+    .department-card h4 {
+        color: #24483E;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .department-card p {
+        color: #687B74;
+        line-height: 1.6;
+        min-height: 50px;
+    }
+
+    .department-card-footer {
+        border-top: 1px solid #EAF3ED;
+        padding-top: 16px;
+        margin-top: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .department-card-footer span {
+        color: #687B74;
+        font-size: 13px;
+    }
+
+    .btn-edit-department {
+        background: #EAF7EF;
+        color: #267B61;
+        border: 1px solid #D9EEE5;
+    }
+
+    .btn-edit-department:hover {
+        background: #D9EEE5;
+        color: #24483E;
+    }
+
+    .empty-departments {
+        text-align: center;
+        padding: 45px 20px;
+        margin-top: 25px;
+        background: #EAF7EF;
+        border: 1px dashed #A9DDB7;
+        border-radius: 16px;
+        color: #55736A;
+        font-weight: 500;
+    }
+</style>
+
+<div class="container department-page">
+
+    @if (TempData["DeleteMessage"] != null)
     {
-        var departmentClass = department.DepartmentName.Contains("Software", StringComparison.OrdinalIgnoreCase)
-            ? "department-software"
-            : department.DepartmentName.Contains("Data Science", StringComparison.OrdinalIgnoreCase)
-                ? "department-data"
-                : department.DepartmentName.Contains("Applied", StringComparison.OrdinalIgnoreCase)
-                    ? "department-applied"
-                    : "department-business";
+        <div class="alert alert-warning mt-3">
+            @TempData["DeleteMessage"]
+        </div>
+    }
 
-        <div class="col-md-6 col-xl-4">
-            <div class="department-card @departmentClass">
+    <div class="department-page-header">
 
-                <div class="department-card-top">
-                    <span class="department-symbol">▦</span>
+        <div>
+            <h2>Department Management</h2>
+            <p>Manage and view all university departments.</p>
+        </div>
 
-                    <span class="department-status @(department.IsActive ? "active-status" : "inactive-status")">
-                        @(department.IsActive ? "Active" : "Inactive")
-                    </span>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-page="/Departments/Create"
+               class="btn-add-department">
+                + Add New Department
+            </a>
+        }
+
+    </div>
+
+    <div class="row g-4 mt-2">
+
+        @foreach (var department in Model.Departments)
+        {
+            <div class="col-md-6 col-xl-4">
+
+                <div class="department-card">
+
+                    <div class="department-card-top">
+
+                        <span class="department-symbol">▦</span>
+
+                        <span class="department-status @(department.IsActive ? "active-status" : "inactive-status")">
+                            @(department.IsActive ? "Active" : "Inactive")
+                        </span>
+
+                    </div>
+
+                    <h4>@department.DepartmentName</h4>
+
+                    <p>
+                        @(string.IsNullOrWhiteSpace(department.Description)
+                            ? "No description available."
+                            : department.Description)
+                    </p>
+
+                    <div class="department-card-footer">
+
+                        <span>
+                            Department ID: @department.DepartmentId
+                        </span>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <div class="d-flex gap-2">
+
+                                <a asp-page="/Departments/Edit"
+                                   asp-route-id="@department.DepartmentId"
+                                   class="btn btn-sm btn-edit-department">
+                                    Edit
+                                </a>
+
+                                <a asp-page="/Departments/Delete"
+                                   asp-route-id="@department.DepartmentId"
+                                   class="btn btn-sm btn-outline-danger">
+                                    Delete
+                                </a>
+
+                            </div>
+                        }
+
+                    </div>
+
                 </div>
 
-                <h4>@department.DepartmentName</h4>
-
-                <p>
-                    @(string.IsNullOrWhiteSpace(department.Description)
-                        ? "No description available."
-                        : department.Description)
-                </p>
-<div class="department-card-footer">
-    <span>Department ID: @department.DepartmentId</span>
-
-   @if (User.IsInRole("Admin"))
-{
-    <div>
-        <a asp-page="/Departments/Edit"
-           asp-route-id="@department.DepartmentId"
-           class="btn btn-sm btn-outline-primary">
-            Edit
-        </a>
-
-        <a asp-page="/Departments/Delete"
-           asp-route-id="@department.DepartmentId"
-           class="btn btn-sm btn-outline-danger">
-            Delete
-        </a>
-    </div>
-}
-</div>
             </div>
+        }
+
+    </div>
+
+    @if (!Model.Departments.Any())
+    {
+        <div class="empty-departments">
+            <h5 class="fw-bold">No Departments Found</h5>
+            <p class="mb-0">
+                Add your first department to get started.
+            </p>
         </div>
     }
 
 </div>
-
-@if (!Model.Departments.Any())
-{
-    <div class="empty-departments">
-        No departments found. Add your first department to get started.
-    </div>
-}

@@ -1,0 +1,227 @@
+﻿@page
+@model LAN_Department_Hub.Pages.TeacherCourseStudents.IndexModel
+
+@{
+    ViewData["Title"] = "Enrolled Students";
+}
+
+<style>
+    .enrolled-students-page {
+        padding: 25px 10px;
+        color: #263C3B;
+    }
+
+    .enrolled-header {
+        margin-bottom: 25px;
+    }
+
+        .enrolled-header h2 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .enrolled-header p {
+            color: #71847C;
+            margin-bottom: 0;
+        }
+
+    .enrolled-card {
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 14px;
+        padding: 25px;
+        box-shadow: 0 4px 15px rgba(36, 72, 62, 0.06);
+    }
+
+    .enrolled-summary {
+        background: #EAF7EF;
+        border: 1px solid #D9EEE5;
+        border-radius: 10px;
+        padding: 15px 18px;
+        margin-bottom: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+        .enrolled-summary h5 {
+            color: #24483E;
+            font-weight: 700;
+            margin: 0;
+        }
+
+    .student-count {
+        background: #42B99B;
+        color: white;
+        padding: 7px 15px;
+        border-radius: 20px;
+        font-weight: 700;
+    }
+
+    .enrolled-table {
+        margin-bottom: 0;
+        vertical-align: middle;
+    }
+
+        .enrolled-table thead th {
+            background: #EAF7EF;
+            color: #24483E;
+            font-weight: 700;
+            padding: 14px 12px;
+            border-bottom: 2px solid #D9EEE5;
+            white-space: nowrap;
+        }
+
+        .enrolled-table tbody td {
+            padding: 13px 12px;
+            color: #405B50;
+            border-color: #EAF2ED;
+        }
+
+        .enrolled-table tbody tr:hover {
+            background: #F4FBF6;
+        }
+
+    .student-number {
+        color: #27866D;
+        font-weight: 700;
+    }
+
+    .student-name {
+        color: #24483E;
+        font-weight: 600;
+    }
+
+    .empty-students {
+        text-align: center;
+        padding: 40px 20px;
+        background: #F4FBF6;
+        border: 1px dashed #B9DCC9;
+        border-radius: 12px;
+    }
+
+        .empty-students h5 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .empty-students p {
+            color: #71847C;
+            margin-bottom: 0;
+        }
+
+    .back-dashboard-btn {
+        display: inline-block;
+        margin-bottom: 22px;
+        background: #EAF7EF;
+        color: #27866D;
+        border: 1px solid #D9EEE5;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .back-dashboard-btn:hover {
+            background: #D9EEE5;
+            color: #24483E;
+        }
+
+    @@media (max-width: 768px) {
+        .enrolled-students-page {
+            padding: 15px 5px;
+        }
+
+        .enrolled-card {
+            padding: 15px;
+        }
+
+        .enrolled-summary {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="enrolled-students-page">
+
+    <div class="enrolled-header">
+        <h2>Enrolled Students</h2>
+        <p>View students enrolled in your assigned course.</p>
+    </div>
+
+    <a asp-page="/TeacherDashboard" class="back-dashboard-btn">
+        ← Back to Teacher Dashboard
+    </a>
+
+    @if (Model.Students.Count == 0)
+    {
+        <div class="enrolled-card">
+            <div class="empty-students">
+                <h5>No Enrolled Students</h5>
+                <p>
+                    No students are currently enrolled in this course.
+                </p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="enrolled-card">
+
+            <div class="enrolled-summary">
+                <h5>Enrolled Students</h5>
+
+                <span class="student-count">
+                    Total: @Model.Students.Count
+                </span>
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table enrolled-table">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Roll Number</th>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @for (int i = 0; i < Model.Students.Count; i++)
+                        {
+                            var student = Model.Students[i];
+
+                            <tr>
+                                <td>@(i + 1)</td>
+
+                                <td class="student-number">
+                                    @student.RollNumber
+                                </td>
+
+                                <td class="student-name">
+                                    @student.StudentName
+                                </td>
+
+                                <td>@student.Email</td>
+
+                                <td>@student.Phone</td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    }
+
+</div>

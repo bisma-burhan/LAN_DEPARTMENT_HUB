@@ -1,8 +1,178 @@
 ﻿@page
 @model PrivacyModel
+
 @{
     ViewData["Title"] = "Privacy Policy";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<style>
+    .privacy-page {
+        padding: 30px 10px 45px;
+        color: #263C3B;
+    }
+
+    .privacy-header {
+        background: linear-gradient(120deg, #EAF7EF, #D9EEE5);
+        border: 1px solid #D9EEE5;
+        border-radius: 20px;
+        padding: 35px;
+        margin-bottom: 28px;
+        text-align: center;
+    }
+
+    .privacy-icon {
+        width: 75px;
+        height: 75px;
+        background: #FFFFFF;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 35px;
+        margin: 0 auto 18px;
+    }
+
+    .privacy-header h1 {
+        color: #24483E;
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .privacy-header p {
+        color: #647873;
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .privacy-card {
+        background: #FFFFFF;
+        border: 1px solid #D9EEE5;
+        border-radius: 17px;
+        padding: 25px;
+        margin-bottom: 18px;
+        box-shadow: 0 5px 18px rgba(36, 72, 62, 0.05);
+    }
+
+        .privacy-card h4 {
+            color: #278C73;
+            font-size: 18px;
+            font-weight: 750;
+            margin-bottom: 12px;
+        }
+
+        .privacy-card p {
+            color: #647873;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+    .privacy-footer {
+        text-align: center;
+        color: #82948C;
+        font-size: 13px;
+        padding: 20px;
+    }
+</style>
+
+<div class="privacy-page">
+
+    <div class="privacy-header">
+
+        <div class="privacy-icon">
+            🔐
+        </div>
+
+        <h1>Privacy Policy</h1>
+
+        <p>
+            Your privacy and information security matter to us.
+            Learn how LAN Department Hub handles academic information.
+        </p>
+
+    </div>
+
+    <div class="privacy-card">
+
+        <h4>🛡️ 1. Introduction</h4>
+
+        <p>
+            LAN Department Hub is an academic management system designed
+            to organize university departments, programs, batches, sections,
+            courses, teachers, and student records.
+            This page explains the general privacy principles for using
+            the system.
+        </p>
+
+    </div>
+
+    <div class="privacy-card">
+
+        <h4>👤 2. Information We Handle</h4>
+
+        <p>
+            The system may store information required for academic
+            management, including names, email addresses, contact details,
+            student roll numbers, teacher employee numbers, course
+            enrollments, assignments, submissions, and academic results.
+        </p>
+
+    </div>
+
+    <div class="privacy-card">
+
+        <h4>🔒 3. Data Protection</h4>
+
+        <p>
+            Access to academic information should be restricted according
+            to user roles and permissions. Users should keep their login
+            credentials confidential and avoid sharing their accounts.
+        </p>
+
+    </div>
+
+    <div class="privacy-card">
+
+        <h4>🎓 4. Academic Information</h4>
+
+        <p>
+            Student records, enrollment details, assignment submissions,
+            and grades are intended for authorized academic and
+            administrative purposes.
+        </p>
+
+    </div>
+
+    <div class="privacy-card">
+
+        <h4>🤝 5. Responsible Use</h4>
+
+        <p>
+            Users are expected to access only the information they are
+            authorized to view and use the platform responsibly.
+            Unauthorized access or misuse of academic information
+            should be avoided.
+        </p>
+
+    </div>
+
+    <div class="privacy-card">
+
+        <h4>🌿 6. Privacy and Updates</h4>
+
+        <p>
+            Privacy practices may be updated as the system develops.
+            Any future changes to how information is collected, stored,
+            or used should be reflected in this policy.
+        </p>
+
+    </div>
+
+    <div class="privacy-footer">
+        🌿 © 2026 LAN Department Hub
+        <br />
+        Protecting academic information with care. 🔐
+    </div>
+
+</div>

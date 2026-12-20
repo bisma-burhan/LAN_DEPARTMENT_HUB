@@ -1,0 +1,368 @@
+﻿@page
+@model LAN_Department_Hub.Pages.Assignments.CreateModel
+
+@{
+    ViewData["Title"] = "Create Assignment";
+}
+
+<div class="create-assignment-page">
+
+    <div class="page-header">
+        <div>
+            <span class="page-label">ACADEMIC MANAGEMENT</span>
+            <h2>Create New Assignment</h2>
+            <p>Prepare and assign academic work to your students.</p>
+        </div>
+
+        <div class="header-icon">
+            <i class="bi bi-journal-plus"></i>
+        </div>
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-card-header">
+            <div>
+                <h5>Assignment Information</h5>
+                <p>Fill in the details below to create an assignment.</p>
+            </div>
+            <i class="bi bi-clipboard-check"></i>
+        </div>
+
+        <div class="form-card-body">
+
+            <form method="post">
+
+                <div asp-validation-summary="All"
+                     class="text-danger validation-summary mb-3">
+                </div>
+
+                <div class="form-section-title">
+                    <i class="bi bi-book"></i>
+                    Course Details
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="NewAssignment.TeacherCourseId"
+                           class="form-label">
+                        Select Course
+                    </label>
+
+                    <select asp-for="NewAssignment.TeacherCourseId"
+                            class="form-select">
+
+                        <option value="">-- Select Your Course --</option>
+
+                        @foreach (var course in Model.AssignedCourses)
+                        {
+                            <option value="@course.TeacherCourseId">
+                                @course.CourseCode - @course.CourseName
+                                (@course.BatchName, Semester @course.SemesterNumber)
+                            </option>
+                        }
+                    </select>
+
+                    <span asp-validation-for="NewAssignment.TeacherCourseId"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="form-section-title">
+                    <i class="bi bi-file-text"></i>
+                    Assignment Details
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="NewAssignment.Title"
+                           class="form-label">
+                        Assignment Title
+                    </label>
+
+                    <input asp-for="NewAssignment.Title"
+                           class="form-control"
+                           placeholder="Enter assignment title" />
+
+                    <span asp-validation-for="NewAssignment.Title"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="NewAssignment.Description"
+                           class="form-label">
+                        Description
+                    </label>
+
+                    <textarea asp-for="NewAssignment.Description"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Enter assignment instructions">
+                    </textarea>
+                </div>
+
+                <div class="form-section-title">
+                    <i class="bi bi-calendar-event"></i>
+                    Assignment Schedule
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="NewAssignment.AssignedDate"
+                               class="form-label">
+                            Assigned Date
+                        </label>
+
+                        <input asp-for="NewAssignment.AssignedDate"
+                               type="date"
+                               class="form-control"
+                               value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="NewAssignment.DueDate"
+                               class="form-label">
+                            Due Date
+                        </label>
+
+                        <input asp-for="NewAssignment.DueDate"
+                               type="date"
+                               class="form-control" />
+                        <span asp-validation-for="NewAssignment.DueDate"
+                              class="text-danger">
+                        </span>
+                    </div>
+                </div>
+
+                <div class="form-section-title">
+                    <i class="bi bi-award"></i>
+                    Grading Information
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="NewAssignment.TotalMarks"
+                           class="form-label">
+                        Total Marks
+                    </label>
+
+                    <input asp-for="NewAssignment.TotalMarks"
+                           type="number"
+                           step="0.01"
+                           min="0.01"
+                           class="form-control"
+                           placeholder="e.g. 20" />
+
+                    <span asp-validation-for="NewAssignment.TotalMarks"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">
+                        <i class="bi bi-check-circle"></i>
+                        Create Assignment
+                    </button>
+
+                    <a asp-page="/Assignments/Index" class="cancel-btn">
+                        <i class="bi bi-arrow-left"></i>
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .create-assignment-page {
+        padding: 25px 15px;
+        color: #263C3B;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+    }
+
+    .page-label {
+        color: #258F76;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 2px;
+    }
+
+    .page-header h2 {
+        color: #24483E;
+        font-weight: 800;
+        margin: 8px 0;
+    }
+
+    .page-header p {
+        color: #71847D;
+        margin: 0;
+    }
+
+    .header-icon {
+        width: 65px;
+        height: 65px;
+        border-radius: 17px;
+        background: #E5F6ED;
+        color: #42B99B;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 30px;
+    }
+
+    .form-card {
+        background: #FFFFFF;
+        border: 1px solid #D9EEE5;
+        border-radius: 17px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(36, 100, 78, 0.06);
+        max-width: 950px;
+    }
+
+    .form-card-header {
+        background: #EAF7EF;
+        padding: 22px 27px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #D9EEE5;
+    }
+
+        .form-card-header h5 {
+            color: #24483E;
+            font-weight: 750;
+            margin-bottom: 5px;
+        }
+
+        .form-card-header p {
+            color: #71847D;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .form-card-header > i {
+            color: #42B99B;
+            font-size: 28px;
+        }
+
+    .form-card-body {
+        padding: 28px;
+    }
+
+    .form-section-title {
+        color: #258F76;
+        font-weight: 750;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding-bottom: 11px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #EAF3EE;
+    }
+
+        .form-section-title:not(:first-child) {
+            margin-top: 12px;
+        }
+
+    .form-label {
+        color: #36594D;
+        font-weight: 650;
+        font-size: 13px;
+        margin-bottom: 9px;
+    }
+
+    .form-control,
+    .form-select {
+        border: 1px solid #D9EEE5;
+        border-radius: 10px;
+        padding: 12px 14px;
+        color: #36594D;
+        font-size: 14px;
+        background-color: #FFFFFF;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #42B99B;
+            box-shadow: 0 0 0 3px rgba(66, 185, 155, 0.13);
+        }
+
+        .form-control::placeholder {
+            color: #A0B2A9;
+        }
+
+    .text-danger {
+        font-size: 12px;
+        margin-top: 5px;
+        display: block;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        border-top: 1px solid #EAF3EE;
+        padding-top: 22px;
+        margin-top: 15px;
+    }
+
+    .submit-btn,
+    .cancel-btn {
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-weight: 650;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.2s;
+        border: none;
+    }
+
+    .submit-btn {
+        background: #42B99B;
+        color: #FFFFFF;
+    }
+
+        .submit-btn:hover {
+            background: #258F76;
+        }
+
+    .cancel-btn {
+        background: #EAF7EF;
+        color: #368C70;
+    }
+
+        .cancel-btn:hover {
+            background: #A9DDB7;
+            color: #245B4D;
+        }
+
+    @@media (max-width: 576px) {
+        .form-card-body {
+            padding: 20px;
+        }
+
+        .page-header {
+            align-items: flex-start;
+        }
+
+        .header-icon {
+            width: 48px;
+            height: 48px;
+            font-size: 22px;
+        }
+    }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

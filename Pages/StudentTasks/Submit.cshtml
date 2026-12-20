@@ -1,0 +1,306 @@
+﻿@page
+@model LAN_Department_Hub.Pages.StudentTasks.SubmitModel
+
+@{
+    ViewData["Title"] = "Submit Work";
+}
+
+<style>
+    .submit-page {
+        padding: 10px 0 30px;
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    .submit-header {
+        background: linear-gradient(135deg, #eaf7ef, #d9eee5);
+        border: 1px solid #d1e9dc;
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 24px;
+    }
+
+        .submit-header h2 {
+            color: #24483e;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .submit-header p {
+            color: #60766d;
+            margin-bottom: 0;
+        }
+
+    .submit-card {
+        background: #ffffff;
+        border: 1px solid #dcece3;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(36, 72, 62, 0.06);
+        margin-bottom: 22px;
+    }
+
+    .submit-card-header {
+        background: #42b99b;
+        color: #ffffff;
+        padding: 16px 22px;
+        font-weight: 600;
+        font-size: 17px;
+    }
+
+    .submit-card-body {
+        padding: 24px;
+    }
+
+    .task-title {
+        color: #24483e;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .task-detail {
+        background: #f5fbf7;
+        border: 1px solid #e1efe6;
+        border-radius: 9px;
+        padding: 13px 15px;
+        margin-bottom: 12px;
+        color: #405b52;
+    }
+
+        .task-detail strong {
+            color: #24483e;
+        }
+
+    .task-description {
+        line-height: 1.7;
+        white-space: pre-wrap;
+    }
+
+    .form-label {
+        color: #24483e;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        border: 1px solid #cfe5d8;
+        border-radius: 9px;
+        padding: 11px 13px;
+    }
+
+        .form-control:focus {
+            border-color: #42b99b;
+            box-shadow: 0 0 0 0.2rem rgba(66, 185, 155, 0.15);
+        }
+
+    textarea.form-control {
+        resize: vertical;
+    }
+
+    .upload-help {
+        color: #71847a;
+        font-size: 13px;
+        margin-top: 8px;
+    }
+
+    .submit-work-btn {
+        background: #42b99b;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 22px;
+        font-weight: 600;
+    }
+
+        .submit-work-btn:hover {
+            background: #299b7e;
+            color: #ffffff;
+        }
+
+    .cancel-btn {
+        background: #edf3ef;
+        color: #405b52;
+        border: 1px solid #d7e5dc;
+        border-radius: 8px;
+        padding: 10px 22px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .cancel-btn:hover {
+            background: #dcece3;
+            color: #24483e;
+        }
+
+    .no-task-card {
+        background: #fff9e9;
+        border: 1px solid #f0e1b7;
+        border-radius: 13px;
+        padding: 22px;
+        color: #80672d;
+    }
+
+        .no-task-card h5 {
+            font-weight: 700;
+        }
+
+    @@media (max-width: 576px) {
+        .submit-header {
+            padding: 18px;
+        }
+
+            .submit-header h2 {
+                font-size: 22px;
+            }
+
+        .submit-card-body {
+            padding: 17px;
+        }
+    }
+</style>
+
+<div class="container submit-page">
+
+    <div class="submit-header">
+        <h2>Submit Your Work</h2>
+        <p>Complete your assignment or lab task and submit your work before the deadline.</p>
+    </div>
+
+    @if (Model.SelectedTask != null)
+    {
+        <div class="submit-card">
+
+            <div class="submit-card-header">
+                📘 Task Details
+            </div>
+
+            <div class="submit-card-body">
+
+                <h5 class="task-title">
+                    @Model.SelectedTask.Title
+                </h5>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="task-detail">
+                            <strong>Task Type:</strong>
+                            @Model.SelectedTask.TaskType
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="task-detail">
+                            <strong>Total Marks:</strong>
+                            @Model.SelectedTask.TotalMarks
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="task-detail">
+                            <strong>Assigned Date:</strong>
+                            @Model.SelectedTask.AssignedDate.ToString("dd-MMM-yyyy")
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="task-detail">
+                            <strong>Due Date:</strong>
+                            @Model.SelectedTask.DueDate.ToString("dd-MMM-yyyy")
+                        </div>
+                    </div>
+                </div>
+
+                <div class="task-detail mb-0">
+                    <strong>Description:</strong>
+                    <div class="task-description mt-2">
+                        @Model.SelectedTask.Description
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="submit-card">
+
+            <div class="submit-card-header">
+                📝 Submission Form
+            </div>
+
+            <div class="submit-card-body">
+
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger">
+                        @Model.ErrorMessage
+                    </div>
+                }
+
+                <form method="post"
+                      enctype="multipart/form-data"
+                      asp-route-assignmentId="@Model.AssignmentId"
+                      asp-route-labTaskId="@Model.LabTaskId">
+
+                    <div class="mb-4">
+
+                        <label asp-for="SubmissionText" class="form-label">
+                            Write Your Answer
+                        </label>
+
+                        <textarea asp-for="SubmissionText"
+                                  class="form-control"
+                                  rows="7"
+                                  placeholder="Write your assignment or lab task answer here..."></textarea>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label asp-for="UploadedFile" class="form-label">
+                            Upload Your File
+                        </label>
+
+                        <input type="file"
+                               asp-for="UploadedFile"
+                               class="form-control"
+                               accept=".pdf,.doc,.docx,.txt,.zip" />
+
+                        <div class="upload-help">
+                            Allowed formats: PDF, DOC, DOCX, TXT, ZIP.
+                            Maximum size: 10 MB.
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                        <button type="submit" class="submit-work-btn">
+                            Submit Work
+                        </button>
+
+                        <a asp-page="/StudentTasks/Index" class="cancel-btn">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="no-task-card mb-3">
+            <h5>Task Not Found</h5>
+            <p class="mb-0">
+                The selected task could not be found. Please return to your tasks.
+            </p>
+        </div>
+
+        <a asp-page="/StudentTasks/Index" class="cancel-btn">
+            Back to Tasks
+        </a>
+    }
+
+</div>

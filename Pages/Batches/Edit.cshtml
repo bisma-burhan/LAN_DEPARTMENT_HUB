@@ -1,69 +1,220 @@
-﻿
-@page "{id:int}"
+﻿@page "{id:int}"
 @model LAN_Department_Hub.Pages.Batches.EditModel
 
 @{
     ViewData["Title"] = "Edit Batch";
 }
 
-<div class="department-page-header">
-    <div>
-        <h2>Edit Academic Batch</h2>
-        <p>Update batch information.</p>
+<style>
+    .batch-edit-page {
+        max-width: 850px;
+        margin: 0 auto;
+    }
+
+    .batch-edit-header {
+        background: linear-gradient(135deg, #42B99B, #A9DDB7);
+        color: #24483E;
+        padding: 28px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+    }
+
+    .batch-edit-card {
+        background: #FFFFFF;
+        border: 1px solid #D9EEE5;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(36, 72, 62, 0.07);
+    }
+
+    .batch-edit-card-header {
+        background: #EAF7EF;
+        color: #24483E;
+        padding: 18px 24px;
+        font-weight: 700;
+        border-bottom: 1px solid #D9EEE5;
+    }
+
+    .batch-edit-card-body {
+        padding: 28px;
+    }
+
+    .form-label {
+        color: #263C3B;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-control,
+    .form-select {
+        border: 1px solid #D9EEE5;
+        border-radius: 9px;
+        padding: 11px 13px;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #42B99B;
+            box-shadow: 0 0 0 0.2rem rgba(66, 185, 155, 0.15);
+        }
+
+    .form-check-input:checked {
+        background-color: #42B99B;
+        border-color: #42B99B;
+    }
+
+    .form-check-label {
+        color: #263C3B;
+        font-weight: 600;
+    }
+
+    .btn-save {
+        background: #42B99B;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 11px 23px;
+        font-weight: 600;
+    }
+
+        .btn-save:hover {
+            background: #319E83;
+            color: white;
+        }
+
+    .btn-cancel {
+        background: #EAF7EF;
+        color: #24483E;
+        border: 1px solid #D9EEE5;
+        border-radius: 9px;
+        padding: 11px 23px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .btn-cancel:hover {
+            background: #D9EEE5;
+            color: #24483E;
+        }
+
+    .section-title {
+        color: #319E83;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="batch-edit-page">
+
+    <div class="batch-edit-header">
+        <h2 class="mb-2">Edit Academic Batch</h2>
+        <p class="mb-0">
+            Update the program, batch name, academic years, and status.
+        </p>
     </div>
+
+    <div class="batch-edit-card">
+
+        <div class="batch-edit-card-header">
+            Batch Information
+        </div>
+
+        <div class="batch-edit-card-body">
+
+            <form method="post">
+
+                <input type="hidden" asp-for="Batch.BatchId" />
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-4">
+                </div>
+
+                <h5 class="section-title">Academic Details</h5>
+
+                <div class="mb-4">
+                    <label asp-for="Batch.ProgramId" class="form-label">
+                        Select Program
+                    </label>
+
+                    <select asp-for="Batch.ProgramId"
+                            asp-items="Model.ProgramList"
+                            class="form-select">
+                        <option value="">Select Program</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Batch.BatchName" class="form-label">
+                        Batch Name
+                    </label>
+
+                    <input asp-for="Batch.BatchName"
+                           class="form-control"
+                           placeholder="Enter batch name" />
+                </div>
+
+                <hr class="my-4" />
+
+                <h5 class="section-title">Academic Duration</h5>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Batch.StartYear" class="form-label">
+                            Start Year
+                        </label>
+
+                        <input asp-for="Batch.StartYear"
+                               type="number"
+                               class="form-control"
+                               placeholder="Example: 2026" />
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label asp-for="Batch.EndYear" class="form-label">
+                            End Year
+                        </label>
+
+                        <input asp-for="Batch.EndYear"
+                               type="number"
+                               class="form-control"
+                               placeholder="Example: 2030" />
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="form-check mb-4">
+                    <input asp-for="Batch.IsActive"
+                           class="form-check-input" />
+
+                    <label asp-for="Batch.IsActive"
+                           class="form-check-label">
+                        Active Batch
+                    </label>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button type="submit" class="btn-save">
+                        Save Changes
+                    </button>
+
+                    <a asp-page="/Batches/Index"
+                       class="btn-cancel">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
 </div>
 
-<div class="program-form-card">
-    <form method="post">
-
-        <input type="hidden" asp-for="Batch.BatchId" />
-
-        <div asp-validation-summary="All" class="text-danger mb-3"></div>
-
-        <div class="mb-3">
-            <label asp-for="Batch.ProgramId">Program</label>
-            <select asp-for="Batch.ProgramId"
-                    asp-items="Model.ProgramList"
-                    class="form-select">
-                <option value="">Select Program</option>
-            </select>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="Batch.BatchName">Batch Name</label>
-            <input asp-for="Batch.BatchName" class="form-control" />
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="Batch.StartYear">Start Year</label>
-            <input asp-for="Batch.StartYear"
-                   type="number"
-                   class="form-control" />
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="Batch.EndYear">End Year</label>
-            <input asp-for="Batch.EndYear"
-                   type="number"
-                   class="form-control" />
-        </div>
-
-        <div class="form-check mb-4">
-            <input asp-for="Batch.IsActive" class="form-check-input" />
-            <label asp-for="Batch.IsActive" class="form-check-label">
-                Active Batch
-            </label>
-        </div>
-
-        <button type="submit" class="btn btn-primary">
-            Save Changes
-        </button>
-
-        <a asp-page="/Batches/Index"
-           class="btn btn-secondary ms-2">
-            Cancel
-        </a>
-
-    </form>
-</div>
-
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

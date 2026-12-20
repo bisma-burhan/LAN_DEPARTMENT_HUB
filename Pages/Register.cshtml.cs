@@ -54,9 +54,9 @@ namespace LAN_Department_Hub.Pages
             {
                 Message = "This email is already registered.";
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                Message = "Something went wrong. Please try again.";
+                Message = "Registration Error: " + ex.Message;
             }
 
             return Page();

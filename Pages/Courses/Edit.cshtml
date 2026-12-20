@@ -1,0 +1,200 @@
+﻿
+@page
+@model LAN_Department_Hub.Pages.Courses.EditModel
+
+@{
+    ViewData["Title"] = "Edit Course";
+}
+
+<style>
+    .course-edit-page {
+        max-width: 850px;
+        margin: 30px auto;
+    }
+
+    .course-edit-header {
+        background: linear-gradient(135deg, #42B99B, #A9DDB7);
+        color: #24483E;
+        padding: 28px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+    }
+
+    .course-edit-card {
+        border: 1px solid #D9EEE5;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(36, 72, 62, 0.08);
+    }
+
+    .course-edit-card .card-header {
+        background: #EAF7EF;
+        color: #24483E;
+        padding: 18px 24px;
+        border-bottom: 1px solid #D9EEE5;
+    }
+
+    .course-edit-card .card-body {
+        padding: 28px;
+    }
+
+    .course-edit-page .form-label {
+        color: #263C3B;
+        font-weight: 600;
+    }
+
+    .course-edit-page .form-control {
+        border: 1px solid #CFE5D9;
+        border-radius: 9px;
+        padding: 10px 12px;
+    }
+
+    .course-edit-page .form-control:focus {
+        border-color: #42B99B;
+        box-shadow: 0 0 0 0.2rem rgba(66, 185, 155, 0.15);
+    }
+
+    .btn-course-save {
+        background: #42B99B;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 10px 24px;
+        font-weight: 600;
+    }
+
+    .btn-course-save:hover {
+        background: #329E83;
+        color: white;
+    }
+
+    .btn-course-cancel {
+        background: #EAF7EF;
+        color: #24483E;
+        border: 1px solid #D9EEE5;
+        border-radius: 9px;
+        padding: 10px 24px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .btn-course-cancel:hover {
+        background: #D9EEE5;
+        color: #24483E;
+    }
+</style>
+
+<div class="container course-edit-page">
+
+    <div class="course-edit-header">
+        <h2 class="fw-bold mb-2">Edit Course</h2>
+        <p class="mb-0">
+            Update the academic course information below.
+        </p>
+    </div>
+
+    <div class="card course-edit-card">
+
+        <div class="card-header">
+            <h5 class="mb-0 fw-bold">Course Information</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <input type="hidden" asp-for="Course.CourseId" />
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <h6 class="fw-bold mb-3" style="color:#329E83;">
+                    Academic Details
+                </h6>
+
+                <div class="mb-3">
+                    <label asp-for="Course.ProgramId"
+                           class="form-label">Program ID</label>
+
+                    <input asp-for="Course.ProgramId"
+                           type="number"
+                           min="1"
+                           class="form-control"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Course.CourseCode"
+                           class="form-label">Course Code</label>
+
+                    <input asp-for="Course.CourseCode"
+                           class="form-control"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Course.CourseName"
+                           class="form-label">Course Name</label>
+
+                    <input asp-for="Course.CourseName"
+                           class="form-control"
+                           required />
+                </div>
+
+                <hr style="border-color:#D9EEE5;" />
+
+                <h6 class="fw-bold mb-3" style="color:#329E83;">
+                    Course Information
+                </h6>
+
+                <div class="mb-3">
+                    <label asp-for="Course.CreditHours"
+                           class="form-label">Credit Hours</label>
+
+                    <input asp-for="Course.CreditHours"
+                           type="number"
+                           min="1"
+                           class="form-control"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Course.Description"
+                           class="form-label">Description</label>
+
+                    <textarea asp-for="Course.Description"
+                              class="form-control"
+                              rows="3"></textarea>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input asp-for="Course.IsActive"
+                           class="form-check-input" />
+
+                    <label asp-for="Course.IsActive"
+                           class="form-check-label fw-semibold">
+                        Active Course
+                    </label>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button type="submit" class="btn btn-course-save">
+                        Update Course
+                    </button>
+
+                    <a asp-page="Index" class="btn-course-cancel">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

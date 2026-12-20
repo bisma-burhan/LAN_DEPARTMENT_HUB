@@ -1,54 +1,192 @@
-﻿
-@page "{id:int}"
+﻿@page "{id:int}"
 @model LAN_Department_Hub.Pages.Sections.EditModel
 
 @{
     ViewData["Title"] = "Edit Section";
 }
 
-<div class="department-page-header">
-    <div>
+<style>
+    .section-edit-page {
+        padding: 10px 0 30px;
+        color: #263C3B;
+    }
+
+    .section-edit-header {
+        background: linear-gradient(135deg, #EAF7EF, #D9EEE5);
+        border-left: 5px solid #42B99B;
+        border-radius: 14px;
+        padding: 24px 28px;
+        margin-bottom: 25px;
+    }
+
+        .section-edit-header h2 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .section-edit-header p {
+            color: #60766D;
+            margin: 0;
+        }
+
+    .section-edit-card {
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 14px;
+        padding: 28px;
+        box-shadow: 0 4px 14px rgba(36, 72, 62, 0.07);
+        max-width: 750px;
+    }
+
+        .section-edit-card h4 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .section-edit-card .form-description {
+            color: #71847B;
+            margin-bottom: 24px;
+        }
+
+        .section-edit-card label {
+            color: #315D4D;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .section-edit-card .form-control,
+        .section-edit-card .form-select {
+            border: 1px solid #D1E7D9;
+            border-radius: 8px;
+            padding: 11px 13px;
+        }
+
+            .section-edit-card .form-control:focus,
+            .section-edit-card .form-select:focus {
+                border-color: #42B99B;
+                box-shadow: 0 0 0 3px rgba(66, 185, 155, 0.13);
+            }
+
+        .section-edit-card .form-check-input:checked {
+            background-color: #42B99B;
+            border-color: #42B99B;
+        }
+
+        .section-edit-card .form-check-label {
+            margin-left: 5px;
+        }
+
+    .section-save-btn {
+        background: #42B99B;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 600;
+    }
+
+        .section-save-btn:hover {
+            background: #319B80;
+            color: white;
+        }
+
+    .section-cancel-btn {
+        background: #EAF7EF;
+        color: #315D4D;
+        border: 1px solid #D1E7D9;
+        border-radius: 8px;
+        padding: 10px 20px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .section-cancel-btn:hover {
+            background: #D9EEE5;
+            color: #24483E;
+        }
+
+    @@media (max-width: 576px) {
+        .section-edit-header,
+        .section-edit-card {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="section-edit-page">
+
+    <div class="section-edit-header">
         <h2>Edit Class Section</h2>
         <p>Update section information.</p>
     </div>
-</div>
 
-<div class="program-form-card">
-    <form method="post">
+    <div class="section-edit-card">
 
-        <input type="hidden" asp-for="Section.SectionId" />
+        <h4>Section Information</h4>
+        <p class="form-description">
+            Update the batch, section name, and status below.
+        </p>
 
-        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+        <form method="post">
 
-        <div class="mb-3">
-            <label asp-for="Section.BatchId">Batch</label>
-            <select asp-for="Section.BatchId"
-                    asp-items="Model.BatchList"
-                    class="form-select">
-                <option value="">Select Batch</option>
-            </select>
-        </div>
+            <input type="hidden" asp-for="Section.SectionId" />
 
-        <div class="mb-3">
-            <label asp-for="Section.SectionName">Section Name</label>
-            <input asp-for="Section.SectionName" class="form-control" />
-        </div>
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3"></div>
 
-        <div class="form-check mb-4">
-            <input asp-for="Section.IsActive" class="form-check-input" />
-            <label asp-for="Section.IsActive" class="form-check-label">
-                Active Section
-            </label>
-        </div>
+            <div class="mb-4">
+                <label asp-for="Section.BatchId">Batch</label>
 
-        <button type="submit" class="btn btn-primary">
-            Save Changes
-        </button>
+                <select asp-for="Section.BatchId"
+                        asp-items="Model.BatchList"
+                        class="form-select">
 
-        <a asp-page="/Sections/Index"
-           class="btn btn-secondary ms-2">
-            Cancel
-        </a>
+                    <option value="">Select Batch</option>
 
-    </form>
+                </select>
+
+                <span asp-validation-for="Section.BatchId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Section.SectionName">Section Name</label>
+
+                <input asp-for="Section.SectionName"
+                       class="form-control"
+                       placeholder="Enter section name" />
+
+                <span asp-validation-for="Section.SectionName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-4">
+                <input asp-for="Section.IsActive"
+                       class="form-check-input" />
+
+                <label asp-for="Section.IsActive"
+                       class="form-check-label">
+                    Active Section
+                </label>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <button type="submit" class="section-save-btn">
+                    Save Changes
+                </button>
+
+                <a asp-page="/Sections/Index"
+                   class="section-cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
 </div>

@@ -36,6 +36,20 @@ namespace LAN_Department_Hub.Pages
                 return Page();
             }
 
+            // CHECK STUDENT ACCOUNT LINK
+            if (user.Role == "Student" && !user.StudentId.HasValue)
+            {
+                Message = "Your student account is not linked yet. Please contact the administrator.";
+                return Page();
+            }
+
+            // CHECK TEACHER ACCOUNT LINK
+            if (user.Role == "Teacher" && !user.TeacherId.HasValue)
+            {
+                Message = "Your teacher account is not linked yet. Please contact the administrator.";
+                return Page();
+            }
+
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.NameIdentifier,
@@ -47,6 +61,24 @@ namespace LAN_Department_Hub.Pages
 
                 new Claim(ClaimTypes.Role, user.Role)
             };
+
+            // STORE STUDENT ID IN LOGIN CLAIMS
+            if (user.StudentId.HasValue)
+            {
+                claims.Add(new Claim(
+                    "StudentId",
+                    user.StudentId.Value.ToString()
+                ));
+            }
+
+            // STORE TEACHER ID IN LOGIN CLAIMS
+            if (user.TeacherId.HasValue)
+            {
+                claims.Add(new Claim(
+                    "TeacherId",
+                    user.TeacherId.Value.ToString()
+                ));
+            }
 
             var identity = new ClaimsIdentity(
                 claims,

@@ -5,46 +5,394 @@
     ViewData["Title"] = "Admin Dashboard";
 }
 
-<div class="container mt-5">
+<style>
+    .admin-dashboard {
+        padding: 25px 15px;
+        color: #263C3B;
+    }
 
-    <h2>Admin Dashboard</h2>
+    .dashboard-welcome {
+        background: linear-gradient(120deg, #42B99B, #A9DDB7);
+        border-radius: 20px;
+        padding: 35px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 35px;
+        box-shadow: 0 8px 22px rgba(36, 100, 78, 0.10);
+    }
 
-    <p>Welcome to LAN Department Hub!</p>
+    .welcome-label {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #174F43;
+    }
 
-    <hr />
+    .dashboard-welcome h2 {
+        font-weight: 800;
+        margin: 10px 0;
+        color: #173F37;
+    }
 
-    <h4>Admin Controls</h4>
+    .dashboard-welcome p {
+        margin: 0;
+        color: #245B4D;
+    }
 
-    <div class="row mt-4">
+    .welcome-icon {
+        font-size: 65px;
+        color: #FFFFFF;
+        opacity: 0.8;
+    }
 
-        <div class="col-md-4 mb-3">
-            <div class="card p-3">
+    .section-heading {
+        margin-bottom: 12px;
+    }
+
+        .section-heading h4 {
+            font-weight: 750;
+            color: #24483E;
+            margin-bottom: 5px;
+        }
+
+        .section-heading p {
+            color: #668078;
+            margin: 0;
+        }
+
+    .admin-card {
+        height: 100%;
+        min-height: 245px;
+        background: #FFFFFF;
+        border: 1px solid #D9EEE5;
+        border-radius: 18px;
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        transition: 0.25s ease;
+        box-shadow: 0 5px 18px rgba(36, 100, 78, 0.06);
+    }
+
+        .admin-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(36, 100, 78, 0.12);
+            border-color: #42B99B;
+        }
+
+    .admin-card-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: #E5F6ED;
+        color: #249B7D;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+        margin-bottom: 20px;
+    }
+
+    .admin-card h5 {
+        font-weight: 750;
+        margin-bottom: 10px;
+        color: #24483E;
+    }
+
+    .admin-card p {
+        color: #71847D;
+        line-height: 1.6;
+        font-size: 14px;
+        flex-grow: 1;
+    }
+
+    .admin-btn {
+        background: #42B99B;
+        color: #FFFFFF;
+        text-decoration: none;
+        padding: 11px 15px;
+        border-radius: 10px;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.2s;
+    }
+
+        .admin-btn:hover {
+            background: #258F76;
+            color: #FFFFFF;
+        }
+
+    .card-note {
+        background: #EAF7EF;
+        color: #368C70;
+        padding: 11px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .admin-footer {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid #D9EEE5;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #668078;
+        font-size: 14px;
+    }
+
+    .logout-btn {
+        border: 1px solid #42B99B;
+        background: #FFFFFF;
+        color: #258F76;
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+        .logout-btn:hover {
+            background: #42B99B;
+            color: #FFFFFF;
+        }
+
+    @@media (max-width: 576px) {
+        .dashboard-welcome {
+            padding: 25px 20px;
+        }
+
+        .welcome-icon {
+            font-size: 40px;
+        }
+
+        .admin-footer {
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+    }
+</style>
+
+<div class="admin-dashboard">
+
+    <!-- WELCOME SECTION -->
+    <div class="dashboard-welcome">
+
+        <div>
+            <span class="welcome-label">ADMINISTRATION</span>
+            <h2>Admin Dashboard</h2>
+            <p>
+                Welcome to LAN Department Hub!
+                Manage your department from one place.
+            </p>
+        </div>
+
+        <div class="welcome-icon">
+            <i class="bi bi-grid-1x2-fill"></i>
+        </div>
+
+    </div>
+
+    <!-- MANAGEMENT SECTION -->
+    <div class="section-heading">
+        <h4>Admin Controls</h4>
+        <p>Manage users, department information and academic activities.</p>
+    </div>
+
+    <div class="row g-4 mt-2">
+
+        <!-- USERS -->
+        <div class="col-md-6 col-xl-4">
+            <div class="admin-card">
+
+                <div class="admin-card-icon">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+
                 <h5>Manage Users</h5>
-                <p>Add and manage teachers and students.</p>
+
+                <p>
+                    Connect student login accounts with their academic records.
+                </p>
+
+                <a asp-page="/Users/LinkStudent" class="admin-btn">
+                    Link Student Account
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
             </div>
         </div>
 
-        <div class="col-md-4 mb-3">
-            <div class="card p-3">
+        <!-- DEPARTMENTS -->
+        <div class="col-md-6 col-xl-4">
+            <div class="admin-card">
+
+                <div class="admin-card-icon">
+                    <i class="bi bi-building"></i>
+                </div>
+
                 <h5>Manage Department</h5>
-                <p>Manage programs, batches and sections.</p>
+
+                <p>
+                    Manage department programs, batches and sections.
+                </p>
+
+                <a asp-page="/Hierarchy/Index" class="admin-btn">
+                    View Academic Hierarchy
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
             </div>
         </div>
 
-        <div class="col-md-4 mb-3">
-            <div class="card p-3">
-                <h5>View Reports</h5>
-                <p>View department activities and records.</p>
+        <!-- REPORTS -->
+        <div class="col-md-6 col-xl-4">
+            <div class="admin-card">
+
+                <div class="admin-card-icon">
+                    <i class="bi bi-file-earmark-bar-graph"></i>
+                </div>
+
+                <h5>Academic Records</h5>
+
+                <p>
+                    Access student, course and enrollment records.
+                </p>
+
+                <a asp-page="/Students/Index" class="admin-btn">
+                    View Student Records
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- BATCH COURSES -->
+        <div class="col-md-6 col-xl-4">
+            <div class="admin-card">
+
+                <div class="admin-card-icon">
+                    <i class="bi bi-journal-check"></i>
+                </div>
+
+                <h5>Assign Courses to Batches</h5>
+
+                <p>
+                    Assign courses to specific batches and semesters.
+                </p>
+
+                <a asp-page="/BatchCourses/Assign" class="admin-btn">
+                    Assign Courses
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- TEACHERS -->
+        <div class="col-md-6 col-xl-4">
+            <div class="admin-card">
+
+                <div class="admin-card-icon">
+                    <i class="bi bi-person-workspace"></i>
+                </div>
+
+                <h5>Manage Teachers</h5>
+
+                <p>
+                    Add, update and manage teacher information.
+                </p>
+
+                <a asp-page="/Teacher/Index" class="admin-btn">
+                    Manage Teachers
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- TEACHER COURSE ASSIGNMENT -->
+        <div class="col-md-6 col-xl-4">
+            <div class="admin-card">
+
+                <div class="admin-card-icon">
+                    <i class="bi bi-person-video3"></i>
+                </div>
+
+                <h5>Teacher Course Assignment</h5>
+
+                <p>
+                    Assign courses and batches to teachers.
+                </p>
+
+                <a asp-page="/TeacherCourses/Index" class="admin-btn">
+                    Assign Teacher Courses
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- COURSES -->
+        <div class="col-md-6 col-xl-4">
+            <div class="admin-card">
+
+                <div class="admin-card-icon">
+                    <i class="bi bi-book-half"></i>
+                </div>
+
+                <h5>Manage Courses</h5>
+
+                <p>
+                    View and manage available academic courses.
+                </p>
+
+                <a asp-page="/Courses/Index" class="admin-btn">
+                    Manage Courses
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- ENROLLMENTS -->
+        <div class="col-md-6 col-xl-4">
+            <div class="admin-card">
+
+                <div class="admin-card-icon">
+                    <i class="bi bi-card-checklist"></i>
+                </div>
+
+                <h5>Manage Enrollments</h5>
+
+                <p>
+                    View and manage student course enrollments.
+                </p>
+
+                <a asp-page="/Enrollments/Index" class="admin-btn">
+                    Manage Enrollments
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
             </div>
         </div>
 
     </div>
 
-    <form method="post" asp-page="/Logout">
-        <button type="submit" class="btn btn-danger">
-            Logout
-        </button>
-    </form>
+    <!-- FOOTER -->
+    <div class="admin-footer">
+
+        <span>LAN Department Hub</span>
+
+        <form method="post" asp-page="/Logout">
+            <button type="submit" class="logout-btn">
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+            </button>
+        </form>
+
+    </div>
 
 </div>
-

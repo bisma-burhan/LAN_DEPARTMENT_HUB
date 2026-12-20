@@ -5,162 +5,393 @@
     ViewData["Title"] = "Sections";
 }
 
-@if (TempData["DeleteSectionMessage"] != null)
-{
-    <div class="alert alert-warning mt-3">
-        @TempData["DeleteSectionMessage"]
-    </div>
-}
+<style>
+    .section-page {
+        padding: 10px 0 30px;
+        color: #263C3B;
+    }
 
-<div class="section-page-header">
-    <div>
-        <h2>Section Management</h2>
-        <p>Create and manage class sections within academic batches.</p>
-    </div>
-</div>
+    .section-page-header {
+        background: linear-gradient(135deg, #EAF7EF, #D9EEE5);
+        border-left: 5px solid #42B99B;
+        border-radius: 14px;
+        padding: 24px 28px;
+        margin-bottom: 25px;
+    }
 
-@if (User.IsInRole("Admin"))
-{
-    <div class="section-form-card">
-        <h4>Add New Section</h4>
-        <p class="form-description">Enter the details of the new class section.</p>
+        .section-page-header h2 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
 
-        <form method="post">
+        .section-page-header p {
+            color: #60766D;
+            margin: 0;
+        }
 
-            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+    .section-form-card {
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 14px;
+        padding: 25px;
+        margin-bottom: 35px;
+        box-shadow: 0 4px 14px rgba(36, 72, 62, 0.06);
+    }
 
-            <div class="row g-3">
+        .section-form-card h4,
+        .section-list-header h4 {
+            color: #24483E;
+            font-weight: 700;
+        }
 
+    .form-description,
+    .section-list-header p {
+        color: #71847B;
+        margin-bottom: 20px;
+    }
 
-                <div class="col-md-6">
-                    <label asp-for="SelectedProgramId">Select Program</label>
+    .section-form-card label {
+        color: #315D4D;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
 
-                    <select asp-for="SelectedProgramId"
-                            asp-items="Model.ProgramList"
-                            class="form-select"
-                            id="programSelect">
-                        <option value="">-- Select Program --</option>
-                    </select>
-                </div>
+    .section-form-card .form-control,
+    .section-form-card .form-select {
+        border: 1px solid #D1E7D9;
+        border-radius: 8px;
+        padding: 10px 12px;
+    }
 
-                <div class="col-md-6">
-                    <label asp-for="NewSection.BatchId">Select Batch</label>
+        .section-form-card .form-control:focus,
+        .section-form-card .form-select:focus {
+            border-color: #42B99B;
+            box-shadow: 0 0 0 3px rgba(66, 185, 155, 0.13);
+        }
 
-                    <select asp-for="NewSection.BatchId"
-                            class="form-select"
-                            id="batchSelect">
+    .section-save-btn {
+        background: #42B99B;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 600;
+    }
 
-                        <option value="">-- Select Batch --</option>
+        .section-save-btn:hover {
+            background: #319B80;
+            color: white;
+        }
 
-                        @foreach (var batch in Model.BatchList)
-                        {
-                            <option value="@batch.BatchId"
-                                    data-program-id="@batch.ProgramId">
-                                @batch.BatchName
-                            </option>
-                        }
-                    </select>
-                </div>
+    .section-list-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
 
+        .section-list-header p {
+            margin-bottom: 0;
+        }
 
-                <div class="col-md-6">
-                    <label asp-for="NewSection.SectionName">Section Name</label>
-                    <input asp-for="NewSection.SectionName"
-                           class="form-control"
-                           placeholder="Example: A or Morning A" />
-                </div>
+    .section-count {
+        background: #D9EEE5;
+        color: #24765F;
+        padding: 9px 16px;
+        border-radius: 20px;
+        font-weight: 700;
+    }
 
-                <div class="col-12">
-                    <div class="form-check">
-                        <input asp-for="NewSection.IsActive"
-                               class="form-check-input" />
-                        <label asp-for="NewSection.IsActive"
-                               class="form-check-label">
-                            Active Section
-                        </label>
-                    </div>
-                </div>
+    .section-card {
+        height: 100%;
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 4px 14px rgba(36, 72, 62, 0.06);
+        transition: 0.2s ease;
+    }
 
-            </div>
+        .section-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(36, 72, 62, 0.11);
+        }
 
-            <div class="mt-4">
-                <button type="submit" class="btn btn-primary">
-                    + Save Section
-                </button>
-            </div>
+    .section-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+    }
 
-        </form>
-    </div>
-}
+    .section-icon {
+        width: 43px;
+        height: 43px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #EAF7EF;
+        color: #319B80;
+        border-radius: 11px;
+        font-size: 23px;
+    }
 
-<div class="section-list-header">
-    <div>
-        <h4>All Class Sections</h4>
-        <p>View all registered sections.</p>
-    </div>
+    .section-status {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
 
-    <span class="section-count">
-        Total: @Model.Sections.Count
-    </span>
-</div>
+    .active-status {
+        background: #D9F2E3;
+        color: #24764B;
+    }
 
-<div class="row g-4">
+    .inactive-status {
+        background: #FCE8E5;
+        color: #B64A3F;
+    }
 
-    @foreach (var item in Model.Sections)
+    .section-card h5 {
+        color: #24483E;
+        font-weight: 700;
+        margin-bottom: 17px;
+    }
+
+    .section-details {
+        border-top: 1px solid #E4F0E9;
+        padding-top: 14px;
+    }
+
+        .section-details p {
+            color: #71847B;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .section-details strong {
+            color: #315D4D;
+        }
+
+    .section-edit-btn {
+        background: #EAF7EF;
+        color: #24765F;
+        border: 1px solid #A9DDB7;
+        border-radius: 7px;
+        padding: 6px 15px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .section-edit-btn:hover {
+            background: #D9EEE5;
+            color: #24483E;
+        }
+
+    .section-delete-btn {
+        background: #FFF1EF;
+        color: #B64A3F;
+        border: 1px solid #F2C7C1;
+        border-radius: 7px;
+        padding: 6px 15px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .section-delete-btn:hover {
+            background: #FCE2DE;
+            color: #963B32;
+        }
+
+    .empty-sections {
+        background: #EAF7EF;
+        border: 1px solid #A9DDB7;
+        color: #315D4D;
+        padding: 22px;
+        border-radius: 12px;
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    @@media (max-width: 768px) {
+        .section-page-header,
+        .section-form-card {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="section-page">
+
+    @if (TempData["DeleteSectionMessage"] != null)
     {
-        <div class="col-md-6 col-xl-4">
-            <div class="section-card">
+        <div class="alert alert-warning mt-3">
+            @TempData["DeleteSectionMessage"]
+        </div>
+    }
 
-                <div class="section-card-top">
-                    <span class="section-icon">◫</span>
+    <div class="section-page-header">
+        <div>
+            <h2>Section Management</h2>
+            <p>Create and manage class sections within academic batches.</p>
+        </div>
+    </div>
 
-                    <span class="section-status @(item.IsActive ? "active-status" : "inactive-status")">
-                        @(item.IsActive ? "Active" : "Inactive")
-                    </span>
-                </div>
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="section-form-card">
 
-                <h5>Section @item.SectionName</h5>
+            <h4>Add New Section</h4>
+            <p class="form-description">
+                Enter the details of the new class section.
+            </p>
 
-                <div class="section-details">
-                    <p>Program: <strong>@item.ProgramName</strong></p>
-                    <p>Batch: <strong>@item.BatchName</strong></p>
-                    <p>Section ID: <strong>@item.SectionId</strong></p>
-                    <p>Batch ID: <strong>@item.BatchId</strong></p>
-                </div>
+            <form method="post">
 
-                @if (User.IsInRole("Admin"))
-                {
-                    <div class="mt-3 d-flex gap-2">
-                        <a asp-page="/Sections/Edit"
-                           asp-route-id="@item.SectionId"
-                           class="btn btn-sm btn-outline-primary">
-                            Edit
-                        </a>
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
 
-                        <a asp-page="/Sections/Delete"
-                           asp-route-id="@item.SectionId"
-                           class="btn btn-sm btn-outline-danger">
-                            Delete
-                        </a>
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label asp-for="SelectedProgramId">Select Program</label>
+
+                        <select asp-for="SelectedProgramId"
+                                asp-items="Model.ProgramList"
+                                class="form-select"
+                                id="programSelect">
+                            <option value="">-- Select Program --</option>
+                        </select>
                     </div>
-                }
 
+                    <div class="col-md-6">
+                        <label asp-for="NewSection.BatchId">Select Batch</label>
+
+                        <select asp-for="NewSection.BatchId"
+                                class="form-select"
+                                id="batchSelect">
+
+                            <option value="">-- Select Batch --</option>
+
+                            @foreach (var batch in Model.BatchList)
+                            {
+                                <option value="@batch.BatchId"
+                                        data-program-id="@batch.ProgramId">
+                                    @batch.BatchName
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="NewSection.SectionName">Section Name</label>
+
+                        <input asp-for="NewSection.SectionName"
+                               class="form-control"
+                               placeholder="Example: A or Morning A" />
+
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input asp-for="NewSection.IsActive"
+                                   class="form-check-input" />
+
+                            <label asp-for="NewSection.IsActive"
+                                   class="form-check-label">
+                                Active Section
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="section-save-btn">
+                        + Save Section
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    }
+
+    <div class="section-list-header">
+        <div>
+            <h4>All Class Sections</h4>
+            <p>View all registered sections.</p>
+        </div>
+
+        <span class="section-count">
+            Total: @Model.Sections.Count
+        </span>
+    </div>
+
+    <div class="row g-4">
+
+        @foreach (var item in Model.Sections)
+        {
+            <div class="col-md-6 col-xl-4">
+
+                <div class="section-card">
+
+                    <div class="section-card-top">
+                        <span class="section-icon">◫</span>
+
+                        <span class="section-status @(item.IsActive ? "active-status" : "inactive-status")">
+                            @(item.IsActive ? "Active" : "Inactive")
+                        </span>
+                    </div>
+
+                    <h5>Section @item.SectionName</h5>
+
+                    <div class="section-details">
+                        <p>Program: <strong>@item.ProgramName</strong></p>
+                        <p>Batch: <strong>@item.BatchName</strong></p>
+                        <p>Section ID: <strong>@item.SectionId</strong></p>
+                        <p>Batch ID: <strong>@item.BatchId</strong></p>
+                    </div>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <div class="mt-3 d-flex gap-2">
+
+                            <a asp-page="/Sections/Edit"
+                               asp-route-id="@item.SectionId"
+                               class="section-edit-btn">
+                                Edit
+                            </a>
+
+                            <a asp-page="/Sections/Delete"
+                               asp-route-id="@item.SectionId"
+                               class="section-delete-btn">
+                                Delete
+                            </a>
+
+                        </div>
+                    }
+
+                </div>
             </div>
+        }
+
+    </div>
+
+    @if (!Model.Sections.Any())
+    {
+        <div class="empty-sections">
+            No sections found. Add your first class section above.
         </div>
     }
 
 </div>
 
-@if (!Model.Sections.Any())
-{
-    <div class="empty-sections">
-        No sections found. Add your first class section above.
-    </div>
-}
-
-
 <script>
-    document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("DOMContentLoaded", function() {
 
         const programSelect = document.getElementById("programSelect");
         const batchSelect = document.getElementById("batchSelect");
@@ -197,4 +428,3 @@
         filterBatches();
     });
 </script>
-

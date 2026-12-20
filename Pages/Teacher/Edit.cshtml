@@ -1,0 +1,247 @@
+﻿@page "{id:int}"
+@model LAN_Department_Hub.Pages.Teacher.EditModel
+
+@{
+    ViewData["Title"] = "Edit Teacher";
+}
+
+<style>
+    .teacher-edit-page {
+        padding: 25px 10px;
+        color: #263C3B;
+    }
+
+    .teacher-edit-header {
+        margin-bottom: 25px;
+    }
+
+        .teacher-edit-header h2 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .teacher-edit-header p {
+            color: #71817B;
+            margin: 0;
+        }
+
+    .teacher-edit-card {
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 15px;
+        padding: 28px;
+        max-width: 850px;
+        box-shadow: 0 4px 15px rgba(36, 72, 62, 0.06);
+    }
+
+        .teacher-edit-card h5 {
+            color: #24483E;
+            font-weight: 700;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #D9EEE5;
+            margin-bottom: 22px;
+        }
+
+        .teacher-edit-card .form-label {
+            color: #35574B;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .teacher-edit-card .form-control {
+            border: 1px solid #CFE5D8;
+            border-radius: 8px;
+            padding: 11px 13px;
+            background: #FCFEFC;
+        }
+
+            .teacher-edit-card .form-control:focus {
+                border-color: #42B99B;
+                box-shadow: 0 0 0 3px rgba(66, 185, 155, 0.14);
+            }
+
+    .teacher-edit-active {
+        background: #F1FAF4;
+        border: 1px solid #D9EEE5;
+        border-radius: 9px;
+        padding: 13px 15px;
+    }
+
+        .teacher-edit-active .form-check-label {
+            color: #35574B;
+            font-weight: 600;
+        }
+
+        .teacher-edit-active .form-check-input:checked {
+            background-color: #42B99B;
+            border-color: #42B99B;
+        }
+
+    .teacher-update-btn {
+        background: #42B99B;
+        color: white;
+        border: none;
+        padding: 11px 23px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+        .teacher-update-btn:hover {
+            background: #329D83;
+            color: white;
+        }
+
+    .teacher-edit-cancel {
+        background: #EAF7EF;
+        color: #27866D;
+        border: 1px solid #D9EEE5;
+        padding: 11px 23px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .teacher-edit-cancel:hover {
+            background: #D9EEE5;
+            color: #24483E;
+        }
+
+    @@media (max-width: 576px) {
+        .teacher-edit-card {
+            padding: 18px;
+        }
+
+        .teacher-edit-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+            .teacher-edit-actions button,
+            .teacher-edit-actions a {
+                width: 100%;
+                text-align: center;
+            }
+    }
+</style>
+
+<div class="teacher-edit-page">
+
+    <div class="teacher-edit-header">
+        <h2>Edit Teacher</h2>
+        <p>Update the teacher's personal and professional information.</p>
+    </div>
+
+    <div class="teacher-edit-card">
+
+        <h5>Teacher Information</h5>
+
+        <form method="post">
+
+            <input type="hidden" asp-for="Teacher.TeacherId" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Teacher.EmployeeNumber"
+                           class="form-label">
+                        Employee Number
+                    </label>
+
+                    <input asp-for="Teacher.EmployeeNumber"
+                           class="form-control" />
+
+                    <span asp-validation-for="Teacher.EmployeeNumber"
+                          class="text-danger small">
+                    </span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Teacher.TeacherName"
+                           class="form-label">
+                        Teacher Name
+                    </label>
+
+                    <input asp-for="Teacher.TeacherName"
+                           class="form-control" />
+
+                    <span asp-validation-for="Teacher.TeacherName"
+                          class="text-danger small">
+                    </span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Teacher.Email"
+                           class="form-label">
+                        Email Address
+                    </label>
+
+                    <input asp-for="Teacher.Email"
+                           class="form-control" />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Teacher.Phone"
+                           class="form-label">
+                        Phone Number
+                    </label>
+
+                    <input asp-for="Teacher.Phone"
+                           class="form-control" />
+                </div>
+
+                <div class="col-12 mb-3">
+                    <label asp-for="Teacher.Designation"
+                           class="form-label">
+                        Designation
+                    </label>
+
+                    <input asp-for="Teacher.Designation"
+                           class="form-control" />
+                </div>
+
+                <div class="col-12 mb-4">
+                    <div class="teacher-edit-active">
+                        <div class="form-check mb-0">
+
+                            <input asp-for="Teacher.IsActive"
+                                   class="form-check-input" />
+
+                            <label asp-for="Teacher.IsActive"
+                                   class="form-check-label">
+                                Active Teacher
+                            </label>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="teacher-edit-actions d-flex flex-wrap gap-2">
+
+                <button type="submit" class="teacher-update-btn">
+                    Save Changes
+                </button>
+
+                <a asp-page="Index" class="teacher-edit-cancel">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

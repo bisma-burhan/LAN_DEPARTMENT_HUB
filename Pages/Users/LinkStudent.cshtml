@@ -1,0 +1,309 @@
+﻿@page
+@model LAN_Department_Hub.Pages.Users.LinkStudentModel
+
+@{
+    ViewData["Title"] = "Link Student Account";
+}
+
+<style>
+    .link-student-page {
+        padding: 25px 10px;
+        color: #263C3B;
+    }
+
+    .link-student-header {
+        margin-bottom: 25px;
+    }
+
+        .link-student-header h2 {
+            font-weight: 700;
+            color: #24483E;
+            margin-bottom: 8px;
+        }
+
+        .link-student-header p {
+            color: #71847D;
+            margin-bottom: 0;
+        }
+
+    .link-student-card {
+        max-width: 850px;
+        margin: 0 auto;
+        background: #FFFFFF;
+        border: 1px solid #D9EEE5;
+        border-radius: 18px;
+        padding: 30px;
+        box-shadow: 0 8px 25px rgba(36, 72, 62, 0.07);
+    }
+
+        .link-student-card h4 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+    .link-student-description {
+        color: #7A8C84;
+        margin-bottom: 25px;
+        font-size: 14px;
+    }
+
+    .link-student-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-bottom: 28px;
+    }
+
+    .link-stat-box {
+        background: #EAF7EF;
+        border: 1px solid #D9EEE5;
+        border-radius: 13px;
+        padding: 18px;
+    }
+
+        .link-stat-box span {
+            display: block;
+            color: #71847D;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .link-stat-box strong {
+            font-size: 27px;
+            color: #279B7E;
+            font-weight: 700;
+        }
+
+    .link-form-group {
+        margin-bottom: 22px;
+    }
+
+        .link-form-group label {
+            display: block;
+            font-weight: 600;
+            color: #36564A;
+            margin-bottom: 9px;
+        }
+
+        .link-form-group .form-select {
+            min-height: 48px;
+            border: 1px solid #D5E7DD;
+            border-radius: 10px;
+            color: #344B43;
+            background-color: #FFFFFF;
+        }
+
+            .link-form-group .form-select:focus {
+                border-color: #42B99B;
+                box-shadow: 0 0 0 3px rgba(66, 185, 155, 0.13);
+            }
+
+    .link-alert {
+        border: none;
+        border-radius: 11px;
+        padding: 14px 17px;
+        margin-bottom: 22px;
+    }
+
+    .link-info {
+        background: #EAF7EF;
+        color: #315B49;
+    }
+
+    .link-warning {
+        background: #FFF7E5;
+        color: #80642C;
+        border: 1px solid #F1E3BC;
+        border-radius: 10px;
+        padding: 13px 15px;
+        font-size: 14px;
+    }
+
+    .link-student-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+    }
+
+    .btn-link-student {
+        background: #42B99B;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 11px 23px;
+        font-weight: 600;
+        transition: 0.2s ease;
+    }
+
+        .btn-link-student:hover {
+            background: #319F83;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .btn-link-student:disabled {
+            background: #A9DDB7;
+            color: #FFFFFF;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+    .btn-link-back {
+        background: #EAF7EF;
+        color: #315B49;
+        border: 1px solid #D9EEE5;
+        border-radius: 9px;
+        padding: 11px 23px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+        .btn-link-back:hover {
+            background: #D9EEE5;
+            color: #24483E;
+        }
+
+    @@media (max-width: 576px) {
+        .link-student-card {
+            padding: 20px;
+        }
+
+        .link-student-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .link-student-actions {
+            flex-direction: column;
+        }
+
+            .link-student-actions a,
+            .link-student-actions button {
+                width: 100%;
+                text-align: center;
+            }
+    }
+</style>
+
+<div class="container link-student-page">
+
+    <div class="link-student-header">
+        <h2>Link Student Account</h2>
+        <p>
+            Connect an unlinked student login account with an unlinked student record.
+        </p>
+    </div>
+
+    <div class="link-student-card">
+
+        <h4>Student Account Linking</h4>
+
+        <p class="link-student-description">
+            Select a login account and match it with the correct student academic record.
+        </p>
+
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="link-alert link-info">
+                @Model.Message
+            </div>
+        }
+
+        <div class="link-student-stats">
+
+            <div class="link-stat-box">
+                <span>Available Student Accounts</span>
+                <strong>@Model.StudentUsers.Count</strong>
+            </div>
+
+            <div class="link-stat-box">
+                <span>Available Student Records</span>
+                <strong>@Model.Students.Count</strong>
+            </div>
+
+        </div>
+
+        <form method="post">
+
+            <div class="link-form-group">
+
+                <label>Student Login Account</label>
+
+                @if (Model.StudentUsers.Any())
+                {
+                    <select asp-for="UserId" class="form-select" required>
+                        <option value="">Select Student Account</option>
+
+                        @foreach (var user in Model.StudentUsers)
+                        {
+                            <option value="@user.UserID">
+                                @user.FullName - @user.Email
+                            </option>
+                        }
+                    </select>
+                }
+                else
+                {
+                    <div class="link-warning">
+                        No unlinked student login accounts are available.
+                        All existing student accounts are already linked.
+                    </div>
+                }
+
+            </div>
+
+            <div class="link-form-group">
+
+                <label>Student Record</label>
+
+                @if (Model.Students.Any())
+                {
+                    <select asp-for="StudentId" class="form-select" required>
+                        <option value="">Select Student Record</option>
+
+                        @foreach (var student in Model.Students)
+                        {
+                            <option value="@student.StudentId">
+                                @student.RollNumber - @student.StudentName
+                            </option>
+                        }
+                    </select>
+                }
+                else
+                {
+                    <div class="link-warning">
+                        No unlinked student records are available.
+                        All student records are already linked.
+                    </div>
+                }
+
+            </div>
+
+            <div class="link-student-actions">
+
+                @if (Model.StudentUsers.Any() && Model.Students.Any())
+                {
+                    <button type="submit" class="btn btn-link-student">
+                        Link Student Account
+                    </button>
+                }
+                else
+                {
+                    <button type="button" class="btn btn-link-student" disabled>
+                        Link Student Account
+                    </button>
+                }
+
+                <a asp-page="/AdminDashboard" class="btn-link-back">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

@@ -1,26 +1,157 @@
 ﻿@page
 @model ErrorModel
+
 @{
     ViewData["Title"] = "Error";
 }
 
-<h1 class="text-danger">Error.</h1>
-<h2 class="text-danger">An error occurred while processing your request.</h2>
+<style>
+    .error-page {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 35px 15px;
+        color: #263C3B;
+    }
 
-@if (Model.ShowRequestId)
-{
-    <p>
-        <strong>Request ID:</strong> <code>@Model.RequestId</code>
-    </p>
-}
+    .error-card {
+        width: 100%;
+        max-width: 750px;
+        background: #FFFFFF;
+        border: 1px solid #D9EEE5;
+        border-radius: 22px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(36, 72, 62, 0.08);
+    }
 
-<h3>Development Mode</h3>
-<p>
-    Swapping to the <strong>Development</strong> environment displays detailed information about the error that occurred.
-</p>
-<p>
-    <strong>The Development environment shouldn't be enabled for deployed applications.</strong>
-    It can result in displaying sensitive information from exceptions to end users.
-    For local debugging, enable the <strong>Development</strong> environment by setting the <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong>
-    and restarting the app.
-</p>
+    .error-icon {
+        width: 85px;
+        height: 85px;
+        margin: 0 auto 22px;
+        border-radius: 50%;
+        background: #EAF7EF;
+        color: #42B99B;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 38px;
+    }
+
+    .error-card h1 {
+        color: #263C3B;
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .error-card h2 {
+        color: #647873;
+        font-size: 17px;
+        font-weight: 500;
+        margin-bottom: 25px;
+    }
+
+    .request-box {
+        background: #F3FAF5;
+        border: 1px solid #D9EEE5;
+        border-radius: 12px;
+        padding: 15px;
+        margin: 20px 0;
+        overflow-wrap: anywhere;
+    }
+
+        .request-box code {
+            color: #278C73;
+        }
+
+    .development-box {
+        text-align: left;
+        background: #F8FBF9;
+        border: 1px solid #D9EEE5;
+        border-radius: 14px;
+        padding: 20px;
+        margin-top: 25px;
+    }
+
+        .development-box h3 {
+            color: #278C73;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .development-box p {
+            color: #647873;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .development-box strong {
+            color: #263C3B;
+        }
+
+    @@media (max-width: 576px) {
+        .error-card {
+            padding: 25px 18px;
+        }
+
+            .error-card h1 {
+                font-size: 26px;
+            }
+    }
+</style>
+
+<div class="error-page">
+    <div class="error-card">
+
+        <div class="error-icon">
+            <i class="bi bi-exclamation-triangle"></i>
+        </div>
+
+        <h1>Something Went Wrong</h1>
+
+        <h2>
+            An error occurred while processing your request.
+            Please try again later.
+        </h2>
+
+        @if (Model.ShowRequestId)
+        {
+            <div class="request-box">
+                <strong>Request ID:</strong>
+                <code>@Model.RequestId</code>
+            </div>
+        }
+
+        <div class="development-box">
+            <h3>
+                <i class="bi bi-code-slash"></i>
+                Development Information
+            </h3>
+
+            <p>
+                Swapping to the <strong>Development</strong> environment
+                displays detailed information about the error that occurred.
+            </p>
+
+            <p>
+                <strong>
+                    The Development environment shouldn't be enabled
+                    for deployed applications.
+                </strong>
+                It can expose sensitive exception information to users.
+            </p>
+
+            <p>
+                For local debugging, enable the
+                <strong>ASPNETCORE_ENVIRONMENT</strong> environment
+                variable as <strong>Development</strong> and restart
+                the application.
+            </p>
+        </div>
+
+    </div>
+</div>

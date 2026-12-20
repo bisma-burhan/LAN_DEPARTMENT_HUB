@@ -1,0 +1,139 @@
+﻿
+@page "{id:int}"
+@model LAN_Department_Hub.Pages.Courses.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete Course";
+}
+
+<style>
+    .course-delete-page {
+        max-width: 650px;
+        margin: 55px auto;
+    }
+
+    .delete-card {
+        border: 1px solid #D9EEE5;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(36, 72, 62, 0.09);
+    }
+
+    .delete-header {
+        background: linear-gradient(135deg, #42B99B, #A9DDB7);
+        color: #24483E;
+        padding: 25px;
+        text-align: center;
+    }
+
+    .delete-body {
+        padding: 30px;
+        text-align: center;
+    }
+
+    .delete-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+
+    .course-name {
+        background: #EAF7EF;
+        border: 1px solid #D9EEE5;
+        border-radius: 10px;
+        padding: 15px;
+        margin: 20px 0;
+        color: #24483E;
+    }
+
+    .btn-delete {
+        background: #DC6B6B;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 10px 25px;
+        font-weight: 600;
+    }
+
+    .btn-delete:hover {
+        background: #C65353;
+        color: white;
+    }
+
+    .btn-cancel {
+        background: #EAF7EF;
+        color: #24483E;
+        border: 1px solid #D9EEE5;
+        border-radius: 9px;
+        padding: 10px 25px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .btn-cancel:hover {
+        background: #D9EEE5;
+        color: #24483E;
+    }
+</style>
+
+<div class="container course-delete-page">
+
+    <div class="card delete-card">
+
+        <div class="delete-header">
+            <h2 class="fw-bold mb-1">Delete Course</h2>
+            <p class="mb-0">Course Management</p>
+        </div>
+
+        <div class="delete-body">
+
+            <div class="delete-icon">⚠️</div>
+
+            <h4 class="fw-bold mb-3" style="color:#24483E;">
+                Are you sure?
+            </h4>
+
+            <p class="text-muted">
+                You are about to delete the following course.
+                Please confirm before continuing.
+            </p>
+
+            <div class="course-name">
+                <h5 class="fw-bold mb-1">
+                    @Model.Course?.CourseName
+                </h5>
+
+                <small class="text-muted">
+                    Course Code: @Model.Course?.CourseCode
+                </small>
+            </div>
+
+            <p class="text-danger small mb-4">
+                This action cannot be undone.
+                Courses with enrolled students cannot be deleted.
+            </p>
+
+            <form method="post">
+
+                <input type="hidden"
+                       asp-for="Course.CourseId" />
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <div class="d-flex justify-content-center flex-wrap gap-2">
+
+                    <button type="submit" class="btn btn-delete">
+                        Yes, Delete Course
+                    </button>
+
+                    <a asp-page="Index" class="btn-cancel">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

@@ -1,11 +1,99 @@
-﻿
-@page
+﻿@page
 @model LAN_Department_Hub.Pages.LogoutModel
 
 @{
     ViewData["Title"] = "Logout";
 }
 
-<p>Logging out...</p>
+<style>
+    .logout-page {
+        min-height: 75vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 15px;
+    }
 
+    .logout-card {
+        width: 100%;
+        max-width: 480px;
+        text-align: center;
+        background: #FFFFFF;
+        border: 1px solid #D9EEE5;
+        border-radius: 24px;
+        padding: 45px 35px;
+        box-shadow: 0 12px 35px rgba(36, 72, 62, 0.08);
+    }
 
+    .logout-icon {
+        width: 90px;
+        height: 90px;
+        margin: 0 auto 22px;
+        border-radius: 50%;
+        background: #EAF7EF;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 43px;
+    }
+
+    .logout-card h2 {
+        color: #24483E;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .logout-card p {
+        color: #71847D;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .logout-status {
+        display: inline-block;
+        background: #EAF7EF;
+        color: #278C73;
+        padding: 9px 18px;
+        border-radius: 25px;
+        font-size: 13px;
+        font-weight: 700;
+        margin-top: 15px;
+    }
+
+    .logout-footer {
+        border-top: 1px solid #EAF7EF;
+        margin-top: 28px;
+        padding-top: 18px;
+        color: #91A39A;
+        font-size: 12px;
+    }
+</style>
+
+<div class="logout-page">
+
+    <div class="logout-card">
+
+        <div class="logout-icon">
+            👋
+        </div>
+
+        <h2>See You Again!</h2>
+
+        <p>
+            Thank you for using <strong>LAN Department Hub</strong>.
+            Your session is being securely closed.
+        </p>
+
+        <div class="logout-status">
+            <span>🔒</span> Logging out securely...
+        </div>
+
+        <div class="logout-footer">
+            🌿 © 2026 LAN Department Hub
+            <br />
+            <span>Making academic management easier.</span>
+        </div>
+
+    </div>
+
+</div>

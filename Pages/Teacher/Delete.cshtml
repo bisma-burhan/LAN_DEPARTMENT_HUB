@@ -1,0 +1,163 @@
+﻿@page "{id:int}"
+@model LAN_Department_Hub.Pages.Teacher.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete Teacher";
+}
+
+<style>
+    .teacher-delete-page {
+        padding: 30px 10px;
+        color: #263C3B;
+    }
+
+    .teacher-delete-card {
+        max-width: 650px;
+        margin: 20px auto;
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(36, 72, 62, 0.07);
+    }
+
+        .teacher-delete-card h2 {
+            color: #24483E;
+            font-weight: 700;
+        }
+
+    .teacher-delete-icon {
+        width: 65px;
+        height: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        border-radius: 50%;
+        background: #FFF0ED;
+        color: #C45B4B;
+        font-size: 30px;
+    }
+
+    .teacher-delete-warning {
+        background: #FFF8F5;
+        border: 1px solid #F3D6CD;
+        border-radius: 9px;
+        padding: 14px;
+        color: #A65C4D;
+        margin: 20px 0;
+    }
+
+    .teacher-details {
+        background: #F4FBF6;
+        border: 1px solid #D9EEE5;
+        border-radius: 10px;
+        padding: 18px;
+        margin-top: 20px;
+    }
+
+        .teacher-details p {
+            margin-bottom: 10px;
+        }
+
+            .teacher-details p:last-child {
+                margin-bottom: 0;
+            }
+
+    .teacher-delete-btn {
+        background: #C45B4B;
+        color: white;
+        border: none;
+        padding: 11px 22px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+        .teacher-delete-btn:hover {
+            background: #A94739;
+            color: white;
+        }
+
+    .teacher-cancel-btn {
+        display: inline-block;
+        background: #EAF7EF;
+        color: #27866D;
+        border: 1px solid #D9EEE5;
+        padding: 11px 22px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .teacher-cancel-btn:hover {
+            background: #D9EEE5;
+            color: #24483E;
+        }
+</style>
+
+<div class="teacher-delete-page">
+    <div class="teacher-delete-card">
+
+        <div class="teacher-delete-icon">!</div>
+
+        <h2>Delete Teacher</h2>
+
+        <p class="text-muted mt-2">
+            Are you sure you want to delete this teacher?
+        </p>
+
+        @if (Model.TeacherData != null)
+        {
+            <div class="teacher-details">
+                <h5 class="mb-3">Teacher Details</h5>
+
+                <p>
+                    <strong>Employee Number:</strong>
+                    @Model.TeacherData.EmployeeNumber
+                </p>
+
+                <p>
+                    <strong>Teacher Name:</strong>
+                    @Model.TeacherData.TeacherName
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    @Model.TeacherData.Email
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    @Model.TeacherData.Phone
+                </p>
+
+                <p>
+                    <strong>Designation:</strong>
+                    @Model.TeacherData.Designation
+                </p>
+            </div>
+        }
+
+        <div class="teacher-delete-warning">
+            <strong>Warning:</strong>
+            This action cannot be undone. Please confirm before proceeding.
+        </div>
+
+        <form method="post" asp-route-id="@Model.TeacherData?.TeacherId">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+            <button type="submit" class="teacher-delete-btn">
+                Delete Teacher
+            </button>
+
+            <a asp-page="Index" class="teacher-cancel-btn">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+</div>

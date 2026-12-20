@@ -1,0 +1,189 @@
+﻿@page
+@model LAN_Department_Hub.Pages.Enrollments.CreateModel
+
+@{
+    ViewData["Title"] = "Add Enrollment";
+}
+
+<style>
+    .enrollment-create-page {
+        max-width: 850px;
+        margin: 30px auto;
+    }
+
+    .enrollment-header {
+        background: linear-gradient(135deg, #42B99B, #A9DDB7);
+        padding: 28px;
+        border-radius: 16px;
+        color: #24483E;
+        margin-bottom: 25px;
+    }
+
+        .enrollment-header h2 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .enrollment-header p {
+            margin: 0;
+        }
+
+    .enrollment-form-card {
+        background: #ffffff;
+        border: 1px solid #D9EEE5;
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 5px 18px rgba(36, 72, 62, 0.07);
+    }
+
+        .enrollment-form-card h4 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .enrollment-form-card .form-label {
+            color: #263C3B;
+            font-weight: 600;
+        }
+
+        .enrollment-form-card .form-control,
+        .enrollment-form-card .form-select {
+            border: 1px solid #D9EEE5;
+            border-radius: 9px;
+            padding: 11px 13px;
+        }
+
+            .enrollment-form-card .form-control:focus,
+            .enrollment-form-card .form-select:focus {
+                border-color: #42B99B;
+                box-shadow: 0 0 0 0.2rem rgba(66, 185, 155, 0.15);
+            }
+
+    .btn-enrollment-save {
+        background: #42B99B;
+        color: white;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+        .btn-enrollment-save:hover {
+            background: #319F83;
+            color: white;
+        }
+
+    .btn-enrollment-cancel {
+        background: #EAF7EF;
+        color: #24483E;
+        padding: 10px 22px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .btn-enrollment-cancel:hover {
+            background: #D9EEE5;
+            color: #24483E;
+        }
+</style>
+
+<div class="enrollment-create-page">
+
+    <div class="enrollment-header">
+        <h2>Add New Enrollment</h2>
+        <p>Enroll a student in a course and manage their enrollment status.</p>
+    </div>
+
+    <div class="enrollment-form-card">
+
+        <h4>Enrollment Information</h4>
+
+        <form method="post">
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Enrollment.StudentId"
+                       class="form-label">
+                    Select Student
+                </label>
+
+                <select asp-for="Enrollment.StudentId"
+                        class="form-select"
+                        required>
+
+                    <option value="">-- Select Student --</option>
+
+                    @foreach (var student in Model.Students)
+                    {
+                        <option value="@student.StudentId">
+                            @student.RollNumber - @student.StudentName
+                        </option>
+                    }
+
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Enrollment.CourseId"
+                       class="form-label">
+                    Select Course
+                </label>
+
+                <select asp-for="Enrollment.CourseId"
+                        class="form-select"
+                        required>
+
+                    <option value="">-- Select Course --</option>
+
+                    @foreach (var course in Model.Courses)
+                    {
+                        <option value="@course.CourseId">
+                            @course.CourseCode - @course.CourseName
+                        </option>
+                    }
+
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Enrollment.Status"
+                       class="form-label">
+                    Enrollment Status
+                </label>
+
+                <select asp-for="Enrollment.Status"
+                        class="form-select">
+
+                    <option value="Enrolled">Enrolled</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Dropped">Dropped</option>
+                    <option value="Completed">Completed</option>
+
+                </select>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+
+                <button type="submit" class="btn-enrollment-save">
+                    Save Enrollment
+                </button>
+
+                <a asp-page="Index" class="btn-enrollment-cancel">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

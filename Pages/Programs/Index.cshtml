@@ -4,141 +4,487 @@
 @{
     ViewData["Title"] = "Programs";
 }
+
 @if (TempData["DeleteProgramMessage"] != null)
 {
-    <div class="alert alert-warning mt-3">
+    <div class="program-alert">
+        <i class="bi bi-exclamation-circle"></i>
         @TempData["DeleteProgramMessage"]
     </div>
 }
 
-<div class="program-page-header">
-    <div>
-        <h2>Program Management</h2>
-        <p>Create and manage academic degree programs.</p>
-    </div>
-</div>
+<div class="program-page">
 
-<div class="program-form-card">
+    <div class="program-page-header">
+        <div>
+            <h2>Program Management</h2>
+            <p>Create and manage academic degree programs.</p>
+        </div>
+    </div>
+
     @if (User.IsInRole("Admin"))
     {
         <div class="program-form-card">
-            <!-- Keep your existing Add Program form here -->
-        </div>
-    }
-    <h4>Add New Program</h4>
-    <p class="form-description">Enter the details of the new academic program.</p>
 
-    <form method="post">
-
-        <div asp-validation-summary="All" class="text-danger mb-3"></div>
-
-        <div class="row g-3">
-
-            <div class="col-md-6">
-                <label asp-for="NewProgram.DepartmentId">Select Department</label>
-                <select asp-for="NewProgram.DepartmentId"
-                        asp-items="Model.DepartmentList"
-                        class="form-select">
-                    <option value="">-- Select Department --</option>
-                </select>
-            </div>
-
-            <div class="col-md-6">
-                <label asp-for="NewProgram.ProgramName">Program Name</label>
-                <input asp-for="NewProgram.ProgramName"
-                       class="form-control"
-                       placeholder="e.g. BS Data Science" />
-            </div>
-
-            <div class="col-md-6">
-                <label asp-for="NewProgram.Duration">Duration (Years)</label>
-                <input asp-for="NewProgram.Duration"
-                       type="number"
-                       class="form-control"
-                       placeholder="e.g. 4" />
-            </div>
-
-            <div class="col-md-6 d-flex align-items-end">
-                <div class="form-check mb-2">
-                    <input asp-for="NewProgram.IsActive"
-                           class="form-check-input" />
-                    <label asp-for="NewProgram.IsActive"
-                           class="form-check-label">
-                        Active Program
-                    </label>
+            <div class="program-section-heading">
+                <div class="program-heading-icon">
+                    <i class="bi bi-plus-circle"></i>
+                </div>
+                <div>
+                    <h4>Add New Program</h4>
+                    <p>Enter the details of the new academic program.</p>
                 </div>
             </div>
 
-        </div>
+            <form method="post">
 
-        <div class="mt-4">
-            <button type="submit" class="btn btn-primary">
-                + Save Program
-            </button>
-        </div>
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
 
-    </form>
-</div>
+                <div class="row g-4">
 
-<div class="program-list-header">
-    <div>
-        <h4>All Academic Programs</h4>
-        <p>View all registered degree programs.</p>
-    </div>
-    <span class="program-count">
-        Total: @Model.Programs.Count
-    </span>
-</div>
+                    <div class="col-md-6">
+                        <label asp-for="NewProgram.DepartmentId"
+                               class="form-label">Select Department</label>
 
-<div class="row g-4">
-
-    @foreach (var program in Model.Programs)
-    {
-        <div class="col-md-6 col-xl-4">
-            <div class="program-card">
-
-                <div class="program-card-top">
-                    <span class="program-icon">▤</span>
-
-                    <span class="program-status @(program.IsActive ? "active-status" : "inactive-status")">
-                        @(program.IsActive ? "Active" : "Inactive")
-                    </span>
-                </div>
-
-                <h5>@program.ProgramName</h5>
-
-                <div class="program-details">
-                    <p>Program ID: <strong>@program.ProgramId</strong></p>
-                    <p>Department ID: <strong>@program.DepartmentId</strong></p>
-                    <p>Duration: <strong>@(program.Duration?.ToString() ?? "Not specified") Years</strong></p>
-                </div>
-
-                @if (User.IsInRole("Admin"))
-                {
-                    <div class="mt-3 d-flex gap-2">
-                        <a asp-page="/Programs/Edit"
-                           asp-route-id="@program.ProgramId"
-                           class="btn btn-sm btn-outline-primary">
-                            Edit
-                        </a>
-
-                        <a asp-page="/Programs/Delete"
-                           asp-route-id="@program.ProgramId"
-                           class="btn btn-sm btn-outline-danger">
-                            Delete
-                        </a>
+                        <select asp-for="NewProgram.DepartmentId"
+                                asp-items="Model.DepartmentList"
+                                class="form-select">
+                            <option value="">-- Select Department --</option>
+                        </select>
                     </div>
-                }
 
+                    <div class="col-md-6">
+                        <label asp-for="NewProgram.ProgramName"
+                               class="form-label">Program Name</label>
+
+                        <input asp-for="NewProgram.ProgramName"
+                               class="form-control"
+                               placeholder="e.g. BS Data Science" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="NewProgram.Duration"
+                               class="form-label">Duration (Years)</label>
+
+                        <input asp-for="NewProgram.Duration"
+                               type="number"
+                               class="form-control"
+                               placeholder="e.g. 4" />
+                    </div>
+
+                    <div class="col-md-6 d-flex align-items-end">
+                        <div class="program-active-check">
+                            <input asp-for="NewProgram.IsActive"
+                                   class="form-check-input" />
+
+                            <label asp-for="NewProgram.IsActive"
+                                   class="form-check-label">
+                                Active Program
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="program-save-btn">
+                        <i class="bi bi-check-circle"></i>
+                        Save Program
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    }
+
+    <div class="program-list-header">
+        <div>
+            <h4>All Academic Programs</h4>
+            <p>View all registered degree programs.</p>
+        </div>
+
+        <span class="program-count">
+            <i class="bi bi-collection"></i>
+            Total: @Model.Programs.Count
+        </span>
+    </div>
+
+    <div class="row g-4">
+
+        @foreach (var program in Model.Programs)
+        {
+            <div class="col-md-6 col-xl-4">
+
+                <div class="program-card">
+
+                    <div class="program-card-top">
+                        <span class="program-icon">
+                            <i class="bi bi-mortarboard"></i>
+                        </span>
+
+                        <span class="program-status @(program.IsActive ? "active-status" : "inactive-status")">
+                            @(program.IsActive ? "Active" : "Inactive")
+                        </span>
+                    </div>
+
+                    <h5>@program.ProgramName</h5>
+
+                    <div class="program-details">
+
+                        <p>
+                            <i class="bi bi-hash"></i>
+                            Program ID:
+                            <strong>@program.ProgramId</strong>
+                        </p>
+
+                        <p>
+                            <i class="bi bi-building"></i>
+                            Department ID:
+                            <strong>@program.DepartmentId</strong>
+                        </p>
+
+                        <p>
+                            <i class="bi bi-clock"></i>
+                            Duration:
+                            <strong>@(program.Duration?.ToString() ?? "Not specified") Years</strong>
+                        </p>
+
+                    </div>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <div class="program-card-actions">
+
+                            <a asp-page="/Programs/Edit"
+                               asp-route-id="@program.ProgramId"
+                               class="program-edit-btn">
+                                <i class="bi bi-pencil-square"></i>
+                                Edit
+                            </a>
+
+                            <a asp-page="/Programs/Delete"
+                               asp-route-id="@program.ProgramId"
+                               class="program-delete-btn">
+                                <i class="bi bi-trash"></i>
+                                Delete
+                            </a>
+
+                        </div>
+                    }
+
+                </div>
             </div>
+        }
+
+    </div>
+
+    @if (!Model.Programs.Any())
+    {
+        <div class="empty-programs">
+            <i class="bi bi-mortarboard"></i>
+            <h5>No Programs Found</h5>
+            <p>Add your first academic program to get started.</p>
         </div>
     }
 
 </div>
 
-@if (!Model.Programs.Any())
-{
-    <div class="empty-programs">
-        No programs found. Add your first academic program above.
-    </div>
-}
+<style>
+    .program-page {
+        padding: 10px 5px;
+        color: #263C3B;
+    }
+
+    .program-page-header {
+        margin-bottom: 28px;
+    }
+
+        .program-page-header h2 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .program-page-header p,
+        .program-section-heading p,
+        .program-list-header p {
+            color: #71847B;
+            margin: 0;
+        }
+
+    .program-alert {
+        padding: 14px 18px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        background: #FFF5E5;
+        border: 1px solid #F1D9A8;
+        color: #856329;
+    }
+
+    .program-form-card {
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 35px;
+        box-shadow: 0 5px 20px rgba(36, 72, 62, 0.06);
+    }
+
+    .program-section-heading {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 25px;
+    }
+
+    .program-heading-icon {
+        width: 46px;
+        height: 46px;
+        background: #42B99B;
+        color: white;
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+    }
+
+    .program-section-heading h4 {
+        color: #24483E;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .program-section-heading p {
+        font-size: 13px;
+    }
+
+    .program-form-card .form-label {
+        color: #24483E;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .program-form-card .form-control,
+    .program-form-card .form-select {
+        border: 1px solid #D9EEE5;
+        border-radius: 9px;
+        padding: 11px 13px;
+    }
+
+        .program-form-card .form-control:focus,
+        .program-form-card .form-select:focus {
+            border-color: #42B99B;
+            box-shadow: 0 0 0 3px rgba(66, 185, 155, 0.13);
+        }
+
+    .program-active-check {
+        padding: 10px 14px;
+        background: #EAF7EF;
+        border-radius: 9px;
+        width: 100%;
+    }
+
+        .program-active-check .form-check-input:checked {
+            background-color: #42B99B;
+            border-color: #42B99B;
+        }
+
+        .program-active-check .form-check-label {
+            color: #24483E;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+    .program-save-btn {
+        background: #42B99B;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 11px 22px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .program-save-btn:hover {
+            background: #319D83;
+        }
+
+    .program-list-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 22px;
+        flex-wrap: wrap;
+    }
+
+        .program-list-header h4 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+    .program-count {
+        background: #A9DDB7;
+        color: #24483E;
+        padding: 9px 15px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .program-card {
+        height: 100%;
+        padding: 22px;
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(36, 72, 62, 0.05);
+        transition: 0.2s;
+    }
+
+        .program-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(36, 72, 62, 0.10);
+            border-color: #A9DDB7;
+        }
+
+    .program-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .program-icon {
+        width: 43px;
+        height: 43px;
+        border-radius: 11px;
+        background: #EAF7EF;
+        color: #319D83;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+    }
+
+    .program-status {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .active-status {
+        background: #DDF3E3;
+        color: #26764C;
+    }
+
+    .inactive-status {
+        background: #FCE5E1;
+        color: #B94B40;
+    }
+
+    .program-card h5 {
+        color: #24483E;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .program-details {
+        padding-top: 13px;
+        border-top: 1px solid #EAF2ED;
+    }
+
+        .program-details p {
+            color: #71847B;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .program-details i {
+            color: #42B99B;
+            margin-right: 6px;
+        }
+
+        .program-details strong {
+            color: #24483E;
+        }
+
+    .program-card-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 18px;
+        padding-top: 15px;
+        border-top: 1px solid #EAF2ED;
+    }
+
+    .program-edit-btn,
+    .program-delete-btn {
+        flex: 1;
+        text-align: center;
+        text-decoration: none;
+        padding: 9px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .program-edit-btn {
+        background: #D9EEE5;
+        color: #286C57;
+    }
+
+        .program-edit-btn:hover {
+            background: #A9DDB7;
+            color: #24483E;
+        }
+
+    .program-delete-btn {
+        background: #FCE5E1;
+        color: #B94B40;
+    }
+
+        .program-delete-btn:hover {
+            background: #F6D1CA;
+            color: #963A32;
+        }
+
+    .empty-programs {
+        text-align: center;
+        padding: 45px 20px;
+        margin-top: 15px;
+        background: #F3FAF5;
+        border: 1px dashed #A9DDB7;
+        border-radius: 14px;
+        color: #71847B;
+    }
+
+        .empty-programs i {
+            display: block;
+            font-size: 42px;
+            color: #42B99B;
+            margin-bottom: 12px;
+        }
+
+        .empty-programs h5 {
+            color: #24483E;
+            font-weight: 700;
+        }
+
+        .empty-programs p {
+            margin-bottom: 0;
+        }
+
+    @@media (max-width: 576px) {
+        .program-form-card {
+            padding: 18px;
+        }
+
+        .program-list-header {
+            align-items: flex-start;
+        }
+    }
+</style>

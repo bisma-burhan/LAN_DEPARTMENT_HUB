@@ -1,65 +1,265 @@
-﻿
-@page
+﻿@page
 @model LAN_Department_Hub.Pages.IndexModel
 
 @{
     ViewData["Title"] = "Dashboard";
 }
 
-<div class="dashboard-header">
-    <div>
-        <h2>Welcome to LAN Department Hub</h2>
-        <p>Manage your university's academic structure in one place.</p>
-    </div>
-</div>
+<style>
+    .home-dashboard {
+        padding: 25px 10px 40px;
+        color: #263C3B;
+    }
 
-<div class="row g-4 mt-2">
+    .dashboard-header {
+        background: linear-gradient(120deg, #EAF7EF, #D9EEE5);
+        border: 1px solid #D9EEE5;
+        border-radius: 20px;
+        padding: 35px;
+        margin-bottom: 30px;
+    }
 
-    <div class="col-md-6 col-xl-3">
-        <div class="dashboard-card">
-            <div class="dashboard-icon">▦</div>
-            <h6>Departments</h6>
-            <h2>Academic Units</h2>
-            <a asp-page="/Departments/Index">Manage Departments →</a>
+        .dashboard-header h2 {
+            color: #24483E;
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-header p {
+            color: #647873;
+            margin: 0;
+            font-size: 15px;
+        }
+
+    .dashboard-label {
+        display: inline-block;
+        color: #278C73;
+        background: #FFFFFF;
+        border-radius: 20px;
+        padding: 6px 13px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-bottom: 15px;
+    }
+
+    .dashboard-card {
+        height: 100%;
+        background: #FFFFFF;
+        border: 1px solid #D9EEE5;
+        border-radius: 18px;
+        padding: 25px;
+        transition: 0.25s ease;
+        box-shadow: 0 5px 18px rgba(36, 72, 62, 0.05);
+    }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(36, 72, 62, 0.11);
+            border-color: #A9DDB7;
+        }
+
+    .dashboard-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: #EAF7EF;
+        color: #278C73;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 27px;
+        margin-bottom: 20px;
+    }
+
+    .dashboard-card h6 {
+        color: #7A9088;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+    }
+
+    .dashboard-card h3 {
+        color: #263C3B;
+        font-size: 21px;
+        font-weight: 750;
+        margin-bottom: 22px;
+    }
+
+    .dashboard-card a {
+        color: #278C73;
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+        .dashboard-card a:hover {
+            color: #24483E;
+        }
+
+    .dashboard-bottom {
+        margin-top: 30px;
+        background: #FFFFFF;
+        border: 1px solid #D9EEE5;
+        border-radius: 20px;
+        padding: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        box-shadow: 0 5px 18px rgba(36, 72, 62, 0.05);
+    }
+
+        .dashboard-bottom h4 {
+            color: #24483E;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-bottom p {
+            color: #71847D;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+    .hierarchy-btn {
+        display: inline-block;
+        background: #42B99B;
+        color: #FFFFFF !important;
+        text-decoration: none;
+        padding: 12px 21px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 14px;
+        transition: 0.2s ease;
+    }
+
+        .hierarchy-btn:hover {
+            background: #278C73;
+            transform: translateY(-2px);
+        }
+
+    .hierarchy-symbol {
+        width: 85px;
+        height: 85px;
+        min-width: 85px;
+        border-radius: 22px;
+        background: #EAF7EF;
+        color: #42B99B;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 45px;
+    }
+
+    @@media (max-width: 576px) {
+        .dashboard-header {
+            padding: 25px 20px;
+        }
+
+            .dashboard-header h2 {
+                font-size: 23px;
+            }
+
+        .dashboard-bottom {
+            padding: 22px;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .hierarchy-symbol {
+            display: none;
+        }
+    }
+</style>
+
+<div class="home-dashboard">
+
+    <div class="dashboard-header">
+        <div>
+            <span class="dashboard-label">LAN DEPARTMENT HUB</span>
+
+            <h2>Welcome to LAN Department Hub</h2>
+
+            <p>
+                Manage your university's academic structure in one place.
+                Organize departments, programs, batches and sections.
+            </p>
         </div>
     </div>
 
-    <div class="col-md-6 col-xl-3">
-        <div class="dashboard-card">
-            <div class="dashboard-icon">▤</div>
-            <h6>Programs</h6>
-            <h2>Degree Programs</h2>
-            <a asp-page="/Programs/Index">Manage Programs →</a>
+    <div class="row g-4 mt-2">
+
+        <div class="col-md-6 col-xl-3">
+            <div class="dashboard-card">
+                <div class="dashboard-icon">▦</div>
+                <h6>Departments</h6>
+                <h3>Academic Units</h3>
+
+                <a asp-page="/Departments/Index">
+                    Manage Departments →
+                </a>
+            </div>
         </div>
-    </div>
 
-    <div class="col-md-6 col-xl-3">
-        <div class="dashboard-card">
-            <div class="dashboard-icon">▣</div>
-            <h6>Batches</h6>
-            <h2>Academic Batches</h2>
-            <a asp-page="/Batches/Index">Manage Batches →</a>
+        <div class="col-md-6 col-xl-3">
+            <div class="dashboard-card">
+                <div class="dashboard-icon">▤</div>
+                <h6>Programs</h6>
+                <h3>Degree Programs</h3>
+
+                <a asp-page="/Programs/Index">
+                    Manage Programs →
+                </a>
+            </div>
         </div>
-    </div>
 
-    <div class="col-md-6 col-xl-3">
-        <div class="dashboard-card">
-            <div class="dashboard-icon">◫</div>
-            <h6>Sections</h6>
-            <h2>Class Sections</h2>
-            <a asp-page="/Sections/Index">Manage Sections →</a>
+        <div class="col-md-6 col-xl-3">
+            <div class="dashboard-card">
+                <div class="dashboard-icon">▣</div>
+                <h6>Batches</h6>
+                <h3>Academic Batches</h3>
+
+                <a asp-page="/Batches/Index">
+                    Manage Batches →
+                </a>
+            </div>
         </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="dashboard-card">
+                <div class="dashboard-icon">◫</div>
+                <h6>Sections</h6>
+                <h3>Class Sections</h3>
+
+                <a asp-page="/Sections/Index">
+                    Manage Sections →
+                </a>
+            </div>
+        </div>
+
     </div>
 
-</div>
+    <div class="dashboard-bottom">
 
-<div class="dashboard-bottom">
-    <div>
-        <h4>Academic Hierarchy</h4>
-        <p>View the complete structure from departments to programs, batches, and sections.</p>
-        <a asp-page="/Hierarchy/Index" class="btn btn-primary">
-            Explore Academic Hierarchy
-        </a>
+        <div>
+            <h4>Academic Hierarchy</h4>
+
+            <p>
+                View the complete structure from departments to programs,
+                batches, and sections.
+            </p>
+
+            <a asp-page="/Hierarchy/Index" class="hierarchy-btn">
+                Explore Academic Hierarchy →
+            </a>
+        </div>
+
+        <div class="hierarchy-symbol">⌘</div>
+
     </div>
-    <div class="hierarchy-symbol">⌘</div>
+
 </div>

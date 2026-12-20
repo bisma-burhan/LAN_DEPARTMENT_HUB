@@ -1,0 +1,322 @@
+﻿@page
+@model LAN_Department_Hub.Pages.Grading.IndexModel
+
+@{
+    ViewData["Title"] = "Grading";
+
+    var pendingCount = Model.Submissions.Count(s => s.Status == "Submitted");
+    var lateCount = Model.Submissions.Count(s => s.Status == "Late");
+    var reviewedCount = Model.Submissions.Count(s => s.Status == "Reviewed");
+}
+
+<style>
+    .grading-page {
+        padding: 25px 10px;
+    }
+
+    .grading-header {
+        background: linear-gradient(135deg, #42B99B, #A9DDB7);
+        padding: 28px;
+        border-radius: 16px;
+        color: #24483E;
+        margin-bottom: 25px;
+    }
+
+        .grading-header h2 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .grading-header p {
+            margin: 0;
+        }
+
+    .grading-summary-card {
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 14px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 4px 14px rgba(36, 72, 62, 0.06);
+    }
+
+        .grading-summary-card h6 {
+            color: #6B8079;
+            font-weight: 600;
+        }
+
+        .grading-summary-card h3 {
+            font-size: 30px;
+            font-weight: 700;
+            margin: 10px 0 0;
+        }
+
+    .pending-count {
+        color: #B88926;
+    }
+
+    .late-count {
+        color: #C94B4B;
+    }
+
+    .reviewed-count {
+        color: #319F83;
+    }
+
+    .grading-table-card {
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 15px;
+        padding: 22px;
+        box-shadow: 0 5px 18px rgba(36, 72, 62, 0.06);
+    }
+
+    .grading-table {
+        margin-bottom: 0;
+    }
+
+        .grading-table thead th {
+            background: #EAF7EF;
+            color: #24483E;
+            padding: 15px;
+            font-weight: 700;
+            white-space: nowrap;
+            border-bottom: 2px solid #D9EEE5;
+        }
+
+        .grading-table tbody td {
+            padding: 14px;
+            color: #263C3B;
+            vertical-align: middle;
+        }
+
+        .grading-table tbody tr:hover {
+            background: #F5FBF7;
+        }
+
+    .grading-badge {
+        padding: 7px 11px;
+        border-radius: 20px;
+        font-weight: 600;
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+    .badge-assignment {
+        background: #D9EEE5;
+        color: #24483E;
+    }
+
+    .badge-lab {
+        background: #EAF7EF;
+        color: #319F83;
+    }
+
+    .badge-reviewed {
+        background: #D9EEE5;
+        color: #247A60;
+    }
+
+    .badge-late {
+        background: #FCE8E6;
+        color: #A83232;
+    }
+
+    .badge-pending {
+        background: #FFF3D6;
+        color: #8A681B;
+    }
+
+    .btn-grade-submission {
+        background: #42B99B;
+        color: white;
+        border: none;
+        padding: 8px 13px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+        .btn-grade-submission:hover {
+            background: #319F83;
+            color: white;
+        }
+
+    .grading-empty-state {
+        background: #F5FBF7;
+        padding: 35px;
+        text-align: center;
+        border-radius: 10px;
+        color: #6B8079;
+    }
+</style>
+
+<div class="grading-page">
+
+    <div class="grading-header">
+        <h2>Student Submissions & Grading</h2>
+        <p>Review student work, manage submissions, and assign grades.</p>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["SuccessMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+        </div>
+    }
+
+    <div class="row mb-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="grading-summary-card">
+                <h6>Pending Submissions</h6>
+                <h3 class="pending-count">@pendingCount</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="grading-summary-card">
+                <h6>Late Submissions</h6>
+                <h3 class="late-count">@lateCount</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="grading-summary-card">
+                <h6>Reviewed Submissions</h6>
+                <h3 class="reviewed-count">@reviewedCount</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="grading-table-card">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+
+            <h4 style="color:#24483E; font-weight:700; margin:0;">
+                All Student Submissions
+            </h4>
+
+            <span class="grading-badge badge-assignment">
+                Total: @Model.Submissions.Count
+            </span>
+
+        </div>
+
+        @if (Model.Submissions.Count == 0)
+        {
+            <div class="grading-empty-state">
+                <h5>No Submissions Available</h5>
+                <p class="mb-0">
+                    Student submissions will appear here when students submit their work.
+                </p>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle grading-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Student Name</th>
+                            <th>Roll Number</th>
+                            <th>Task Title</th>
+                            <th>Task Type</th>
+                            <th>Submitted At</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var submission in Model.Submissions)
+                        {
+                            <tr>
+                                <td>@submission.SubmissionId</td>
+
+                                <td>
+                                    <strong>@submission.StudentName</strong>
+                                </td>
+
+                                <td>@submission.RollNumber</td>
+
+                                <td>@submission.TaskTitle</td>
+
+                                <td>
+                                    @if (submission.TaskType == "Assignment")
+                                    {
+                                        <span class="grading-badge badge-assignment">
+                                            Assignment
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="grading-badge badge-lab">
+                                            Lab Task
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @submission.SubmittedAt.ToString("dd-MMM-yyyy hh:mm tt")
+                                </td>
+
+                                <td>
+                                    @if (submission.Status == "Reviewed")
+                                    {
+                                        <span class="grading-badge badge-reviewed">
+                                            Reviewed
+                                        </span>
+                                    }
+                                    else if (submission.Status == "Late")
+                                    {
+                                        <span class="grading-badge badge-late">
+                                            Late
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="grading-badge badge-pending">
+                                            Pending
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <a asp-page="/Grading/GradeSubmission"
+                                       asp-route-id="@submission.SubmissionId"
+                                       class="btn-grade-submission">
+
+                                        @(submission.Status == "Reviewed"
+                                            ? "View / Edit Grade"
+                                            : "Grade Submission")
+
+                                    </a>
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+
+    </div>
+
+</div>

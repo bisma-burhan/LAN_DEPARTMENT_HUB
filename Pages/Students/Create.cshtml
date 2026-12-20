@@ -1,0 +1,274 @@
+﻿@page
+@model LAN_Department_Hub.Pages.Students.CreateModel
+
+@{
+    ViewData["Title"] = "Add Student";
+}
+
+<style>
+    .student-create-page {
+        padding: 10px 5px 30px;
+    }
+
+    .student-create-header {
+        margin-bottom: 25px;
+    }
+
+        .student-create-header h2 {
+            color: #24483E;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .student-create-header p {
+            color: #71817A;
+            margin: 0;
+        }
+
+    .student-create-card {
+        background: white;
+        border: 1px solid #D9EEE5;
+        border-radius: 15px;
+        box-shadow: 0 5px 18px rgba(36, 72, 62, 0.06);
+        overflow: hidden;
+        max-width: 950px;
+    }
+
+    .student-create-card-header {
+        background: #EAF7EF;
+        padding: 18px 24px;
+        border-bottom: 1px solid #D9EEE5;
+    }
+
+        .student-create-card-header h5 {
+            color: #24483E;
+            font-weight: 700;
+            margin: 0;
+        }
+
+    .student-create-card-body {
+        padding: 25px;
+    }
+
+    .student-create-card .form-label {
+        color: #385A4D;
+        font-weight: 600;
+        font-size: 13px;
+        margin-bottom: 7px;
+    }
+
+    .student-create-card .form-control,
+    .student-create-card .form-select {
+        border: 1px solid #D5E8DC;
+        border-radius: 8px;
+        padding: 10px 12px;
+        color: #344C42;
+        font-size: 13px;
+    }
+
+        .student-create-card .form-control:focus,
+        .student-create-card .form-select:focus {
+            border-color: #42B99B;
+            box-shadow: 0 0 0 3px rgba(66, 185, 155, 0.13);
+        }
+
+    .student-create-card .form-check-input:checked {
+        background-color: #42B99B;
+        border-color: #42B99B;
+    }
+
+    .student-create-card .form-check-label {
+        color: #385A4D;
+        font-weight: 600;
+        font-size: 13px;
+    }
+
+    .student-save-btn {
+        background: #42B99B;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 600;
+    }
+
+        .student-save-btn:hover {
+            background: #329E83;
+            color: white;
+        }
+
+    .student-cancel-btn {
+        background: #EDF5F0;
+        color: #385A4D;
+        border: 1px solid #D5E8DC;
+        border-radius: 8px;
+        padding: 10px 20px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .student-cancel-btn:hover {
+            background: #D9EEE5;
+            color: #24483E;
+        }
+
+    @@media (max-width: 576px) {
+        .student-create-card-body {
+            padding: 18px;
+        }
+
+            .student-create-card-body .btn {
+                width: 100%;
+                text-align: center;
+            }
+    }
+</style>
+
+<div class="container-fluid student-create-page">
+
+    <div class="student-create-header">
+        <h2>Add New Student</h2>
+        <p>Enter the student's academic and personal information.</p>
+    </div>
+
+    <div class="student-create-card">
+
+        <div class="student-create-card-header">
+            <h5>Student Information</h5>
+        </div>
+
+        <div class="student-create-card-body">
+
+            <form method="post">
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label asp-for="Student.RollNumber" class="form-label">
+                            Roll Number
+                        </label>
+
+                        <input asp-for="Student.RollNumber"
+                               class="form-control"
+                               placeholder="Enter roll number"
+                               required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Student.StudentName" class="form-label">
+                            Student Name
+                        </label>
+
+                        <input asp-for="Student.StudentName"
+                               class="form-control"
+                               placeholder="Enter student name"
+                               required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Student.Email" class="form-label">
+                            Email
+                        </label>
+
+                        <input asp-for="Student.Email"
+                               type="email"
+                               class="form-control"
+                               placeholder="Enter email address" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Student.Phone" class="form-label">
+                            Phone
+                        </label>
+
+                        <input asp-for="Student.Phone"
+                               class="form-control"
+                               placeholder="Enter phone number" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Student.BatchId" class="form-label">
+                            Batch ID
+                        </label>
+
+                        <input asp-for="Student.BatchId"
+                               type="number"
+                               class="form-control"
+                               min="1"
+                               required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Student.SectionId" class="form-label">
+                            Section ID
+                        </label>
+
+                        <input asp-for="Student.SectionId"
+                               type="number"
+                               class="form-control"
+                               min="1"
+                               required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Student.CurrentSemester" class="form-label">
+                            Current Semester
+                        </label>
+
+                        <select asp-for="Student.CurrentSemester"
+                                class="form-select"
+                                required>
+
+                            @for (int i = 1; i <= 8; i++)
+                            {
+                                <option value="@i">Semester @i</option>
+                            }
+
+                        </select>
+
+                        <span asp-validation-for="Student.CurrentSemester"
+                              class="text-danger">
+                        </span>
+                    </div>
+
+                    <div class="col-md-6 d-flex align-items-end">
+                        <div class="form-check mb-2">
+                            <input asp-for="Student.IsActive"
+                                   class="form-check-input"
+                                   type="checkbox" />
+
+                            <label asp-for="Student.IsActive"
+                                   class="form-check-label">
+                                Active Student
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mt-4 d-flex flex-wrap gap-2">
+
+                    <button type="submit" class="student-save-btn">
+                        Save Student
+                    </button>
+
+                    <a asp-page="Index" class="student-cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

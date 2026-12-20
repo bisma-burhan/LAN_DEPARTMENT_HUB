@@ -1,0 +1,294 @@
+﻿@page
+@model LAN_Department_Hub.Pages.BatchCourses.AssignModel
+
+@{
+    ViewData["Title"] = "Assign Courses to Batches";
+}
+
+<style>
+    .batch-page {
+        max-width: 1150px;
+        margin: 0 auto;
+    }
+
+    .batch-header {
+        background: linear-gradient(135deg, #42B99B, #A9DDB7);
+        color: #24483E;
+        padding: 28px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+    }
+
+    .batch-card {
+        border: 1px solid #D9EEE5;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(36, 72, 62, 0.07);
+        margin-bottom: 30px;
+    }
+
+    .batch-card-header {
+        background: #EAF7EF;
+        color: #24483E;
+        padding: 18px 24px;
+        font-weight: 700;
+        border-bottom: 1px solid #D9EEE5;
+    }
+
+    .batch-card-body {
+        padding: 25px;
+    }
+
+    .form-label {
+        color: #263C3B;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-select {
+        border: 1px solid #D9EEE5;
+        border-radius: 9px;
+        padding: 11px;
+    }
+
+        .form-select:focus {
+            border-color: #42B99B;
+            box-shadow: 0 0 0 0.2rem rgba(66, 185, 155, 0.15);
+        }
+
+    .btn-assign {
+        background: #42B99B;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 11px 22px;
+        font-weight: 600;
+    }
+
+        .btn-assign:hover {
+            background: #319E83;
+            color: white;
+        }
+
+    .btn-back {
+        background: #EAF7EF;
+        color: #24483E;
+        border: 1px solid #D9EEE5;
+        border-radius: 9px;
+        padding: 11px 22px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .btn-back:hover {
+            background: #D9EEE5;
+            color: #24483E;
+        }
+
+    .assignment-table thead th {
+        background: #EAF7EF;
+        color: #24483E;
+        font-weight: 700;
+        padding: 15px;
+        white-space: nowrap;
+        border-bottom: 2px solid #D9EEE5;
+    }
+
+    .assignment-table tbody td {
+        padding: 14px 15px;
+        vertical-align: middle;
+        color: #263C3B;
+    }
+
+    .assignment-table tbody tr:hover {
+        background: #F5FBF7;
+    }
+
+    .semester-badge {
+        background: #EAF7EF;
+        color: #319E83;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .success-message {
+        background: #EAF7EF;
+        color: #24483E;
+        border: 1px solid #A9DDB7;
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 20px;
+    }
+
+    .empty-message {
+        background: #F5FBF7;
+        color: #526B60;
+        border: 1px solid #D9EEE5;
+        border-radius: 12px;
+        padding: 25px;
+        text-align: center;
+    }
+</style>
+
+<div class="batch-page">
+
+    <div class="batch-header">
+        <h2 class="mb-2">Assign Courses to Batches</h2>
+        <p class="mb-0">
+            Select a batch, course, and semester to assign courses to students.
+        </p>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="success-message">
+            <strong>Notice:</strong> @Model.Message
+        </div>
+    }
+
+    <div class="batch-card">
+
+        <div class="batch-card-header">
+            New Course Assignment
+        </div>
+
+        <div class="batch-card-body">
+
+            <form method="post">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label">Select Batch</label>
+
+                        <select asp-for="BatchId"
+                                class="form-select"
+                                required>
+                            <option value="">Choose Batch</option>
+
+                            @foreach (var batch in Model.Batches)
+                            {
+                                <option value="@batch.BatchId">
+                                    @batch.BatchName (Batch ID: @batch.BatchId)
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label">Select Course</label>
+
+                        <select asp-for="CourseId"
+                                class="form-select"
+                                required>
+                            <option value="">Choose Course</option>
+
+                            @foreach (var course in Model.Courses)
+                            {
+                                <option value="@course.CourseId">
+                                    @course.CourseCode - @course.CourseName
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label">Select Semester</label>
+
+                        <select asp-for="SemesterNumber"
+                                class="form-select"
+                                required>
+                            <option value="">Choose Semester</option>
+
+                            @for (int i = 1; i <= 8; i++)
+                            {
+                                <option value="@i">
+                                    Semester @i
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-2">
+
+                    <button type="submit" class="btn-assign">
+                        Assign Course
+                    </button>
+
+                    <a asp-page="/AdminDashboard" class="btn-back">
+                        Back
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <div class="batch-card">
+
+        <div class="batch-card-header">
+            Existing Batch Course Assignments
+        </div>
+
+        <div class="batch-card-body">
+
+            @if (Model.Assignments.Count == 0)
+            {
+                <div class="empty-message">
+                    <h5>No Assignments Yet</h5>
+                    <p class="mb-0">
+                        No courses have been assigned to batches yet.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table assignment-table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Batch</th>
+                                <th>Semester</th>
+                                <th>Course Code</th>
+                                <th>Course Name</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model.Assignments)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@item.BatchName</strong>
+                                    </td>
+
+                                    <td>
+                                        <span class="semester-badge">
+                                            Semester @item.SemesterNumber
+                                        </span>
+                                    </td>
+
+                                    <td>@item.CourseCode</td>
+
+                                    <td>@item.CourseName</td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

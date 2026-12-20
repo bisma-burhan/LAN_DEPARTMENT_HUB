@@ -5,68 +5,319 @@
     ViewData["Title"] = "Register User";
 }
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
+<style>
+    .register-page {
+        min-height: 82vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 35px 15px;
+        background: linear-gradient(135deg, #F5FAF6, #EAF7EF);
+    }
 
-            <h2 class="text-center mb-4">Register New User</h2>
+    .register-card {
+        width: 100%;
+        max-width: 490px;
+        background: #FFFFFF;
+        border: 1px solid #D9EEE5;
+        border-radius: 25px;
+        padding: 38px;
+        box-shadow: 0 15px 40px rgba(36, 72, 62, 0.10);
+    }
 
-            <form method="post">
+    .register-icon {
+        width: 76px;
+        height: 76px;
+        margin: 0 auto 17px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, #42B99B, #A9DDB7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        box-shadow: 0 7px 18px rgba(66, 185, 155, 0.20);
+    }
 
-                <div class="mb-3">
-                    <label asp-for="FullName" class="form-label">
-                        Full Name
-                    </label>
+    .register-card h2 {
+        text-align: center;
+        color: #24483E;
+        font-size: 25px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .register-subtitle {
+        text-align: center;
+        color: #82948C;
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .register-divider {
+        height: 1px;
+        background: #D9EEE5;
+        margin-bottom: 25px;
+    }
+
+    .register-card .form-label {
+        color: #354F46;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 9px;
+    }
+
+    .register-input-wrapper {
+        position: relative;
+    }
+
+    .register-input-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #42B99B;
+        font-size: 17px;
+        z-index: 2;
+    }
+
+    .register-input {
+        height: 49px;
+        border: 1px solid #D9EEE5;
+        border-radius: 11px;
+        padding: 10px 42px;
+        font-size: 14px;
+        background: #FBFDFC;
+    }
+
+        .register-input:focus {
+            border-color: #42B99B;
+            box-shadow: 0 0 0 3px rgba(66, 185, 155, 0.13);
+        }
+
+    .register-select {
+        height: 49px;
+        border: 1px solid #D9EEE5;
+        border-radius: 11px;
+        padding: 10px 14px;
+        background-color: #FBFDFC;
+        font-size: 14px;
+    }
+
+        .register-select:focus {
+            border-color: #42B99B;
+            box-shadow: 0 0 0 3px rgba(66, 185, 155, 0.13);
+        }
+
+    .register-password-toggle {
+        position: absolute;
+        right: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        background: transparent;
+        color: #71847D;
+        cursor: pointer;
+        font-size: 17px;
+        z-index: 3;
+    }
+
+    .register-button {
+        width: 100%;
+        height: 51px;
+        border: none;
+        border-radius: 11px;
+        background: #42B99B;
+        color: #FFFFFF;
+        font-size: 15px;
+        font-weight: 750;
+        transition: 0.2s ease;
+        margin-top: 8px;
+    }
+
+        .register-button:hover {
+            background: #278C73;
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(66, 185, 155, 0.22);
+        }
+
+    .register-footer {
+        text-align: center;
+        color: #91A39A;
+        font-size: 12px;
+        margin-top: 25px;
+        padding-top: 18px;
+        border-top: 1px solid #EAF7EF;
+        line-height: 1.8;
+    }
+
+    @@media (max-width: 576px) {
+        .register-card {
+            padding: 28px 21px;
+        }
+    }
+</style>
+
+<div class="register-page">
+
+    <div class="register-card">
+
+        <div class="register-icon">
+            🎓
+        </div>
+
+        <h2>Create New Account</h2>
+
+        <p class="register-subtitle">
+            🌿 LAN Department Hub
+            <br />
+            Register a new university user
+        </p>
+
+        <div class="register-divider"></div>
+
+        <form method="post">
+
+            <div class="mb-4">
+
+                <label asp-for="FullName" class="form-label">
+                    👤 Full Name
+                </label>
+
+                <div class="register-input-wrapper">
+
+                    <span class="register-input-icon">
+                        <i class="bi bi-person"></i>
+                    </span>
+
                     <input asp-for="FullName"
-                           class="form-control"
+                           class="form-control register-input"
                            placeholder="Enter full name" />
+
                 </div>
 
-                <div class="mb-3">
-                    <label asp-for="Email" class="form-label">
-                        Email
-                    </label>
+                <span asp-validation-for="FullName"
+                      class="text-danger small">
+                </span>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label asp-for="Email" class="form-label">
+                    📧 Email Address
+                </label>
+
+                <div class="register-input-wrapper">
+
+                    <span class="register-input-icon">
+                        <i class="bi bi-envelope"></i>
+                    </span>
+
                     <input asp-for="Email"
                            type="email"
-                           class="form-control"
+                           class="form-control register-input"
                            placeholder="Enter email address" />
+
                 </div>
 
-                <div class="mb-3">
-                    <label asp-for="Password" class="form-label">
-                        Password
-                    </label>
+                <span asp-validation-for="Email"
+                      class="text-danger small">
+                </span>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label asp-for="Password" class="form-label">
+                    🔐 Password
+                </label>
+
+                <div class="register-input-wrapper">
+
+                    <span class="register-input-icon">
+                        <i class="bi bi-lock"></i>
+                    </span>
+
                     <input asp-for="Password"
                            type="password"
-                           class="form-control"
-                           placeholder="Enter password" />
+                           id="registerPassword"
+                           class="form-control register-input"
+                           placeholder="Create a password" />
+
+                    <button type="button"
+                            class="register-password-toggle"
+                            onclick="toggleRegisterPassword()"
+                            aria-label="Show or hide password">
+                        <i class="bi bi-eye"
+                           id="registerPasswordEye"></i>
+                    </button>
+
                 </div>
 
-                <div class="mb-3">
-                    <label asp-for="Role" class="form-label">
-                        Select Role
-                    </label>
-                    <select asp-for="Role" class="form-select">
-                        <option value="">-- Select Role --</option>
-                        <option value="Teacher">Teacher</option>
-                        <option value="Student">Student</option>
-                    </select>
-                </div>
+                <span asp-validation-for="Password"
+                      class="text-danger small">
+                </span>
 
-                <button type="submit" class="btn btn-primary w-100">
-                    Register
-                </button>
+            </div>
 
-            </form>
+            <div class="mb-4">
 
-            @if (!string.IsNullOrEmpty(Model.Message))
-            {
-                <div class="alert alert-info mt-3">
-                    @Model.Message
-                </div>
-            }
+                <label asp-for="Role" class="form-label">
+                    🎭 Select User Role
+                </label>
 
+                <select asp-for="Role"
+                        class="form-select register-select">
+
+                    <option value="">-- Select Role --</option>
+                    <option value="Teacher">👨‍🏫 Teacher</option>
+                    <option value="Student">👨‍🎓 Student</option>
+
+                </select>
+
+                <span asp-validation-for="Role"
+                      class="text-danger small">
+                </span>
+
+            </div>
+
+            <button type="submit" class="btn register-button">
+                Create Account <i class="bi bi-person-plus ms-1"></i>
+            </button>
+
+        </form>
+
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="alert alert-info mt-3">
+                ℹ️ @Model.Message
+            </div>
+        }
+
+        <div class="register-footer">
+            🌿 © 2026 LAN Department Hub
+            <br />
+            Creating connections in academic learning. ✨
         </div>
+
     </div>
+
 </div>
 
+<script>
+    function toggleRegisterPassword() {
+        const password = document.getElementById("registerPassword");
+        const eye = document.getElementById("registerPasswordEye");
+
+        if (password.type === "password") {
+            password.type = "text";
+            eye.classList.remove("bi-eye");
+            eye.classList.add("bi-eye-slash");
+        } else {
+            password.type = "password";
+            eye.classList.remove("bi-eye-slash");
+            eye.classList.add("bi-eye");
+        }
+    }
+</script>

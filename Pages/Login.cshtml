@@ -1,53 +1,263 @@
-﻿
-@page
+﻿@page
 @model LAN_Department_Hub.Pages.LoginModel
 
 @{
     ViewData["Title"] = "Login";
 }
 
+<style>
+    .login-page {
+        min-height: 82vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 35px 15px;
+        background: linear-gradient(135deg, #F5FAF6, #EAF7EF);
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 465px;
+        background: #FFFFFF;
+        border: 1px solid #D9EEE5;
+        border-radius: 25px;
+        padding: 38px;
+        box-shadow: 0 15px 40px rgba(36, 72, 62, 0.10);
+    }
+
+    .login-brand-icon {
+        width: 78px;
+        height: 78px;
+        margin: 0 auto 17px;
+        border-radius: 23px;
+        background: linear-gradient(135deg, #42B99B, #A9DDB7);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 38px;
+        box-shadow: 0 7px 18px rgba(66, 185, 155, 0.22);
+    }
+
+    .login-card h2 {
+        text-align: center;
+        color: #24483E;
+        font-size: 25px;
+        font-weight: 800;
+        margin-bottom: 7px;
+    }
+
+    .login-subtitle {
+        text-align: center;
+        color: #82948C;
+        font-size: 13px;
+        margin-bottom: 23px;
+    }
+
+    .login-divider {
+        height: 1px;
+        background: #D9EEE5;
+        margin: 23px 0;
+    }
+
+    .login-card h4 {
+        color: #263C3B;
+        font-weight: 800;
+        font-size: 22px;
+        text-align: center;
+        margin-bottom: 7px;
+    }
+
+    .login-instruction {
+        color: #82948C;
+        text-align: center;
+        font-size: 14px;
+        margin-bottom: 26px;
+    }
+
+    .login-card .form-label {
+        color: #354F46;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 9px;
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #42B99B;
+        font-size: 17px;
+        z-index: 2;
+    }
+
+    .login-input {
+        height: 50px;
+        border: 1px solid #D9EEE5;
+        border-radius: 11px;
+        padding: 10px 42px;
+        font-size: 14px;
+        background: #FBFDFC;
+    }
+
+        .login-input:focus {
+            border-color: #42B99B;
+            box-shadow: 0 0 0 3px rgba(66, 185, 155, 0.13);
+            background: white;
+        }
+
+    .password-toggle {
+        position: absolute;
+        right: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        background: transparent;
+        color: #71847D;
+        cursor: pointer;
+        font-size: 17px;
+        z-index: 3;
+    }
+
+        .password-toggle:hover {
+            color: #278C73;
+        }
+
+    .login-button {
+        width: 100%;
+        height: 51px;
+        border: none;
+        border-radius: 11px;
+        background: #42B99B;
+        color: white;
+        font-weight: 750;
+        font-size: 15px;
+        transition: 0.2s ease;
+        margin-top: 5px;
+    }
+
+        .login-button:hover {
+            background: #278C73;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(66, 185, 155, 0.22);
+        }
+
+    .login-footer {
+        text-align: center;
+        color: #91A39A;
+        font-size: 12px;
+        margin-top: 27px;
+        padding-top: 18px;
+        border-top: 1px solid #EAF7EF;
+        line-height: 1.8;
+    }
+
+    .login-tagline {
+        color: #278C73;
+        font-weight: 600;
+    }
+
+    @@media (max-width: 576px) {
+        .login-card {
+            padding: 28px 21px;
+        }
+    }
+</style>
+
 <div class="login-page">
 
     <div class="login-card">
 
-        <div class="login-brand-icon">L</div>
+        <div class="login-brand-icon">
+            🎓
+        </div>
 
         <h2>LAN Department Hub</h2>
-        <p class="login-subtitle">University Academic Management System</p>
+
+        <p class="login-subtitle">
+            🌿 University Academic Management System
+        </p>
 
         <div class="login-divider"></div>
 
-        <h4>Welcome Back</h4>
-        <p class="login-instruction">Sign in to access your account.</p>
+        <h4>Welcome Back! 👋</h4>
+
+        <p class="login-instruction">
+            Sign in to continue to your dashboard.
+        </p>
 
         <form method="post">
 
-            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+            <div asp-validation-summary="All"
+                 class="text-danger small mb-3">
+            </div>
 
             <div class="mb-4">
+
                 <label asp-for="Email" class="form-label">
-                    Email Address
+                    📧 Email Address
                 </label>
 
-                <input asp-for="Email"
-                       type="email"
-                       class="form-control login-input"
-                       placeholder="Enter your email" />
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+                        <i class="bi bi-envelope"></i>
+                    </span>
+
+                    <input asp-for="Email"
+                           type="email"
+                           class="form-control login-input"
+                           placeholder="Enter your email" />
+
+                </div>
+
+                <span asp-validation-for="Email"
+                      class="text-danger small">
+                </span>
+
             </div>
 
             <div class="mb-4">
+
                 <label asp-for="Password" class="form-label">
-                    Password
+                    🔐 Password
                 </label>
 
-                <input asp-for="Password"
-                       type="password"
-                       class="form-control login-input"
-                       placeholder="Enter your password" />
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+                        <i class="bi bi-lock"></i>
+                    </span>
+
+                    <input asp-for="Password"
+                           type="password"
+                           id="loginPassword"
+                           class="form-control login-input"
+                           placeholder="Enter your password" />
+
+                    <button type="button"
+                            class="password-toggle"
+                            onclick="togglePassword()"
+                            aria-label="Show or hide password">
+                        <i class="bi bi-eye" id="passwordEye"></i>
+                    </button>
+
+                </div>
+
+                <span asp-validation-for="Password"
+                      class="text-danger small">
+                </span>
+
             </div>
 
-            <button type="submit" class="btn btn-primary login-button">
-                Sign In
+            <button type="submit" class="btn login-button">
+                Sign In <i class="bi bi-arrow-right-circle ms-1"></i>
             </button>
 
         </form>
@@ -55,14 +265,35 @@
         @if (!string.IsNullOrEmpty(Model.Message))
         {
             <div class="alert alert-danger mt-3">
-                @Model.Message
+                ⚠️ @Model.Message
             </div>
         }
 
         <div class="login-footer">
-            © 2026 LAN Department Hub
+            🌿 © 2026 LAN Department Hub
+            <br />
+            <span class="login-tagline">
+                Making academic management easier. ✨
+            </span>
         </div>
 
     </div>
 
 </div>
+
+<script>
+    function togglePassword() {
+        const password = document.getElementById("loginPassword");
+        const eye = document.getElementById("passwordEye");
+
+        if (password.type === "password") {
+            password.type = "text";
+            eye.classList.remove("bi-eye");
+            eye.classList.add("bi-eye-slash");
+        } else {
+            password.type = "password";
+            eye.classList.remove("bi-eye-slash");
+            eye.classList.add("bi-eye");
+        }
+    }
+</script>

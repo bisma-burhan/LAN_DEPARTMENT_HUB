@@ -1,53 +1,173 @@
-﻿@page
+﻿
+@page
 @model LAN_Department_Hub.Pages.Departments.CreateModel
 
-<h2>Add New Department</h2>
-
-<form method="post">
-
-    <div class="mb-3">
-        <label asp-for="Department.DepartmentName">
-            Department Name
-        </label>
-
-        <input asp-for="Department.DepartmentName"
-               class="form-control" />
-
-        <span asp-validation-for="Department.DepartmentName"
-              class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Department.Description">
-            Description
-        </label>
-
-        <textarea asp-for="Department.Description"
-                  class="form-control"></textarea>
-    </div>
-
-    <div class="mb-3">
-        <input asp-for="Department.IsActive"
-               type="checkbox" />
-
-        <label asp-for="Department.IsActive">
-            Active
-        </label>
-    </div>
-
-    <button type="submit" class="btn btn-primary">
-        Save Department
-    </button>
-
-    <a asp-page="/Departments/Index"
-       class="btn btn-secondary">
-        Back
-    </a>
-
-</form>
-
-@if (!string.IsNullOrEmpty(Model.Message))
-{
-    <p class="text-danger">@Model.Message</p>
+@{
+    ViewData["Title"] = "Add Department";
 }
 
+<style>
+    .department-create-page {
+        max-width: 850px;
+        margin: 30px auto;
+    }
+
+    .department-header {
+        background: linear-gradient(135deg, #42B99B, #A9DDB7);
+        color: #24483E;
+        padding: 28px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+    }
+
+    .department-card {
+        border: 1px solid #D9EEE5;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(36, 72, 62, 0.08);
+    }
+
+    .department-card .card-header {
+        background: #EAF7EF;
+        color: #24483E;
+        padding: 18px 24px;
+        border-bottom: 1px solid #D9EEE5;
+    }
+
+    .department-card .card-body {
+        padding: 28px;
+    }
+
+    .department-create-page .form-label {
+        color: #263C3B;
+        font-weight: 600;
+    }
+
+    .department-create-page .form-control {
+        border: 1px solid #CFE5D9;
+        border-radius: 9px;
+        padding: 10px 12px;
+    }
+
+    .department-create-page .form-control:focus {
+        border-color: #42B99B;
+        box-shadow: 0 0 0 0.2rem rgba(66, 185, 155, 0.15);
+    }
+
+    .department-create-page .form-check-input:checked {
+        background-color: #42B99B;
+        border-color: #42B99B;
+    }
+
+    .btn-department-save {
+        background: #42B99B;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 10px 24px;
+        font-weight: 600;
+    }
+
+    .btn-department-save:hover {
+        background: #329E83;
+        color: white;
+    }
+
+    .btn-department-back {
+        background: #EAF7EF;
+        color: #24483E;
+        border: 1px solid #D9EEE5;
+        border-radius: 9px;
+        padding: 10px 24px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .btn-department-back:hover {
+        background: #D9EEE5;
+        color: #24483E;
+    }
+</style>
+
+<div class="container department-create-page">
+
+    <div class="department-header">
+        <h2 class="fw-bold mb-2">Add New Department</h2>
+        <p class="mb-0">
+            Create and manage an academic department.
+        </p>
+    </div>
+
+    <div class="card department-card">
+
+        <div class="card-header">
+            <h5 class="mb-0 fw-bold">Department Information</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <div class="mb-4">
+                    <label asp-for="Department.DepartmentName"
+                           class="form-label">
+                        Department Name
+                    </label>
+
+                    <input asp-for="Department.DepartmentName"
+                           class="form-control"
+                           placeholder="Enter department name" />
+
+                    <span asp-validation-for="Department.DepartmentName"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Department.Description"
+                           class="form-label">
+                        Description
+                    </label>
+
+                    <textarea asp-for="Department.Description"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Enter department description"></textarea>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input asp-for="Department.IsActive"
+                           class="form-check-input"
+                           type="checkbox" />
+
+                    <label asp-for="Department.IsActive"
+                           class="form-check-label fw-semibold">
+                        Active Department
+                    </label>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.Message))
+                {
+                    <div class="alert alert-danger">
+                        @Model.Message
+                    </div>
+                }
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button type="submit"
+                            class="btn btn-department-save">
+                        Save Department
+                    </button>
+
+                    <a asp-page="/Departments/Index"
+                       class="btn-department-back">
+                        Back
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
