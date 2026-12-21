@@ -1,0 +1,220 @@
+﻿@page
+@model LAN_Department_Hub.Pages.TeacherAttendanceModel
+
+@{
+    ViewData["Title"] = "Manage Attendance";
+}
+
+<div class="container mt-4">
+
+    <h2>Manage Attendance</h2>
+    <p class="text-muted">Select your assigned course and mark student attendance.</p>
+
+    <hr />
+
+    @if (Model.AssignedCourses.Any())
+    {
+        <div class="card p-4 mb-4">
+
+            <h4>Select Course</h4>
+
+            <form method="post" asp-page-handler="StartSession">
+
+                <div class="mb-3">
+                    <label class="form-label">Assigned Course</label>
+
+                    <select name="teacherCourseId" class="form-select" required>
+                        <option value="">-- Select Course --</option>
+
+                        @foreach (var course in Model.AssignedCourses)
+                        {
+                            <option value="@course.TeacherCourseId">
+                                @course.CourseCode - @course.CourseName
+                                | @course.BatchName
+                                | Semester @course.SemesterNumber
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Start Attendance Session
+                </button>
+
+            </form>
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            No courses have been assigned to your teacher account.
+        </div>
+    }
+
+    @if (Model.AttendanceSessionId > 0)
+    {
+        <div class="card p-4">
+
+            <h4>Student Attendance</h4>
+
+            <p>
+                <strong>Session ID:</strong>
+                @Model.AttendanceSessionId
+            </p>
+
+            @if (Model.AttendanceStudents.Any())
+            {
+                <form method="post" asp-page-handler="SaveAttendance">
+
+                    <input type="hidden"
+                           name="attendanceSessionId"
+                           value="@Model.AttendanceSessionId" />
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered table-striped">
+
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Roll Number</th>
+                                    <th>Student Name</th>
+                                    <th>Attendance Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                @for (int i = 0; i < Model.AttendanceStudents.Count; i++)
+                                {
+                                    <tr>
+
+                                        <td>
+                                            @Model.AttendanceStudents[i].RollNumber
+
+                                            <input type="hidden"
+                                                   name="attendanceStudents[@i].StudentId"
+                                                   value="@Model.AttendanceStudents[i].StudentId" />
+                                        </td>
+
+                                        <td>
+                                            @Model.AttendanceStudents[i].StudentName
+                                        </td>
+
+                                        <td>
+                                            <select name="attendanceStudents[@i].Status"
+                                                    class="form-select">
+
+                                                <option value="Present"
+                                                        selected="@(Model.AttendanceStudents[i].Status == "Present")">
+                                                    Present
+                                                </option>
+
+                                                <option value="Absent"
+                                                        selected="@(Model.AttendanceStudents[i].Status == "Absent")">
+                                                    Absent
+                                                </option>
+
+                                            </select>
+                                        </td>
+
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-success">
+                        Save Attendance
+                    </button>
+
+                </form>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    No active students were found for this attendance session.
+                </div>
+            }
+
+        </div>
+    }
+
+
+
+    
+    <!-- ATTENDANCE HISTORY -->
+    <div class="card shadow-sm p-4 mt-4">
+
+        <h4 class="mb-3">📚 Attendance History</h4>
+
+        <p class="text-muted">
+            View your previously created attendance sessions.
+        </p>
+
+        @if (Model.AttendanceHistory.Any())
+        {
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-striped">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Session ID</th>
+                            <th>Course Code</th>
+                            <th>Course Name</th>
+                            <th>Batch</th>
+                            <th>Session Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var session in Model.AttendanceHistory)
+                        {
+                            <tr>
+                                <td>@session.AttendanceSessionId</td>
+
+                                <td>@session.CourseCode</td>
+
+                                <td>@session.CourseName</td>
+
+                                <td>@session.BatchName</td>
+
+                                <td>@session.SessionDate.ToString("dd MMM yyyy")</td>
+
+                                <td>
+                                    <a asp-page="/TeacherAttendance"
+                                       asp-route-attendanceSessionId="@session.AttendanceSessionId"
+                                       class="btn btn-sm btn-primary">
+                                        View Records
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                You have not created any attendance sessions yet.
+            </div>
+        }
+
+    </div>
+
+
+    <a asp-page="/TeacherDashboard" class="btn btn-secondary mt-3">
+        Back to Dashboard
+    </a>
+
+</div>

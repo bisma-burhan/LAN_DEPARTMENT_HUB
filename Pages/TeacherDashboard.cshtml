@@ -97,6 +97,65 @@
             background: #319C81;
             color: white;
         }
+        
+    .teacher-card-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        height: 100%;
+    }
+
+    .teacher-card {
+        background: #FFFFFF;
+        border: 1px solid #DDF5E9;
+        border-radius: 18px;
+        padding: 25px;
+        height: 100%;
+        min-height: 230px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(36, 72, 62, 0.06);
+    }
+
+        .teacher-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(36, 72, 62, 0.12);
+            border-color: #42B99B;
+        }
+
+    .teacher-card-icon {
+        width: 55px;
+        height: 55px;
+        background: #DDF5E9;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 27px;
+        margin-bottom: 18px;
+    }
+
+    .teacher-card h5 {
+        color: #24483E;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .teacher-card p {
+        color: #6B8178;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .teacher-card .card-action {
+        color: #258F76;
+        font-weight: 600;
+        margin-top: 15px;
+    }
+
+        .teacher-card .card-action span {
+            margin-left: 5px;
+        }
+
 
     .control-card {
         background: white;
@@ -105,6 +164,18 @@
         padding: 24px;
         height: 100%;
         box-shadow: 0 4px 14px rgba(38, 60, 59, 0.05);
+        transition: 0.2s ease;
+    }
+
+        .control-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(38, 60, 59, 0.09);
+        }
+
+    .control-link {
+        display: block;
+        text-decoration: none;
+        height: 100%;
     }
 
     .control-icon {
@@ -182,7 +253,9 @@
     <!-- Welcome Section -->
     <div class="teacher-welcome">
         <span class="welcome-label">🎓 TEACHER PORTAL</span>
+
         <h2>Welcome to LAN Department Hub! 👋</h2>
+
         <p class="mb-0">
             Manage your assigned courses and support your students' learning journey.
         </p>
@@ -190,7 +263,9 @@
 
     <!-- Assigned Courses -->
     <div class="mb-4">
+
         <h4 class="section-heading">📚 My Assigned Courses</h4>
+
         <p class="section-description">
             View your courses, batches and enrolled students.
         </p>
@@ -198,9 +273,11 @@
         @if (Model.AssignedCourses.Count > 0)
         {
             <div class="row mt-3">
+
                 @foreach (var course in Model.AssignedCourses)
                 {
                     <div class="col-lg-6 col-xl-4 mb-3">
+
                         <div class="course-card">
 
                             <span class="course-code">
@@ -224,79 +301,149 @@
                             </a>
 
                         </div>
+
                     </div>
                 }
+
             </div>
         }
         else
         {
             <div class="empty-courses">
+
                 <h5>📚 No Assigned Courses</h5>
+
                 <p class="mb-0">
                     No courses have been assigned to you yet.
                 </p>
+
             </div>
         }
+
     </div>
 
     <hr style="border-color: #D9EEE5; margin: 30px 0;" />
 
     <!-- Teacher Controls -->
     <div class="mb-4">
+
         <h4 class="section-heading">⚙️ Teacher Controls</h4>
+
         <p class="section-description">
             Your teaching and academic management workspace.
         </p>
 
         <div class="row mt-3">
 
+            <!-- Manage Attendance -->
             <div class="col-md-4 mb-3">
-                <div class="control-card">
-                    <div class="control-icon">📅</div>
-                    <h5>Manage Attendance</h5>
-                    <p>
-                        Mark and manage student attendance records.
-                    </p>
-                </div>
+
+                <a asp-page="/TeacherAttendance" class="control-link">
+
+                    <div class="control-card">
+
+                        <div class="control-icon">📅</div>
+
+                        <h5>Manage Attendance</h5>
+
+                        <p>
+                            Start attendance sessions and mark student attendance records.
+                        </p>
+
+                    </div>
+
+                </a>
+
             </div>
 
+            <!-- Manage Quizzes -->
             <div class="col-md-4 mb-3">
-                <div class="control-card">
-                    <div class="control-icon">📝</div>
-                    <h5>Manage Quizzes</h5>
-                    <p>
-                        Create quizzes and polls for your students.
-                    </p>
-                </div>
+
+                <a asp-page="/TeacherQuizzes"
+                   style="text-decoration:none; color:inherit;">
+
+                    <div class="control-card">
+
+                        <div class="control-icon">📝</div>
+
+                        <h5>Manage Quizzes</h5>
+
+                        <p>
+                            Create quizzes and polls for your students.
+                        </p>
+
+                        <span style="color:#258F76; font-weight:700;">
+                            Open Quiz Management →
+                        </span>
+
+                    </div>
+
+                </a>
+
+            </div>
+            
+            <div class="col-md-6 col-xl-4">
+                <a asp-page="/TeacherQuizResults" class="teacher-card-link">
+                    <div class="teacher-card">
+                        <div class="teacher-card-icon">📊</div>
+
+                        <h5>Student Quiz Results</h5>
+
+                        <p>
+                            View student quiz scores, percentages and
+                            review submitted answers.
+                        </p>
+
+                        <div class="card-action">
+                            View Quiz Results <span>→</span>
+                        </div>
+                    </div>
+                </a>
             </div>
 
+
+            <!-- Manage Deadlines -->
             <div class="col-md-4 mb-3">
+
                 <div class="control-card">
+
                     <div class="control-icon">⏰</div>
+
                     <h5>Manage Deadlines</h5>
+
                     <p>
                         Create and manage assignment deadlines.
                     </p>
+
                 </div>
+
             </div>
 
         </div>
+
     </div>
 
     <!-- Logout -->
     <div class="teacher-logout">
+
         <div>
+
             <h5 class="mb-1">👋 Ready to leave?</h5>
+
             <p class="text-muted mb-0">
                 Remember to log out securely after your work.
             </p>
+
         </div>
 
         <form method="post" asp-page="/Logout">
+
             <button type="submit" class="logout-btn">
                 Logout 👋
             </button>
+
         </form>
+
     </div>
 
 </div>

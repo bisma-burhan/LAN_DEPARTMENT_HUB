@@ -1,0 +1,258 @@
+﻿@page
+@model LAN_Department_Hub.Pages.TeacherQuizOptionsModel
+
+@{
+    ViewData["Title"] = "Manage Quiz Options";
+}
+
+<style>
+    .options-page {
+        padding: 30px 15px;
+        color: #24483E;
+        background: #F5FAF6;
+        min-height: 85vh;
+    }
+
+    .options-container {
+        max-width: 850px;
+        margin: auto;
+    }
+
+    .options-header {
+        background: linear-gradient(120deg, #42B99B, #A9DDB7);
+        padding: 28px;
+        border-radius: 20px;
+        color: white;
+        margin-bottom: 25px;
+    }
+
+    .options-card {
+        background: white;
+        border-radius: 18px;
+        padding: 25px;
+        margin-bottom: 22px;
+        box-shadow: 0 5px 20px rgba(36, 72, 62, 0.07);
+    }
+
+    .option-input {
+        border: 1px solid #CDE8D8;
+        border-radius: 10px;
+        padding: 12px;
+        width: 100%;
+        outline: none;
+    }
+
+        .option-input:focus {
+            border-color: #42B99B;
+            box-shadow: 0 0 0 3px rgba(66, 185, 155, 0.12);
+        }
+
+    .option-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 15px;
+        background: #F5FAF6;
+        padding: 13px;
+        border-radius: 12px;
+    }
+
+    .correct-radio {
+        width: 19px;
+        height: 19px;
+        accent-color: #258F76;
+        cursor: pointer;
+    }
+
+    .option-number {
+        background: #DDF5E9;
+        color: #258F76;
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        font-weight: bold;
+    }
+
+    .save-btn {
+        background: #258F76;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 10px;
+        font-weight: 600;
+    }
+
+        .save-btn:hover {
+            background: #1D755F;
+            color: white;
+        }
+
+    .back-btn {
+        display: inline-block;
+        color: #258F76;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .saved-option {
+        background: #F0FAF4;
+        border: 1px solid #DDF5E9;
+        padding: 13px 16px;
+        border-radius: 10px;
+        margin-bottom: 12px;
+    }
+
+    .correct-label {
+        color: #258F76;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    @@media(max-width: 576px) {
+        .options-card {
+            padding: 18px;
+        }
+
+        .options-header {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="options-page">
+    <div class="options-container">
+
+        <a asp-page="/TeacherQuizQuestions"
+           asp-route-quizId="@Model.CurrentQuestion?.QuizId"
+           class="back-btn">
+            ← Back to Questions
+        </a>
+
+        <div class="options-header">
+            <h2>📝 Manage Question Options</h2>
+            <p class="mb-0">
+                Add four choices and select the correct answer.
+            </p>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        <div class="options-card">
+            <h5>❓ Current Question</h5>
+
+            <h6 class="mt-3">
+                @Model.CurrentQuestion?.QuestionText
+            </h6>
+
+            <span class="badge mt-2"
+                  style="background:#DDF5E9;color:#258F76;">
+                Marks: @Model.CurrentQuestion?.Marks
+            </span>
+        </div>
+
+        @if (Model.Options.Count == 0)
+        {
+            <div class="options-card">
+
+                <h4>➕ Add Four Options</h4>
+
+                <p class="text-muted">
+                    Enter all four options and select exactly one correct answer.
+                </p>
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3">
+                </div>
+
+                <form method="post"
+                      asp-page-handler="AddOptions"
+                      asp-route-questionId="@Model.CurrentQuestion?.QuestionId">
+
+                    @for (int i = 0; i < 4; i++)
+                    {
+                        <div class="option-row">
+
+                            <div class="option-number">
+                                @(i + 1)
+                            </div>
+
+                            <div style="flex:1;">
+                                <label class="form-label fw-semibold">
+                                    Option @(i + 1)
+                                </label>
+
+                                <input asp-for="NewOptions[i].OptionText"
+                                       class="option-input"
+                                       placeholder="Enter option @(i + 1)"
+                                       required />
+                            </div>
+
+                            <div class="text-center">
+                                <label class="small d-block">
+                                    Correct?
+                                </label>
+
+                                <input type="radio"
+                                       name="CorrectOptionIndex"
+                                       value="@i"
+                                       class="correct-radio"
+                                       required />
+                            </div>
+
+                        </div>
+                    }
+
+                    <div class="alert"
+                         style="background:#EAF7EF;color:#258F76;">
+                        💡 Select the radio button beside the correct answer.
+                    </div>
+
+                    <button type="submit" class="save-btn">
+                        💾 Save All Options
+                    </button>
+
+                </form>
+            </div>
+        }
+        else
+        {
+            <div class="options-card">
+
+                <h4>✅ Saved Options</h4>
+
+                @foreach (var option in Model.Options)
+                {
+                    <div class="saved-option">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span>@option.OptionText</span>
+
+                            @if (option.IsCorrect)
+                            {
+                                <span class="correct-label">
+                                    ✓ Correct Answer
+                                </span>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <div class="alert mt-3 mb-0"
+                     style="background:#EAF7EF;color:#258F76;">
+                    ✓ Options have been saved successfully.
+                </div>
+
+            </div>
+        }
+
+    </div>
+</div>

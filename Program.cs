@@ -75,6 +75,10 @@ builder.Services.AddScoped<AssignmentRepository>();
 builder.Services.AddScoped<LabTaskRepository>();
 builder.Services.AddScoped<SubmissionRepository>();
 builder.Services.AddScoped<GradeRepository>();
+builder.Services.AddScoped<AttendanceRepository>();
+builder.Services.AddScoped<QuizRepository>();
+builder.Services.AddScoped<StudentQuizRepository>();
+
 
 // ==========================================
 // 10. BUILD APPLICATION

@@ -50,11 +50,31 @@
 
             <nav class="sidebar-nav">
 
-                <a asp-page="/Index"
-                   class="sidebar-link @(currentPage == "/Index" ? "active" : "")">
-                    <span class="nav-icon">⌂</span>
-                    <span>Dashboard</span>
-                </a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-page="/Index"
+                       class="sidebar-link @(currentPage == "/Index" ? "active" : "")">
+                        <span class="nav-icon">⌂</span>
+                        <span>Dashboard</span>
+                    </a>
+                }
+                else if (User.IsInRole("Teacher"))
+                {
+                    <a asp-page="/TeacherDashboard"
+                       class="sidebar-link @(currentPage == "/TeacherDashboard" ? "active" : "")">
+                        <span class="nav-icon">⌂</span>
+                        <span>Dashboard</span>
+                    </a>
+                }
+                else if (User.IsInRole("Student"))
+                {
+                    <a asp-page="/StudentDashboard"
+                       class="sidebar-link @(currentPage == "/StudentDashboard" ? "active" : "")">
+                        <span class="nav-icon">⌂</span>
+                        <span>Dashboard</span>
+                    </a>
+                }
+
 
                 <!-- ADMIN MENU -->
                 @if (User.IsInRole("Admin"))
@@ -279,16 +299,52 @@
                         System Online
                     </span>
 
+                  
+                    <!-- ROLE BASED DASHBOARD MENU -->
                     @if (User.Identity?.IsAuthenticated == true)
                     {
-                        <div class="header-user">
-                            <div class="header-avatar">U</div>
-                            <div class="header-user-info">
-                                <strong>@userName</strong>
-                                <small>@userRole</small>
-                            </div>
-                        </div>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-page="/AdminDashboard"
+                               class="sidebar-link @(currentPage == "/AdminDashboard" ? "active" : "")">
+
+                                <span class="nav-icon">🏠</span>
+                                <span>Dashboard</span>
+
+                            </a>
+                        }
+                        else if (User.IsInRole("Teacher"))
+                        {
+                            <a asp-page="/TeacherDashboard"
+                               class="sidebar-link @(currentPage == "/TeacherDashboard" ? "active" : "")">
+
+                                <span class="nav-icon">🏠</span>
+                                <span>Dashboard</span>
+
+                            </a>
+                        }
+                        else if (User.IsInRole("Student"))
+                        {
+                            <a asp-page="/StudentDashboard"
+                               class="sidebar-link @(currentPage == "/StudentDashboard" ? "active" : "")">
+
+                                <span class="nav-icon">🏠</span>
+                                <span>Dashboard</span>
+
+                            </a>
+                        }
                     }
+                    else
+                    {
+                        <a asp-page="/Login"
+                           class="sidebar-link @(currentPage == "/Login" ? "active" : "")">
+
+                            <span class="nav-icon">🔐</span>
+                            <span>Login</span>
+
+                        </a>
+                    }
+
 
                 </div>
 

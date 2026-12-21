@@ -1,0 +1,127 @@
+﻿@page
+@model LAN_Department_Hub.Pages.StudentQuizReviewModel
+
+@{
+    ViewData["Title"] = "Quiz Review";
+}
+
+<style>
+    .review-container {
+        background: #F5FAF6;
+        padding: 30px;
+        border-radius: 18px;
+        min-height: 80vh;
+    }
+
+    .review-header {
+        background: linear-gradient(135deg, #42B99B, #258F76);
+        color: white;
+        padding: 28px;
+        border-radius: 16px;
+        margin-bottom: 25px;
+    }
+
+    .question-card {
+        background: white;
+        padding: 24px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        border: 1px solid #DDF5E9;
+    }
+
+    .correct-answer {
+        background: #DDF5E9;
+        color: #258F76;
+        padding: 12px;
+        border-radius: 9px;
+        margin-top: 10px;
+    }
+
+    .wrong-answer {
+        background: #FCE8E8;
+        color: #B54747;
+        padding: 12px;
+        border-radius: 9px;
+        margin-top: 10px;
+    }
+
+    .marks {
+        color: #258F76;
+        font-weight: 700;
+    }
+</style>
+
+<div class="review-container">
+
+    <div class="review-header">
+        <h2>📋 Quiz Review</h2>
+        <h5>@Model.QuizTitle</h5>
+        <p class="mb-0">Review your answers and correct answers.</p>
+    </div>
+
+    <div class="d-flex justify-content-between mb-4">
+        <h4 style="color:#24483E;">Question-wise Review</h4>
+
+        <a asp-page="/StudentQuizResults"
+           class="btn btn-light">
+            ← Back to Results
+        </a>
+    </div>
+
+    @if (Model.Questions.Any())
+    {
+        int number = 1;
+
+        @foreach (var question in Model.Questions)
+        {
+            <div class="question-card">
+
+                <div class="d-flex justify-content-between">
+                    <h5 style="color:#24483E;">
+                        Q@(number). @question.QuestionText
+                    </h5>
+
+                    <span class="marks">
+                        @question.MarksObtained / @question.Marks Marks
+                    </span>
+                </div>
+
+                @if (question.IsCorrect)
+                {
+                    <div class="correct-answer">
+                        <strong>✓ Correct Answer</strong>
+                        <p class="mb-0">
+                            Your Answer: @question.SelectedAnswer
+                        </p>
+                    </div>
+                }
+                else
+                {
+                    <div class="wrong-answer">
+                        <strong>✗ Incorrect Answer</strong>
+                        <p class="mb-1">
+                            Your Answer: @question.SelectedAnswer
+                        </p>
+                    </div>
+
+                    <div class="correct-answer">
+                        <strong>Correct Answer:</strong>
+                        <p class="mb-0">
+                            @question.CorrectAnswer
+                        </p>
+                    </div>
+                }
+
+            </div>
+
+            number++;
+        }
+    }
+    else
+    {
+        <div class="question-card text-center">
+            No questions available for review.
+        </div>
+    }
+
+</div>

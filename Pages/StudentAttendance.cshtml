@@ -1,0 +1,154 @@
+﻿@page
+@model LAN_Department_Hub.Pages.StudentAttendanceModel
+
+@{
+    ViewData["Title"] = "My Attendance";
+}
+
+<div class="container mt-4">
+
+    <h2>My Attendance</h2>
+
+    <p class="text-muted">
+        View your course-wise attendance and attendance history.
+    </p>
+
+    <hr />
+
+    <!-- COURSE-WISE ATTENDANCE SUMMARY -->
+
+    <div class="card shadow-sm p-4 mb-4">
+
+        <h4 class="mb-3">Course-wise Attendance Summary</h4>
+
+        @if (Model.AttendanceSummary.Any())
+        {
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-striped">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Course Code</th>
+                            <th>Course Name</th>
+                            <th>Total Sessions</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                            <th>Attendance Percentage</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model.AttendanceSummary)
+                        {
+                            <tr>
+                                <td>@item.CourseCode</td>
+                                <td>@item.CourseName</td>
+                                <td>@item.TotalSessions</td>
+                                <td class="text-success">
+                                    @item.PresentCount
+                                </td>
+                                <td class="text-danger">
+                                    @item.AbsentCount
+                                </td>
+                                <td>
+                                    <strong>
+                                        @item.AttendancePercentage.ToString("0.00")%
+                                    </strong>
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                No attendance summary is available yet.
+            </div>
+        }
+
+    </div>
+
+
+    <!-- INDIVIDUAL ATTENDANCE RECORDS -->
+
+    <div class="card shadow-sm p-4 mb-4">
+
+        <h4 class="mb-3">My Attendance History</h4>
+
+        @if (Model.AttendanceRecords.Any())
+        {
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-striped">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Session ID</th>
+                            <th>Course Code</th>
+                            <th>Course Name</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var record in Model.AttendanceRecords)
+                        {
+                            <tr>
+                                <td>@record.AttendanceSessionId</td>
+
+                                <td>@record.CourseCode</td>
+
+                                <td>@record.CourseName</td>
+
+                                <td>
+                                    @record.SessionDate.ToString("dd MMM yyyy")
+                                </td>
+
+                                <td>
+                                    @if (record.Status == "Present")
+                                    {
+                                        <span class="badge bg-success">
+                                            Present
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">
+                                            Absent
+                                        </span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                No attendance records are available yet.
+            </div>
+        }
+
+    </div>
+
+
+    <a asp-page="/StudentDashboard"
+       class="btn btn-secondary">
+        Back to Dashboard
+    </a>
+
+</div>

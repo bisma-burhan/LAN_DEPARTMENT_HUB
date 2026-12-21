@@ -13,13 +13,15 @@
 
     .dashboard-welcome {
         background: linear-gradient(120deg, #42B99B, #A9DDB7);
-        border-radius: 20px;
+        border-radius: 22px;
         padding: 35px;
         display: flex;
         justify-content: space-between;
         align-items: center;
         margin-bottom: 35px;
         box-shadow: 0 8px 22px rgba(36, 100, 78, 0.10);
+        position: relative;
+        overflow: hidden;
     }
 
     .welcome-label {
@@ -41,9 +43,9 @@
     }
 
     .welcome-icon {
-        font-size: 65px;
-        color: #FFFFFF;
-        opacity: 0.8;
+        font-size: 75px;
+        color: white;
+        opacity: 0.9;
     }
 
     .section-heading {
@@ -51,7 +53,7 @@
     }
 
         .section-heading h4 {
-            font-weight: 750;
+            font-weight: 800;
             color: #24483E;
             margin-bottom: 5px;
         }
@@ -63,45 +65,52 @@
 
     .admin-card {
         height: 100%;
-        min-height: 245px;
+        min-height: 265px;
         background: #FFFFFF;
         border: 1px solid #D9EEE5;
-        border-radius: 18px;
-        padding: 25px;
+        border-radius: 20px;
+        padding: 26px;
         display: flex;
         flex-direction: column;
-        transition: 0.25s ease;
+        transition: all 0.25s ease;
         box-shadow: 0 5px 18px rgba(36, 100, 78, 0.06);
     }
 
         .admin-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 25px rgba(36, 100, 78, 0.12);
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px rgba(36, 100, 78, 0.13);
             border-color: #42B99B;
         }
 
     .admin-card-icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 14px;
-        background: #E5F6ED;
-        color: #249B7D;
+        width: 65px;
+        height: 65px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #DDF5E9, #BDEBD5);
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 25px;
-        margin-bottom: 20px;
+        font-size: 34px;
+        margin-bottom: 22px;
+        box-shadow: 0 5px 12px rgba(66, 185, 155, 0.12);
+        transition: 0.25s ease;
+    }
+
+    .admin-card:hover .admin-card-icon {
+        transform: scale(1.10) rotate(-5deg);
+        background: linear-gradient(135deg, #BDEBD5, #8ED9BA);
     }
 
     .admin-card h5 {
-        font-weight: 750;
+        font-weight: 800;
         margin-bottom: 10px;
         color: #24483E;
+        font-size: 19px;
     }
 
     .admin-card p {
         color: #71847D;
-        line-height: 1.6;
+        line-height: 1.7;
         font-size: 14px;
         flex-grow: 1;
     }
@@ -110,9 +119,9 @@
         background: #42B99B;
         color: #FFFFFF;
         text-decoration: none;
-        padding: 11px 15px;
-        border-radius: 10px;
-        font-weight: 600;
+        padding: 12px 15px;
+        border-radius: 11px;
+        font-weight: 650;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -122,16 +131,17 @@
         .admin-btn:hover {
             background: #258F76;
             color: #FFFFFF;
+            transform: translateY(-2px);
         }
 
-    .card-note {
-        background: #EAF7EF;
-        color: #368C70;
-        padding: 11px;
-        border-radius: 9px;
-        font-size: 13px;
-        font-weight: 600;
-    }
+        .admin-btn span {
+            font-size: 20px;
+            transition: 0.2s;
+        }
+
+        .admin-btn:hover span {
+            transform: translateX(5px);
+        }
 
     .admin-footer {
         margin-top: 40px;
@@ -165,7 +175,15 @@
         }
 
         .welcome-icon {
-            font-size: 40px;
+            font-size: 42px;
+        }
+
+        .dashboard-welcome h2 {
+            font-size: 22px;
+        }
+
+        .admin-card {
+            padding: 22px;
         }
 
         .admin-footer {
@@ -181,8 +199,12 @@
     <div class="dashboard-welcome">
 
         <div>
-            <span class="welcome-label">ADMINISTRATION</span>
-            <h2>Admin Dashboard</h2>
+            <span class="welcome-label">
+                ADMINISTRATION
+            </span>
+
+            <h2>Welcome, Admin! 👋</h2>
+
             <p>
                 Welcome to LAN Department Hub!
                 Manage your department from one place.
@@ -190,80 +212,82 @@
         </div>
 
         <div class="welcome-icon">
-            <i class="bi bi-grid-1x2-fill"></i>
+            🏛️
         </div>
 
     </div>
 
     <!-- MANAGEMENT SECTION -->
     <div class="section-heading">
-        <h4>Admin Controls</h4>
-        <p>Manage users, department information and academic activities.</p>
+
+        <h4>Admin Controls ⚙️</h4>
+
+        <p>
+            Manage users, department information and academic activities.
+        </p>
+
     </div>
 
     <div class="row g-4 mt-2">
 
-        <!-- USERS -->
+        <!-- MANAGE USERS -->
         <div class="col-md-6 col-xl-4">
             <div class="admin-card">
 
-                <div class="admin-card-icon">
-                    <i class="bi bi-people-fill"></i>
-                </div>
+                <div class="admin-card-icon">👥</div>
 
                 <h5>Manage Users</h5>
 
                 <p>
-                    Connect student login accounts with their academic records.
+                    Connect student login accounts with their academic records
+                    and manage user access.
                 </p>
 
                 <a asp-page="/Users/LinkStudent" class="admin-btn">
                     Link Student Account
-                    <i class="bi bi-arrow-right"></i>
+                    <span>→</span>
                 </a>
 
             </div>
         </div>
 
-        <!-- DEPARTMENTS -->
+        <!-- DEPARTMENT -->
         <div class="col-md-6 col-xl-4">
             <div class="admin-card">
 
-                <div class="admin-card-icon">
-                    <i class="bi bi-building"></i>
-                </div>
+                <div class="admin-card-icon">🏛️</div>
 
                 <h5>Manage Department</h5>
 
                 <p>
-                    Manage department programs, batches and sections.
+                    Manage department programs, batches and sections
+                    in one place.
                 </p>
 
                 <a asp-page="/Hierarchy/Index" class="admin-btn">
                     View Academic Hierarchy
-                    <i class="bi bi-arrow-right"></i>
+                    <span>→</span>
                 </a>
 
             </div>
         </div>
 
-        <!-- REPORTS -->
+        <!-- STUDENT RECORDS -->
         <div class="col-md-6 col-xl-4">
             <div class="admin-card">
 
-                <div class="admin-card-icon">
-                    <i class="bi bi-file-earmark-bar-graph"></i>
-                </div>
+                <div class="admin-card-icon">🎓</div>
 
                 <h5>Academic Records</h5>
 
                 <p>
-                    Access student, course and enrollment records.
+                    Access student information, academic details
+                    and enrollment records.
                 </p>
 
                 <a asp-page="/Students/Index" class="admin-btn">
                     View Student Records
-                    <i class="bi bi-arrow-right"></i>
+                    <span>→</span>
                 </a>
 
             </div>
@@ -273,19 +297,18 @@
         <div class="col-md-6 col-xl-4">
             <div class="admin-card">
 
-                <div class="admin-card-icon">
-                    <i class="bi bi-journal-check"></i>
-                </div>
+                <div class="admin-card-icon">📚</div>
 
                 <h5>Assign Courses to Batches</h5>
 
                 <p>
-                    Assign courses to specific batches and semesters.
+                    Assign academic courses to specific batches
+                    and semesters.
                 </p>
 
                 <a asp-page="/BatchCourses/Assign" class="admin-btn">
                     Assign Courses
-                    <i class="bi bi-arrow-right"></i>
+                    <span>→</span>
                 </a>
 
             </div>
@@ -295,19 +318,18 @@
         <div class="col-md-6 col-xl-4">
             <div class="admin-card">
 
-                <div class="admin-card-icon">
-                    <i class="bi bi-person-workspace"></i>
-                </div>
+                <div class="admin-card-icon">👩‍🏫</div>
 
                 <h5>Manage Teachers</h5>
 
                 <p>
-                    Add, update and manage teacher information.
+                    Add, update and manage teacher information
+                    and department staff records.
                 </p>
 
                 <a asp-page="/Teacher/Index" class="admin-btn">
                     Manage Teachers
-                    <i class="bi bi-arrow-right"></i>
+                    <span>→</span>
                 </a>
 
             </div>
@@ -317,19 +339,18 @@
         <div class="col-md-6 col-xl-4">
             <div class="admin-card">
 
-                <div class="admin-card-icon">
-                    <i class="bi bi-person-video3"></i>
-                </div>
+                <div class="admin-card-icon">🧑‍💻</div>
 
                 <h5>Teacher Course Assignment</h5>
 
                 <p>
-                    Assign courses and batches to teachers.
+                    Assign courses and batches to teachers
+                    for academic management.
                 </p>
 
                 <a asp-page="/TeacherCourses/Index" class="admin-btn">
                     Assign Teacher Courses
-                    <i class="bi bi-arrow-right"></i>
+                    <span>→</span>
                 </a>
 
             </div>
@@ -339,19 +360,18 @@
         <div class="col-md-6 col-xl-4">
             <div class="admin-card">
 
-                <div class="admin-card-icon">
-                    <i class="bi bi-book-half"></i>
-                </div>
+                <div class="admin-card-icon">📖</div>
 
                 <h5>Manage Courses</h5>
 
                 <p>
-                    View and manage available academic courses.
+                    View, organize and manage available
+                    academic courses.
                 </p>
 
                 <a asp-page="/Courses/Index" class="admin-btn">
                     Manage Courses
-                    <i class="bi bi-arrow-right"></i>
+                    <span>→</span>
                 </a>
 
             </div>
@@ -361,19 +381,61 @@
         <div class="col-md-6 col-xl-4">
             <div class="admin-card">
 
-                <div class="admin-card-icon">
-                    <i class="bi bi-card-checklist"></i>
-                </div>
+                <div class="admin-card-icon">📝</div>
 
                 <h5>Manage Enrollments</h5>
 
                 <p>
-                    View and manage student course enrollments.
+                    View and manage student course enrollments
+                    and academic registrations.
                 </p>
 
                 <a asp-page="/Enrollments/Index" class="admin-btn">
                     Manage Enrollments
-                    <i class="bi bi-arrow-right"></i>
+                    <span>→</span>
+                </a>
+
+            </div>
+        </div>
+
+       
+        <!-- ATTENDANCE REPORTS -->
+        <div class="col-md-6 col-xl-4">
+            <div class="admin-card">
+
+                <div class="admin-card-icon">📊</div>
+
+                <h5>Attendance Reports</h5>
+
+                <p>
+                    Monitor attendance sessions, check present and absent
+                    students, and view overall attendance percentages.
+                </p>
+
+                <a asp-page="/AdminAttendanceReports" class="admin-btn">
+                    View Attendance Reports
+                    <span>→</span>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- QUIZ REPORTS -->
+        <div class="col-md-6 col-xl-4">
+            <div class="admin-card">
+
+                <div class="admin-card-icon">🧠</div>
+
+                <h5>Quiz Reports</h5>
+
+                <p>
+                    Monitor quizzes, student attempts, scores and
+                    overall academic performance.
+                </p>
+
+                <a asp-page="/AdminQuizReports" class="admin-btn">
+                    View Quiz Reports
+                    <span>→</span>
                 </a>
 
             </div>
@@ -381,15 +443,17 @@
 
     </div>
 
+
     <!-- FOOTER -->
     <div class="admin-footer">
 
-        <span>LAN Department Hub</span>
+        <span>
+            🌿 LAN Department Hub
+        </span>
 
         <form method="post" asp-page="/Logout">
             <button type="submit" class="logout-btn">
-                <i class="bi bi-box-arrow-right"></i>
-                Logout
+                🚪 Logout
             </button>
         </form>
 

@@ -1,0 +1,321 @@
+﻿@page
+@model LAN_Department_Hub.Pages.AdminAttendanceReportsModel
+
+@{
+    ViewData["Title"] = "Admin Attendance Reports";
+}
+
+
+<style>
+    .report-page {
+        padding: 25px;
+        background: #F5FAF6;
+        min-height: 85vh;
+        color: #263C3B;
+    }
+
+    .report-header {
+        background: linear-gradient(120deg, #42B99B, #A9DDB7);
+        color: #173F37;
+        padding: 30px;
+        border-radius: 22px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 22px rgba(36, 100, 78, 0.10);
+    }
+
+        .report-header h2 {
+            font-weight: 800;
+        }
+
+        .report-header p {
+            color: #245B4D;
+        }
+
+    .summary-card {
+        background: #FFFFFF;
+        border-radius: 18px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 5px 18px rgba(36, 100, 78, 0.06);
+        border: 1px solid #D9EEE5;
+        transition: 0.25s ease;
+    }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(36, 100, 78, 0.12);
+            border-color: #42B99B;
+        }
+
+    .summary-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #DDF5E9, #BDEBD5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 27px;
+        margin-bottom: 15px;
+    }
+
+    .summary-card h3 {
+        font-weight: 800;
+        color: #24483E;
+        margin: 7px 0;
+    }
+
+    .summary-card p {
+        color: #71847D;
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .report-table-card {
+        background: #FFFFFF;
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 5px 18px rgba(36, 100, 78, 0.06);
+        border: 1px solid #D9EEE5;
+        margin-top: 25px;
+    }
+
+        .report-table-card h5 {
+            color: #24483E;
+            font-weight: 800;
+        }
+
+    .table thead th {
+        background: #DDF5E9;
+        color: #24483E;
+        font-size: 13px;
+        white-space: nowrap;
+        border-bottom: 2px solid #BDEBD5;
+    }
+
+    .table td {
+        vertical-align: middle;
+        font-size: 14px;
+        color: #425D53;
+    }
+
+    .table-hover tbody tr:hover {
+        background: #F0FAF4;
+    }
+
+    .percentage-bar {
+        height: 8px;
+        background: #E6F2EB;
+        border-radius: 20px;
+        overflow: hidden;
+        min-width: 90px;
+        margin-top: 6px;
+    }
+
+    .percentage-fill {
+        height: 100%;
+        border-radius: 20px;
+        background: #42B99B !important;
+    }
+
+    .present-badge {
+        background: #DDF5E9;
+        color: #258F76;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-weight: 700;
+    }
+
+    .absent-badge {
+        background: #FCE8E8;
+        color: #C03939;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-weight: 700;
+    }
+
+    .overall-percentage {
+        color: #258F76;
+        font-weight: 800;
+    }
+
+    @@media (max-width: 768px) {
+        .report-page {
+            padding: 12px;
+        }
+
+        .report-header {
+            padding: 22px;
+        }
+
+        .report-table-card {
+            padding: 15px;
+        }
+    }
+</style>
+
+
+<div class="report-page">
+
+    <div class="report-header">
+        <h2 class="fw-bold mb-2">📊 Attendance Reports</h2>
+        <p class="mb-0">
+            Monitor attendance sessions, student presence and overall performance.
+        </p>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="row g-3">
+
+        <div class="col-md-6 col-xl-3">
+            <div class="summary-card">
+                <div class="summary-icon" style="background:#e5efff;">
+                    📅
+                </div>
+                <p>Total Sessions</p>
+                <h3>@Model.TotalSessions</h3>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="summary-card">
+                <div class="summary-icon" style="background:#e5f7ed;">
+                    👥
+                </div>
+                <p>Total Student Entries</p>
+                <h3>@Model.TotalStudents</h3>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="summary-card">
+                <div class="summary-icon" style="background:#e0f8eb;">
+                    ✅
+                </div>
+                <p>Present Entries</p>
+                <h3>@Model.TotalPresent</h3>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="summary-card">
+                <div class="summary-icon" style="background:#ffe9e9;">
+                    ❌
+                </div>
+                <p>Absent Entries</p>
+                <h3>@Model.TotalAbsent</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- OVERALL ATTENDANCE -->
+    <div class="report-table-card">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <h5 class="fw-bold mb-1">Overall Attendance</h5>
+                <p class="text-muted mb-0 small">
+                    Combined attendance percentage across all sessions
+                </p>
+            </div>
+
+            <h3 class="fw-bold text-primary mb-0">
+                @Model.OverallAttendancePercentage%
+            </h3>
+        </div>
+
+        <div class="percentage-bar mt-3" style="height:12px;">
+            <div class="percentage-fill"
+                 style="width:@Model.OverallAttendancePercentage%; background:#2878a8;">
+            </div>
+        </div>
+    </div>
+
+    <!-- ATTENDANCE REPORT TABLE -->
+    <div class="report-table-card">
+
+        <h5 class="fw-bold mb-3">📋 Session-wise Attendance Details</h5>
+
+        @if (Model.AttendanceReports.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Session ID</th>
+                            <th>Date</th>
+                            <th>Course</th>
+                            <th>Course Code</th>
+                            <th>Batch</th>
+                            <th>Total Students</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                            <th>Attendance %</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var report in Model.AttendanceReports)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>#@report.AttendanceSessionId</strong>
+                                </td>
+
+                                <td>
+                                    @report.SessionDate.ToString("dd MMM yyyy")
+                                </td>
+
+                                <td>
+                                    <strong>@report.CourseName</strong>
+                                </td>
+
+                                <td>@report.CourseCode</td>
+
+                                <td>@report.BatchName</td>
+
+                                <td>@report.TotalStudents</td>
+
+                                <td>
+                                    <span class="present-badge">
+                                        @report.PresentCount
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="absent-badge">
+                                        @report.AbsentCount
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <strong>@report.AttendancePercentage%</strong>
+
+                                    <div class="percentage-bar">
+                                        <div class="percentage-fill"
+                                             style="width:@report.AttendancePercentage%; background:#20a46b;">
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <div style="font-size:45px;">📭</div>
+                <h6 class="fw-bold mt-2">No Attendance Reports Found</h6>
+                <p class="text-muted mb-0">
+                    Attendance reports will appear here when teachers create sessions.
+                </p>
+            </div>
+        }
+
+    </div>
+
+</div>

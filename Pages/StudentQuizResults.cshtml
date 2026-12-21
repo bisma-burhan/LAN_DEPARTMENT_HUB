@@ -1,0 +1,177 @@
+﻿@page
+@model LAN_Department_Hub.Pages.StudentQuizResultsModel
+
+@{
+    ViewData["Title"] = "My Quiz Results";
+}
+
+<style>
+    .results-container {
+        padding: 30px;
+        background: #F5FAF6;
+        min-height: 85vh;
+        border-radius: 18px;
+    }
+
+    .results-header {
+        background: linear-gradient(135deg, #42B99B, #258F76);
+        color: white;
+        padding: 30px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+    }
+
+    .result-card {
+        background: white;
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 18px;
+        border: 1px solid #DDF5E9;
+        box-shadow: 0 4px 12px rgba(37,143,118,0.07);
+    }
+
+    .result-title {
+        color: #24483E;
+        font-weight: 700;
+    }
+
+    .score {
+        color: #258F76;
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    .result-info {
+        color: #668078;
+        font-size: 14px;
+    }
+
+    .percentage-bar {
+        height: 10px;
+        background: #DDF5E9;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-top: 10px;
+    }
+
+    .percentage-fill {
+        height: 100%;
+        background: #42B99B;
+        border-radius: 20px;
+    }
+
+    .empty-results {
+        background: white;
+        padding: 50px 20px;
+        border-radius: 18px;
+        text-align: center;
+        color: #668078;
+    }
+
+    .back-btn {
+        background: white;
+        color: #258F76;
+        border: 1px solid #258F76;
+        padding: 9px 20px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .back-btn:hover {
+            background: #DDF5E9;
+            color: #258F76;
+        }
+</style>
+
+<div class="results-container">
+
+    <div class="results-header">
+        <h2>🏆 My Quiz Results</h2>
+        <p class="mb-0">
+            View your completed quizzes, scores and performance.
+        </p>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 style="color:#24483E;">Completed Quizzes</h4>
+
+        <a asp-page="/StudentQuizzes" class="back-btn">
+            ← Back to Quizzes
+        </a>
+    </div>
+
+    @if (Model.Results.Any())
+    {
+        @foreach (var result in Model.Results)
+        {
+            <div class="result-card">
+
+                <div class="d-flex justify-content-between flex-wrap gap-3">
+
+                    <div>
+                        <h5 class="result-title">
+                            @result.QuizTitle
+                        </h5>
+
+                        <p class="result-info mb-1">
+                            Attempt ID: @result.AttemptId
+                        </p>
+
+                        <p class="result-info mb-1">
+                            Questions: @result.TotalQuestions
+                        </p>
+
+                        <p class="result-info">
+                            Submitted:
+                            @(result.SubmittedAt?.ToString("dd MMM yyyy hh:mm tt") ?? "N/A")
+                        </p>
+                    </div>
+
+                    <div class="text-end">
+                        <div class="score">
+                            @result.Score / @result.TotalMarks
+                        </div>
+
+                        <span style="color:#258F76;font-weight:700;">
+                            @result.Percentage.ToString("0.##")%
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="percentage-bar">
+                    <div class="percentage-fill"
+                         style="width:@Math.Clamp(result.Percentage, 0, 100)%;">
+                    </div>
+                </div>
+
+                <a asp-page="/StudentQuizReview"
+                   asp-route-attemptId="@result.AttemptId"
+                   class="btn btn-outline-success mt-3">
+                    Review Answers →
+                </a>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="empty-results">
+            <div style="font-size:55px;">📊</div>
+
+            <h4 style="color:#24483E;">
+                No Quiz Results Yet
+            </h4>
+
+            <p>
+                Your completed quiz results will appear here.
+            </p>
+
+            <a asp-page="/StudentQuizzes" class="back-btn">
+                View Available Quizzes
+            </a>
+        </div>
+    }
+
+</div>

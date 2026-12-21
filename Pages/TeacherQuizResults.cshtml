@@ -1,0 +1,173 @@
+﻿@page
+@model LAN_Department_Hub.Pages.TeacherQuizResultsModel
+
+@{
+    ViewData["Title"] = "Student Quiz Results";
+}
+
+<style>
+    .results-page {
+        padding: 35px 20px;
+        min-height: 85vh;
+        background: #F5FAF6;
+        color: #24483E;
+    }
+
+    .results-header {
+        background: linear-gradient(120deg, #42B99B, #258F76);
+        color: white;
+        padding: 30px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+    }
+
+    .result-card {
+        background: white;
+        border-radius: 15px;
+        padding: 22px;
+        margin-bottom: 18px;
+        box-shadow: 0 4px 15px rgba(36,72,62,.07);
+        border: 1px solid #DDF5E9;
+    }
+
+    .score {
+        font-size: 25px;
+        font-weight: 700;
+        color: #258F76;
+    }
+
+    .percentage-bar {
+        height: 9px;
+        background: #DDF5E9;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 8px;
+    }
+
+    .percentage-fill {
+        height: 100%;
+        background: #42B99B;
+        border-radius: 10px;
+    }
+
+    .empty-state {
+        background: white;
+        padding: 45px 20px;
+        text-align: center;
+        border-radius: 15px;
+    }
+</style>
+
+<div class="results-page">
+
+    <div class="container">
+
+        <div class="results-header">
+            <h2>📊 Student Quiz Results</h2>
+            <p class="mb-0">
+                View your students' quiz performance and scores.
+            </p>
+        </div>
+
+        @if (Model.Results.Any())
+        {
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="result-card">
+                        <h6>Total Attempts</h6>
+                        <h2 class="score">@Model.Results.Count</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="result-card">
+                        <h6>Unique Students</h6>
+                        <h2 class="score">
+                            @Model.Results.Select(r => r.StudentId).Distinct().Count()
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="result-card">
+                        <h6>Quizzes Attempted</h6>
+                        <h2 class="score">
+                            @Model.Results.Select(r => r.QuizId).Distinct().Count()
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+            @foreach (var result in Model.Results)
+            {
+                <div class="result-card">
+
+                    <div class="row align-items-center">
+
+                        <div class="col-md-7">
+                            <h5>@result.StudentName</h5>
+
+                            <p class="mb-1">
+                                <strong>Roll Number:</strong>
+                                @result.RollNumber
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Quiz:</strong>
+                                @result.QuizTitle
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Questions:</strong>
+                                @result.TotalQuestions
+                            </p>
+
+                            <p class="text-muted mb-0">
+                                <strong>Submitted:</strong>
+                                @(result.SubmittedAt?.ToString("dd MMM yyyy hh:mm tt") ?? "N/A")
+                            </p>
+                        </div>
+
+                        <div class="col-md-5 mt-3 mt-md-0">
+
+                            <div class="score">
+                                @result.Score / @result.TotalMarks
+                            </div>
+
+                            <h6>
+                                @result.Percentage.ToString("0.##")%
+                            </h6>
+
+                            <div class="percentage-bar">
+                                <div class="percentage-fill"
+                                     style="width: @(Math.Clamp(result.Percentage, 0, 100))%">
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <a asp-page="/TeacherQuizReview"
+                                   asp-route-attemptId="@result.AttemptId"
+                                   class="btn btn-outline-success btn-sm">
+                                    Review Answers →
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-state">
+                <h4>📋 No Quiz Results Yet</h4>
+                <p class="text-muted">
+                    Students' submitted quiz results will appear here.
+                </p>
+            </div>
+        }
+
+    </div>
+</div>

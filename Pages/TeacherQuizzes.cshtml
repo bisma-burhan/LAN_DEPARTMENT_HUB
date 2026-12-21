@@ -1,0 +1,400 @@
+﻿@page
+@model LAN_Department_Hub.Pages.TeacherQuizzesModel
+
+@{
+    ViewData["Title"] = "Quiz Management";
+}
+
+<style>
+    .quiz-page {
+        padding: 30px 18px;
+        background: #F5FAF6;
+        min-height: 85vh;
+        color: #24483E;
+    }
+
+    .quiz-header {
+        background: linear-gradient(120deg, #42B99B, #A9DDB7);
+        padding: 30px;
+        border-radius: 22px;
+        color: white;
+        margin-bottom: 28px;
+        box-shadow: 0 8px 20px rgba(37,143,118,0.12);
+    }
+
+        .quiz-header h2 {
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .quiz-header p {
+            margin: 0;
+            opacity: 0.95;
+        }
+
+    .quiz-card {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(36,72,62,0.07);
+        border: 1px solid #E3F1E8;
+        margin-bottom: 25px;
+    }
+
+        .quiz-card h4 {
+            font-weight: 750;
+            color: #258F76;
+            margin-bottom: 22px;
+        }
+
+    .form-label {
+        font-weight: 650;
+        color: #315A4C;
+    }
+
+    .form-control,
+    .form-select {
+        border: 1px solid #D5E9DD;
+        border-radius: 11px;
+        padding: 11px 13px;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #42B99B;
+            box-shadow: 0 0 0 3px rgba(66,185,155,0.12);
+        }
+
+    .create-btn {
+        background: #258F76;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 12px;
+        font-weight: 700;
+        transition: 0.2s;
+    }
+
+        .create-btn:hover {
+            background: #19745F;
+            color: white;
+        }
+
+    .quiz-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+    }
+
+        .quiz-table th {
+            color: #648477;
+            font-size: 13px;
+            text-transform: uppercase;
+            padding: 12px;
+        }
+
+        .quiz-table td {
+            background: #F8FCF9;
+            padding: 16px 12px;
+            vertical-align: middle;
+            border-top: 1px solid #E5F1E8;
+            border-bottom: 1px solid #E5F1E8;
+        }
+
+            .quiz-table td:first-child {
+                border-left: 1px solid #E5F1E8;
+                border-radius: 12px 0 0 12px;
+            }
+
+            .quiz-table td:last-child {
+                border-right: 1px solid #E5F1E8;
+                border-radius: 0 12px 12px 0;
+            }
+
+    .status-active {
+        background: #DDF5E9;
+        color: #258F76;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .status-inactive {
+        background: #FCE8E8;
+        color: #B94A48;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 40px 15px;
+        color: #789187;
+    }
+
+    .empty-icon {
+        font-size: 42px;
+        margin-bottom: 12px;
+    }
+
+    .validation-summary-errors {
+        color: #B94A48;
+        margin-bottom: 15px;
+    }
+
+    @@media(max-width:768px) {
+        .quiz-page {
+            padding: 18px 10px;
+        }
+
+        .quiz-card {
+            padding: 17px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .quiz-table {
+            min-width: 750px;
+        }
+    }
+</style>
+
+<div class="quiz-page">
+
+    <!-- HEADER -->
+    <div class="quiz-header">
+        <h2>📝 Quiz Management</h2>
+        <p>Create and manage quizzes for your assigned courses.</p>
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <!-- CREATE QUIZ FORM -->
+    <div class="quiz-card">
+
+        <h4>➕ Create New Quiz</h4>
+
+        <div asp-validation-summary="All"
+             class="text-danger">
+        </div>
+
+        @if (Model.TeacherCourses.Count == 0)
+        {
+            <div class="alert alert-warning">
+                No courses have been assigned to you yet.
+                Please contact the administrator.
+            </div>
+        }
+        else
+        {
+            <form method="post" asp-page-handler="CreateQuiz">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Quiz Title</label>
+
+                        <input asp-for="NewQuiz.QuizTitle"
+                               class="form-control"
+                               placeholder="Enter quiz title"
+                               required
+                               maxlength="150" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Select Course</label>
+
+                        <select asp-for="NewQuiz.TeacherCourseId"
+                                class="form-select"
+                                required>
+
+                            <option value="">-- Select Course --</option>
+
+                            @foreach (var course in Model.TeacherCourses)
+                            {
+                                <option value="@course.TeacherCourseId">
+                                    @course.CourseCode - @course.CourseName
+                                    ( @course.BatchName )
+                                </option>
+                            }
+
+                        </select>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label class="form-label">Description</label>
+
+                        <textarea asp-for="NewQuiz.Description"
+                                  class="form-control"
+                                  rows="3"
+                                  maxlength="500"
+                                  placeholder="Enter quiz description"></textarea>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Total Marks</label>
+
+                        <input asp-for="NewQuiz.TotalMarks"
+                               type="number"
+                               class="form-control"
+                               min="1"
+                               required />
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Duration (Minutes)</label>
+
+                        <input asp-for="NewQuiz.DurationMinutes"
+                               type="number"
+                               class="form-control"
+                               min="1"
+                               required />
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Quiz Status</label>
+
+                        <select asp-for="NewQuiz.IsActive"
+                                class="form-select">
+
+                            <option value="true">Active</option>
+                            <option value="false">Inactive</option>
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Start Date & Time</label>
+
+                        <input asp-for="NewQuiz.StartDate"
+                               type="datetime-local"
+                               class="form-control"
+                               required />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">End Date & Time</label>
+
+                        <input asp-for="NewQuiz.EndDate"
+                               type="datetime-local"
+                               class="form-control"
+                               required />
+                    </div>
+
+                </div>
+
+                <button type="submit" class="create-btn">
+                    ➕ Create Quiz
+                </button>
+
+            </form>
+        }
+
+    </div>
+
+   
+    <!-- QUIZ LIST -->
+    <div class="quiz-card">
+
+        <h4>📚 My Created Quizzes</h4>
+
+        @if (Model.Quizzes.Count == 0)
+        {
+            <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <h5>No Quizzes Created Yet</h5>
+                <p>Your created quizzes will appear here.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+
+                <table class="quiz-table">
+
+                    <thead>
+                        <tr>
+                            <th>Quiz Title</th>
+                            <th>Total Marks</th>
+                            <th>Duration</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var quiz in Model.Quizzes)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@quiz.QuizTitle</strong>
+                                </td>
+
+                                <td>@quiz.TotalMarks</td>
+
+                                <td>@quiz.DurationMinutes min</td>
+
+                                <td>
+                                    @quiz.StartDate.ToString("dd MMM yyyy hh:mm tt")
+                                </td>
+
+                                <td>
+                                    @quiz.EndDate.ToString("dd MMM yyyy hh:mm tt")
+                                </td>
+
+                                <td>
+                                    @if (quiz.IsActive)
+                                    {
+                                        <span class="status-active">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-inactive">Inactive</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <a asp-page="/TeacherQuizQuestions"
+                                       asp-route-quizId="@quiz.QuizId"
+                                       class="btn btn-sm"
+                                       style="background:#258F76;
+                                        color:white;
+                                        border-radius:9px;
+                                        padding:8px 12px;
+                                        font-weight:600;
+                                        text-decoration:none;
+                                        white-space:nowrap;">
+
+                                        ➕ Add Questions
+                                    </a>
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+
+    </div>
+
+
+    </div>
+

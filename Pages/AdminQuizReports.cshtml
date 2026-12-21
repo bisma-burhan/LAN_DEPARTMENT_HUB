@@ -1,0 +1,194 @@
+﻿@page
+@model LAN_Department_Hub.Pages.AdminQuizReportsModel
+
+@{
+    ViewData["Title"] = "Admin Quiz Reports";
+}
+
+<style>
+    .quiz-report-page {
+        padding: 30px 15px;
+        min-height: 85vh;
+        background: #F5FAF6;
+        color: #24483E;
+    }
+
+    .report-header {
+        background: linear-gradient(120deg, #42B99B, #258F76);
+        color: white;
+        padding: 30px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid #DDF5E9;
+        border-radius: 16px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 4px 12px rgba(36,72,62,.06);
+    }
+
+        .stat-card h3 {
+            color: #258F76;
+            font-weight: 800;
+            margin-top: 10px;
+        }
+
+    .result-card {
+        background: white;
+        border: 1px solid #DDF5E9;
+        border-radius: 15px;
+        padding: 22px;
+        margin-bottom: 16px;
+        box-shadow: 0 4px 12px rgba(36,72,62,.05);
+    }
+
+    .score {
+        color: #258F76;
+        font-size: 23px;
+        font-weight: 800;
+    }
+
+    .percentage-bar {
+        height: 9px;
+        background: #DDF5E9;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .percentage-fill {
+        height: 100%;
+        background: #42B99B;
+        border-radius: 10px;
+    }
+
+    .empty-state {
+        background: white;
+        padding: 45px 20px;
+        text-align: center;
+        border-radius: 16px;
+    }
+</style>
+
+<div class="quiz-report-page">
+    <div class="container">
+
+        <div class="report-header">
+            <h2>🧠 Admin Quiz Reports</h2>
+            <p class="mb-0">
+                Monitor quiz performance and student results across the department.
+            </p>
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h6>Total Attempts</h6>
+                    <h3>@Model.TotalAttempts</h3>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h6>Unique Students</h6>
+                    <h3>@Model.TotalStudents</h3>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h6>Quizzes Attempted</h6>
+                    <h3>@Model.TotalQuizzes</h3>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h6>Average Percentage</h6>
+                    <h3>@Model.AveragePercentage.ToString("0.##")%</h3>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RESULTS -->
+        <h4 class="mb-3">All Student Quiz Results</h4>
+
+        @if (Model.Results.Any())
+        {
+            @foreach (var result in Model.Results)
+            {
+                <div class="result-card">
+
+                    <div class="row align-items-center">
+
+                        <div class="col-md-7">
+
+                            <h5>@result.StudentName</h5>
+
+                            <p class="mb-1">
+                                <strong>Roll Number:</strong>
+                                @result.RollNumber
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Quiz:</strong>
+                                @result.QuizTitle
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Total Questions:</strong>
+                                @result.TotalQuestions
+                            </p>
+
+                            <p class="text-muted mb-0">
+                                <strong>Submitted:</strong>
+                                @(result.SubmittedAt?.ToString("dd MMM yyyy hh:mm tt") ?? "N/A")
+                            </p>
+
+                        </div>
+
+                        <div class="col-md-5 mt-3 mt-md-0">
+
+                            <div class="score">
+                                @result.Score / @result.TotalMarks
+                            </div>
+
+                            <h6>
+                                @result.Percentage.ToString("0.##")%
+                            </h6>
+
+                            <div class="percentage-bar">
+                                <div class="percentage-fill"
+                                     style="width: @(Math.Clamp(result.Percentage, 0, 100))%">
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-state">
+                <h4>📋 No Quiz Results Available</h4>
+                <p class="text-muted">
+                    Submitted quiz results will appear here.
+                </p>
+            </div>
+        }
+
+        <a asp-page="/AdminDashboard"
+           class="btn btn-outline-success mt-3">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+</div>

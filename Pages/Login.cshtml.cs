@@ -28,7 +28,9 @@ namespace LAN_Department_Hub.Pages
         public async Task<IActionResult> OnPostAsync()
         {
             var user = await _userService.LoginUserAsync(
-                Email, Password);
+                Email,
+                Password
+            );
 
             if (user == null)
             {
@@ -50,19 +52,53 @@ namespace LAN_Department_Hub.Pages
                 return Page();
             }
 
+            // DETERMINE DASHBOARD ACCORDING TO ROLE
+            string dashboardPage;
+
+            switch (user.Role)
+            {
+                case "Admin":
+                    dashboardPage = "/AdminDashboard";
+                    break;
+
+                case "Teacher":
+                    dashboardPage = "/TeacherDashboard";
+                    break;
+
+                case "Student":
+                    dashboardPage = "/StudentDashboard";
+                    break;
+
+                default:
+                    Message = "Your account role is not recognized.";
+                    return Page();
+            }
+
+            // CREATE LOGIN CLAIMS
             var claims = new List<Claim>
             {
-                new Claim(ClaimTypes.NameIdentifier,
-                    user.UserID.ToString()),
+                new Claim(
+                    ClaimTypes.NameIdentifier,
+                    user.UserID.ToString()
+                ),
 
-                new Claim(ClaimTypes.Name, user.FullName),
+                new Claim(
+                    ClaimTypes.Name,
+                    user.FullName
+                ),
 
-                new Claim(ClaimTypes.Email, user.Email),
+                new Claim(
+                    ClaimTypes.Email,
+                    user.Email
+                ),
 
-                new Claim(ClaimTypes.Role, user.Role)
+                new Claim(
+                    ClaimTypes.Role,
+                    user.Role
+                )
             };
 
-            // STORE STUDENT ID IN LOGIN CLAIMS
+            // STORE STUDENT ID
             if (user.StudentId.HasValue)
             {
                 claims.Add(new Claim(
@@ -71,7 +107,7 @@ namespace LAN_Department_Hub.Pages
                 ));
             }
 
-            // STORE TEACHER ID IN LOGIN CLAIMS
+            // STORE TEACHER ID
             if (user.TeacherId.HasValue)
             {
                 claims.Add(new Claim(
@@ -82,28 +118,19 @@ namespace LAN_Department_Hub.Pages
 
             var identity = new ClaimsIdentity(
                 claims,
-                CookieAuthenticationDefaults.AuthenticationScheme);
+                CookieAuthenticationDefaults.AuthenticationScheme
+            );
 
             var principal = new ClaimsPrincipal(identity);
 
+            // SIGN IN USER
             await HttpContext.SignInAsync(
                 CookieAuthenticationDefaults.AuthenticationScheme,
-                principal);
+                principal
+            );
 
-            if (user.Role == "Admin")
-            {
-                return RedirectToPage("/AdminDashboard");
-            }
-            else if (user.Role == "Teacher")
-            {
-                return RedirectToPage("/TeacherDashboard");
-            }
-            else if (user.Role == "Student")
-            {
-                return RedirectToPage("/StudentDashboard");
-            }
-
-            return RedirectToPage("/Login");
+            // REDIRECT TO ROLE-SPECIFIC DASHBOARD
+            return RedirectToPage(dashboardPage);
         }
     }
 }

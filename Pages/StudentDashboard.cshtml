@@ -7,6 +7,7 @@
 
 <div class="student-dashboard">
 
+    <!-- WELCOME SECTION -->
     <div class="student-welcome">
         <div>
             <span class="welcome-label">🎓 STUDENT PORTAL</span>
@@ -14,22 +15,19 @@
             <p>Your academic journey starts here. Explore, learn and grow! 🌿</p>
         </div>
 
-        <div class="welcome-icon">
-            <i class="bi bi-mortarboard-fill"></i>
-        </div>
+        <div class="welcome-icon">🎓</div>
     </div>
 
+    <!-- STUDENT PROFILE -->
     @if (Model.StudentInfo != null)
     {
         <div class="profile-card">
 
             <div class="profile-heading">
-                <div class="profile-icon">
-                    <i class="bi bi-person-fill"></i>
-                </div>
+                <div class="profile-icon">👤</div>
 
                 <div>
-                    <h4>👤 My Profile</h4>
+                    <h4>My Profile</h4>
                     <p>Your personal and academic information</p>
                 </div>
             </div>
@@ -67,11 +65,12 @@
     else
     {
         <div class="student-warning">
-            <i class="bi bi-exclamation-circle"></i>
-            Student information could not be found. Please contact the administrator.
+            Student information could not be found.
+            Please contact the administrator.
         </div>
     }
 
+    <!-- STUDENT CONTROLS -->
     <div class="section-heading">
         <span class="section-label">YOUR LEARNING SPACE ✨</span>
         <h4>Student Controls</h4>
@@ -80,85 +79,187 @@
 
     <div class="row g-4 mt-2">
 
+        <!-- AVAILABLE COURSES -->
         <div class="col-md-6 col-xl-4">
-            <div class="student-card">
-                <div class="student-card-icon">
-                    <i class="bi bi-book-half"></i>
+            <a asp-page="/Students/AvailableCourses"
+               class="student-card-link">
+
+                <div class="student-card">
+                    <div class="student-card-icon icon-blue">
+                        📚
+                    </div>
+
+                    <h5>Available Courses</h5>
+
+                    <p>
+                        Browse available courses and explore
+                        your academic options.
+                    </p>
+
+                    <div class="card-action">
+                        View Courses
+                        <span>→</span>
+                    </div>
                 </div>
-                <h5>📖 Available Courses</h5>
-                <p>Browse available courses and explore your academic options.</p>
-                <a asp-page="/Students/AvailableCourses" class="student-btn">
-                    View Courses <i class="bi bi-arrow-right-circle"></i>
-                </a>
-            </div>
+
+            </a>
         </div>
 
+        <!-- MY ENROLLMENTS -->
         <div class="col-md-6 col-xl-4">
-            <div class="student-card">
-                <div class="student-card-icon">
-                    <i class="bi bi-journal-check"></i>
+            <a asp-page="/Students/MyEnrollments"
+               class="student-card-link">
+
+                <div class="student-card">
+                    <div class="student-card-icon icon-purple">
+                        📝
+                    </div>
+
+                    <h5>My Enrollments</h5>
+
+                    <p>
+                        View the courses you have enrolled in
+                        and manage your academic progress.
+                    </p>
+
+                    <div class="card-action">
+                        My Enrollments
+                        <span>→</span>
+                    </div>
                 </div>
-                <h5>📝 My Enrollments</h5>
-                <p>View the courses you have enrolled in.</p>
-                <a asp-page="/Students/MyEnrollments" class="student-btn">
-                    My Enrollments <i class="bi bi-arrow-right-circle"></i>
-                </a>
-            </div>
+
+            </a>
         </div>
 
+        <!-- MY ATTENDANCE -->
         <div class="col-md-6 col-xl-4">
-            <div class="student-card">
-                <div class="student-card-icon">
-                    <i class="bi bi-calendar-check"></i>
+            <a asp-page="/StudentAttendance"
+               class="student-card-link">
+
+                <div class="student-card">
+                    <div class="student-card-icon icon-green">
+                        📅
+                    </div>
+
+                    <h5>My Attendance</h5>
+
+                    <p>
+                        View your attendance records and
+                        monitor your course-wise percentage.
+                    </p>
+
+                    <div class="card-action">
+                        Attendance Records
+                        <span>→</span>
+                    </div>
                 </div>
-                <h5>📅 My Attendance</h5>
-                <p>View your attendance records and monitor your attendance.</p>
-                <div class="card-note">📊 Attendance Records</div>
-            </div>
+
+            </a>
         </div>
 
+        <!-- MY QUIZZES -->
         <div class="col-md-6 col-xl-4">
-            <div class="student-card">
-                <div class="student-card-icon">
-                    <i class="bi bi-ui-checks"></i>
+            <a asp-page="/StudentQuizzes"
+               class="student-card-link">
+
+                <div class="student-card">
+
+                    <div class="student-card-icon icon-orange">
+                        🧠
+                    </div>
+
+                    <h5>My Quizzes</h5>
+
+                    <p>
+                        View your available quizzes, attempt
+                        MCQs and test your knowledge.
+                    </p>
+
+                    <div class="card-action">
+                        View My Quizzes
+                        <span>→</span>
+                    </div>
+
                 </div>
-                <h5>🧠 Quizzes</h5>
-                <p>View and attempt available quizzes.</p>
-                <div class="card-note">✏️ Quiz Activities</div>
-            </div>
+
+            </a>
         </div>
 
+        
+        <!-- MY QUIZ RESULTS -->
         <div class="col-md-6 col-xl-4">
-            <div class="student-card">
-                <div class="student-card-icon">
-                    <i class="bi bi-calendar-week"></i>
+            <a asp-page="/StudentQuizResults"
+               class="student-card-link">
+
+                <div class="student-card">
+
+                    <div class="student-card-icon icon-orange">🏆</div>
+
+                    <h5>My Quiz Results</h5>
+
+                    <p>
+                        View your completed quizzes, marks and performance.
+                    </p>
+
+                    <div class="card-action">
+                        View Results <span>→</span>
+                    </div>
+
                 </div>
-                <h5>🗓️ Timetable</h5>
-                <p>View your class schedule and organize your study time.</p>
-                <div class="card-note">⏰ Class Schedule</div>
+
+            </a>
+        </div>
+
+
+        <!-- TIMETABLE -->
+        <div class="col-md-6 col-xl-4">
+            <div class="student-card coming-soon-card">
+
+                <div class="student-card-icon icon-pink">
+                    🕒
+                </div>
+
+                <h5>Timetable</h5>
+
+                <p>
+                    View your class schedule and
+                    organize your study time.
+                </p>
+
+                <div class="card-action coming-soon">
+                    📖 Class Schedule
+                    <span>Coming Soon</span>
+                </div>
+
             </div>
         </div>
 
     </div>
 
+    <!-- FOOTER -->
     <div class="student-footer">
+
         <span>🌿 LAN Department Hub</span>
 
         <form method="post" asp-page="/Logout">
             <button type="submit" class="logout-btn">
-                <i class="bi bi-box-arrow-right"></i>
-                Logout 👋
+                🚪 Logout
             </button>
         </form>
+
     </div>
 
 </div>
 
+
 <style>
+
     .student-dashboard {
         padding: 25px 15px;
         color: #263C3B;
     }
+
+    /* WELCOME */
 
     .student-welcome {
         background: linear-gradient(120deg, #42B99B, #A9DDB7);
@@ -190,9 +291,10 @@
 
     .welcome-icon {
         font-size: 65px;
-        color: #FFFFFF;
-        opacity: 0.85;
+        opacity: 0.9;
     }
+
+    /* PROFILE */
 
     .profile-card {
         background: #FFFFFF;
@@ -212,13 +314,11 @@
         margin-bottom: 20px;
     }
 
-    .profile-icon,
-    .student-card-icon {
+    .profile-icon {
         width: 52px;
         height: 52px;
         border-radius: 14px;
         background: #E5F6ED;
-        color: #249B7D;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -271,6 +371,8 @@
         margin-bottom: 30px;
     }
 
+    /* SECTION HEADING */
+
     .section-heading {
         margin-bottom: 15px;
     }
@@ -293,68 +395,127 @@
         margin: 0;
     }
 
+    /* CLICKABLE CARD */
+
+    .student-card-link {
+        display: block;
+        height: 100%;
+        text-decoration: none;
+        color: inherit;
+    }
+
     .student-card {
         height: 100%;
-        min-height: 225px;
+        min-height: 285px;
         background: #FFFFFF;
         border: 1px solid #D9EEE5;
-        border-radius: 18px;
-        padding: 25px;
+        border-radius: 20px;
+        padding: 27px;
         display: flex;
         flex-direction: column;
         box-shadow: 0 5px 18px rgba(36, 100, 78, 0.06);
-        transition: 0.25s ease;
+        transition: all 0.25s ease;
     }
 
-        .student-card:hover {
-            transform: translateY(-5px);
-            border-color: #42B99B;
-            box-shadow: 0 12px 25px rgba(36, 100, 78, 0.12);
-        }
-
-    .student-card-icon {
-        margin-bottom: 18px;
+    .student-card-link:hover .student-card {
+        transform: translateY(-6px);
+        border-color: #42B99B;
+        box-shadow: 0 13px 28px rgba(36, 100, 78, 0.13);
     }
 
     .student-card h5 {
         font-weight: 750;
         color: #24483E;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
+        font-size: 20px;
     }
 
     .student-card p {
         color: #71847D;
         font-size: 14px;
-        line-height: 1.6;
+        line-height: 1.7;
         flex-grow: 1;
     }
 
-    .student-btn {
-        background: #42B99B;
-        color: #FFFFFF;
-        text-decoration: none;
-        padding: 11px 15px;
-        border-radius: 10px;
-        font-weight: 600;
+    /* EMOJI ICON BOXES */
+
+    .student-card-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 35px;
+        margin-bottom: 23px;
+        transition: transform 0.25s ease;
+    }
+
+    .student-card-link:hover .student-card-icon {
+        transform: scale(1.08) rotate(-4deg);
+    }
+
+    .icon-blue {
+        background: #E5F0FF;
+    }
+
+    .icon-purple {
+        background: #F0E9FF;
+    }
+
+    .icon-green {
+        background: #E3F7EC;
+    }
+
+    .icon-orange {
+        background: #FFF0DD;
+    }
+
+    .icon-pink {
+        background: #FFE9F0;
+    }
+
+    /* CARD BOTTOM */
+
+    .card-action {
+        background: #EAF7EF;
+        color: #278C73;
+        padding: 13px 15px;
+        border-radius: 11px;
+        font-size: 14px;
+        font-weight: 700;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        transition: 0.2s;
+        margin-top: 15px;
     }
 
-        .student-btn:hover {
-            background: #258F76;
-            color: #FFFFFF;
+        .card-action span {
+            font-size: 20px;
         }
 
-    .card-note {
-        background: #EAF7EF;
-        color: #368C70;
-        padding: 10px;
-        border-radius: 9px;
-        font-size: 12px;
-        font-weight: 600;
+    .student-card-link:hover .card-action {
+        background: #42B99B;
+        color: white;
     }
+
+    /* COMING SOON */
+
+    .coming-soon-card {
+        opacity: 0.9;
+    }
+
+    .coming-soon {
+        background: #F1F5F2;
+        color: #71847D;
+    }
+
+        .coming-soon span {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+    /* FOOTER */
 
     .student-footer {
         margin-top: 40px;
@@ -382,7 +543,10 @@
             color: #FFFFFF;
         }
 
+    /* MOBILE RESPONSIVE */
+
     @@media (max-width: 576px) {
+
         .student-welcome {
             padding: 25px 20px;
         }
@@ -399,9 +563,14 @@
             grid-template-columns: 1fr;
         }
 
+        .student-card {
+            min-height: 260px;
+        }
+
         .student-footer {
             gap: 15px;
             flex-wrap: wrap;
         }
     }
+
 </style>

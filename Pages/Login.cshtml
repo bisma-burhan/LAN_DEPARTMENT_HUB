@@ -1,4 +1,5 @@
-﻿@page
+﻿
+@page
 @model LAN_Department_Hub.Pages.LoginModel
 
 @{
@@ -6,6 +7,7 @@
 }
 
 <style>
+
     .login-page {
         min-height: 82vh;
         display: flex;
@@ -94,6 +96,7 @@
         color: #42B99B;
         font-size: 17px;
         z-index: 2;
+        pointer-events: none;
     }
 
     .login-input {
@@ -105,11 +108,11 @@
         background: #FBFDFC;
     }
 
-        .login-input:focus {
-            border-color: #42B99B;
-            box-shadow: 0 0 0 3px rgba(66, 185, 155, 0.13);
-            background: white;
-        }
+    .login-input:focus {
+        border-color: #42B99B;
+        box-shadow: 0 0 0 3px rgba(66, 185, 155, 0.13);
+        background: white;
+    }
 
     .password-toggle {
         position: absolute;
@@ -120,13 +123,14 @@
         background: transparent;
         color: #71847D;
         cursor: pointer;
-        font-size: 17px;
+        font-size: 18px;
         z-index: 3;
+        padding: 5px;
     }
 
-        .password-toggle:hover {
-            color: #278C73;
-        }
+    .password-toggle:hover {
+        color: #278C73;
+    }
 
     .login-button {
         width: 100%;
@@ -141,12 +145,12 @@
         margin-top: 5px;
     }
 
-        .login-button:hover {
-            background: #278C73;
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(66, 185, 155, 0.22);
-        }
+    .login-button:hover {
+        background: #278C73;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(66, 185, 155, 0.22);
+    }
 
     .login-footer {
         text-align: center;
@@ -168,7 +172,9 @@
             padding: 28px 21px;
         }
     }
+
 </style>
+
 
 <div class="login-page">
 
@@ -192,11 +198,15 @@
             Sign in to continue to your dashboard.
         </p>
 
+
         <form method="post">
 
             <div asp-validation-summary="All"
                  class="text-danger small mb-3">
             </div>
+
+
+            <!-- EMAIL FIELD -->
 
             <div class="mb-4">
 
@@ -213,7 +223,8 @@
                     <input asp-for="Email"
                            type="email"
                            class="form-control login-input"
-                           placeholder="Enter your email" />
+                           placeholder="Enter your email"
+                           autocomplete="username" />
 
                 </div>
 
@@ -222,6 +233,9 @@
                 </span>
 
             </div>
+
+
+            <!-- PASSWORD FIELD -->
 
             <div class="mb-4">
 
@@ -239,13 +253,16 @@
                            type="password"
                            id="loginPassword"
                            class="form-control login-input"
-                           placeholder="Enter your password" />
+                           placeholder="Enter your password"
+                           autocomplete="current-password" />
 
                     <button type="button"
                             class="password-toggle"
-                            onclick="togglePassword()"
-                            aria-label="Show or hide password">
+                            id="togglePasswordButton"
+                            aria-label="Show password">
+
                         <i class="bi bi-eye" id="passwordEye"></i>
+
                     </button>
 
                 </div>
@@ -256,11 +273,21 @@
 
             </div>
 
+
+            <!-- LOGIN BUTTON -->
+
             <button type="submit" class="btn login-button">
-                Sign In <i class="bi bi-arrow-right-circle ms-1"></i>
+
+                Sign In
+
+                <i class="bi bi-arrow-right-circle ms-1"></i>
+
             </button>
 
         </form>
+
+
+        <!-- ERROR MESSAGE -->
 
         @if (!string.IsNullOrEmpty(Model.Message))
         {
@@ -269,31 +296,13 @@
             </div>
         }
 
+
+        <!-- FOOTER -->
+
         <div class="login-footer">
+
             🌿 © 2026 LAN Department Hub
+
             <br />
+
             <span class="login-tagline">
-                Making academic management easier. ✨
-            </span>
-        </div>
-
-    </div>
-
-</div>
-
-<script>
-    function togglePassword() {
-        const password = document.getElementById("loginPassword");
-        const eye = document.getElementById("passwordEye");
-
-        if (password.type === "password") {
-            password.type = "text";
-            eye.classList.remove("bi-eye");
-            eye.classList.add("bi-eye-slash");
-        } else {
-            password.type = "password";
-            eye.classList.remove("bi-eye-slash");
-            eye.classList.add("bi-eye");
-        }
-    }
-</script>
