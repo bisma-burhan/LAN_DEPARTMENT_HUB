@@ -1,0 +1,232 @@
+﻿
+@page
+@model LAN_Department_Hub.Pages.TeacherResourcesModel
+
+@{
+    ViewData["Title"] = "Teacher Resources";
+}
+
+<style>
+    .resources-page {
+        padding: 30px;
+        background: #F5FAF6;
+        min-height: 85vh;
+        color: #24483E;
+    }
+
+    .resources-header {
+        background: linear-gradient(120deg, #42B99B, #247D68);
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+    }
+
+    .resource-card {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        margin-bottom: 20px;
+    }
+
+    .resource-card h4 {
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .resource-btn {
+        background: #278B72;
+        color: white;
+        border: none;
+        padding: 11px 25px;
+        border-radius: 8px;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .resource-btn:hover {
+        background: #1E6D59;
+        color: white;
+    }
+
+    .form-label {
+        font-weight: 600;
+    }
+
+    .uploaded-card {
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+</style>
+
+<div class="resources-page">
+
+    <!-- PAGE HEADER -->
+    <div class="resources-header">
+        <h2>📚 Learning Resources</h2>
+        <p class="mb-0">
+            Upload and manage learning materials for your assigned courses.
+        </p>
+    </div>
+
+    <!-- UPLOAD RESOURCE FORM -->
+    <div class="resource-card">
+
+        <h4>Upload New Resource</h4>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        <div asp-validation-summary="All"
+             class="alert alert-danger">
+        </div>
+
+        <form method="post"
+              enctype="multipart/form-data"
+              asp-page-handler="Upload">
+
+            <div class="mb-3">
+                <label class="form-label">Resource Title</label>
+
+                <input asp-for="NewResource.Title"
+                       class="form-control"
+                       placeholder="Enter resource title"
+                       required />
+
+                <span asp-validation-for="NewResource.Title"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Select Course</label>
+
+                <select asp-for="NewResource.TeacherCourseId"
+                        class="form-select"
+                        required>
+
+                    <option value="">-- Select Assigned Course --</option>
+
+                    @foreach (var course in Model.AssignedCourses)
+                    {
+                        <option value="@course.TeacherCourseId">
+                            @course.CourseName - @course.CourseCode
+                            (Batch: @course.BatchName)
+                        </option>
+                    }
+
+                </select>
+
+                <span asp-validation-for="NewResource.TeacherCourseId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+
+                <textarea asp-for="NewResource.Description"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Enter resource description"></textarea>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Select Learning Material</label>
+
+                <input asp-for="UploadedFile"
+                       type="file"
+                       class="form-control"
+                       accept=".pdf,.doc,.docx,.ppt,.pptx"
+                       required />
+
+                <span asp-validation-for="UploadedFile"
+                      class="text-danger"></span>
+
+                <small class="text-muted">
+                    Allowed formats: PDF, DOC, DOCX, PPT and PPTX.
+                </small>
+            </div>
+
+            <button type="submit" class="resource-btn">
+                Upload Resource
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- UPLOADED RESOURCES SECTION -->
+    <div class="resource-card mt-4">
+
+        <h4>📂 Uploaded Learning Resources</h4>
+
+        @if (Model.Resources.Count == 0)
+        {
+            <div class="alert alert-info">
+                No resources uploaded yet.
+            </div>
+        }
+        else
+        {
+            <div class="row g-3">
+
+                @foreach (var resource in Model.Resources)
+                {
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="card uploaded-card shadow-sm h-100">
+
+                            <div class="card-body">
+
+                                <h5 class="card-title">
+                                    📄 @resource.Title
+                                </h5>
+
+                                <p class="text-muted">
+                                    @(string.IsNullOrWhiteSpace(resource.Description)
+                                        ? "No description provided."
+                                        : resource.Description)
+                                </p>
+
+                                <hr />
+
+                                <p class="mb-2">
+                                    <strong>File:</strong>
+                                    @resource.OriginalFileName
+                                </p>
+
+                                <p class="mb-2">
+                                    <strong>Size:</strong>
+                                    @((resource.FileSize / 1024.0).ToString("N0")) KB
+                                </p>
+
+                                <p class="text-muted small mb-3">
+                                    Uploaded:
+                                    @resource.UploadedAt.ToString("dd-MMM-yyyy")
+                                </p>
+
+                                <!-- DOWNLOAD BUTTON -->
+                                <a asp-page-handler="Download"
+                                   asp-route-id="@resource.ResourceId"
+                                   class="btn resource-btn">
+                                    ⬇ Download Resource
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</div>

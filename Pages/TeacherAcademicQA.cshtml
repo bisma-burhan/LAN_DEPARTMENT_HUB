@@ -1,0 +1,139 @@
+﻿@page
+@model LAN_Department_Hub.Pages.TeacherAcademicQAModel
+
+@{
+    ViewData["Title"] = "Teacher Academic Q&A";
+}
+
+<div class="container mt-4 mb-5">
+
+    <div class="mb-4">
+        <h2>💬 Academic Q&A</h2>
+        <p class="text-muted">
+            View student questions from your assigned courses and provide guidance.
+        </p>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <h4 class="mb-3">Student Questions</h4>
+
+    @if (Model.Questions.Count == 0)
+    {
+        <div class="alert alert-info">
+            No student questions are available for your assigned courses.
+        </div>
+    }
+    else
+    {
+        @foreach (var question in Model.Questions)
+        {
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-body">
+
+                    <h5 class="text-success">
+                        @question.QuestionTitle
+                    </h5>
+
+                    <p>@question.QuestionText</p>
+
+                    <div class="text-muted small mb-3">
+                        <strong>Student:</strong> @question.StudentName
+                        |
+                        <strong>Course:</strong> @question.CourseName
+                        |
+                        <strong>Posted:</strong>
+                        @question.PostedAt.ToString("dd MMM yyyy")
+                    </div>
+
+                    <hr />
+
+                    <!-- EXISTING ANSWERS -->
+                    <h6>Discussion / Answers</h6>
+
+                    @if (Model.AnswersByQuestion.ContainsKey(
+                        question.AcademicQuestionId)
+                        && Model.AnswersByQuestion[
+                            question.AcademicQuestionId].Count > 0)
+                    {
+                        @foreach (var answer in
+                            Model.AnswersByQuestion[
+                                question.AcademicQuestionId])
+                        {
+                            <div class="border rounded p-3 mb-2 bg-light">
+
+                                <div class="d-flex justify-content-between">
+                                    <strong>@answer.UserName</strong>
+
+                                    <span class="badge bg-secondary">
+                                        @answer.UserRole
+                                    </span>
+                                </div>
+
+                                <p class="mb-1 mt-2">
+                                    @answer.AnswerText
+                                </p>
+
+                                <small class="text-muted">
+                                    @answer.AnsweredAt.ToString(
+                                        "dd MMM yyyy hh:mm tt")
+                                </small>
+
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted">
+                            No answers have been submitted yet.
+                        </p>
+                    }
+
+                    <hr />
+
+                    <!-- TEACHER ANSWER FORM -->
+                    <form method="post" asp-page-handler="SubmitAnswer">
+
+                        <input type="hidden"
+                               name="NewAnswer.AcademicQuestionId"
+                               value="@question.AcademicQuestionId" />
+
+                        <div class="mb-2">
+                            <label class="form-label">
+                                Write Your Answer
+                            </label>
+
+                            <textarea name="NewAnswer.AnswerText"
+                                      class="form-control"
+                                      rows="3"
+                                      maxlength="2000"
+                                      placeholder="Write your academic answer..."
+                                      required></textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success btn-sm">
+                            Submit Answer
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+        }
+    }
+
+</div>

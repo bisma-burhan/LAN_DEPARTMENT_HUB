@@ -1,0 +1,183 @@
+﻿@page
+@model LAN_Department_Hub.Pages.StudentAcademicQAModel
+
+@{
+    ViewData["Title"] = "Academic Q&A";
+}
+
+<div class="container mt-4 mb-5">
+
+    <div class="mb-4">
+        <h2>💬 Academic Q&A</h2>
+        <p class="text-muted">
+            Ask academic questions, share knowledge and learn together.
+        </p>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <!-- ASK A QUESTION -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Ask a New Question</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post" asp-page-handler="AskQuestion">
+
+                <div class="mb-3">
+                    <label class="form-label">Select Course</label>
+
+                    <select asp-for="NewQuestion.TeacherCourseId"
+                            class="form-select" required>
+
+                        <option value="">-- Select Course --</option>
+
+                        @foreach (var course in Model.AvailableCourses)
+                        {
+                            <option value="@course.TeacherCourseId">
+                                @course.CourseName - @course.TeacherName
+                            </option>
+                        }
+
+                    </select>
+
+                    <span asp-validation-for="NewQuestion.TeacherCourseId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Question Title</label>
+
+                    <input asp-for="NewQuestion.QuestionTitle"
+                           class="form-control"
+                           maxlength="200"
+                           placeholder="Enter question title..."
+                           required />
+
+                    <span asp-validation-for="NewQuestion.QuestionTitle"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Question Details</label>
+
+                    <textarea asp-for="NewQuestion.QuestionText"
+                              class="form-control"
+                              rows="4"
+                              maxlength="2000"
+                              placeholder="Explain your question..."
+                              required></textarea>
+
+                    <span asp-validation-for="NewQuestion.QuestionText"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Post Question
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- ACADEMIC DISCUSSIONS -->
+    <h4 class="mb-3">Academic Discussions</h4>
+
+    @if (Model.Questions.Count == 0)
+    {
+        <div class="alert alert-info">
+            No academic questions have been posted yet.
+        </div>
+    }
+    else
+    {
+        @foreach (var question in Model.Questions)
+        {
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-body">
+
+                    <h5 class="text-success">
+                        @question.QuestionTitle
+                    </h5>
+
+                    <p>@question.QuestionText</p>
+
+                    <div class="text-muted small mb-3">
+                        <strong>Student:</strong> @question.StudentName
+                        |
+                        <strong>Course:</strong> @question.CourseName
+                        |
+                        <strong>Posted:</strong>
+                        @question.PostedAt.ToString("dd MMM yyyy")
+                    </div>
+
+                    <hr />
+
+                    <!-- EXISTING ANSWERS -->
+                    <h6>Answers / Replies</h6>
+
+                    @if (Model.AnswersByQuestion.ContainsKey(
+                        question.AcademicQuestionId)
+                        && Model.AnswersByQuestion[
+                            question.AcademicQuestionId].Count > 0)
+                    {
+                        @foreach (var answer in
+                            Model.AnswersByQuestion[
+                                question.AcademicQuestionId])
+                        {
+                            <div class="border rounded p-3 mb-2 bg-light">
+
+                                <div class="d-flex justify-content-between">
+                                    <strong>@answer.UserName</strong>
+
+                                    <span class="badge bg-secondary">
+                                        @answer.UserRole
+                                    </span>
+                                </div>
+
+                                <p class="mb-1 mt-2">
+                                    @answer.AnswerText
+                                </p>
+
+                                <small class="text-muted">
+                                    @answer.AnsweredAt.ToString(
+                                        "dd MMM yyyy hh:mm tt")
+                                </small>
+
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted">
+                            No answers yet. Be the first to reply!
+                        </p>
+                    }
+
+                    <hr />
+
+
+
+                </div>
+            </div>
+        }
+    }
+
+</div>

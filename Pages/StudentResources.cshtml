@@ -1,0 +1,125 @@
+﻿
+@page
+@model LAN_Department_Hub.Pages.StudentResourcesModel
+
+@{
+    ViewData["Title"] = "Learning Resources";
+}
+
+<style>
+    .resources-page {
+        padding: 30px;
+        background: #F5FAF6;
+        min-height: 85vh;
+        color: #24483E;
+    }
+
+    .resources-header {
+        background: linear-gradient(120deg, #42B99B, #247D68);
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+    }
+
+    .resource-card {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        margin-bottom: 20px;
+    }
+
+    .download-btn {
+        background: #278B72;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .download-btn:hover {
+        background: #1E6D59;
+        color: white;
+    }
+</style>
+
+<div class="resources-page">
+
+    <div class="resources-header">
+        <h2>📚 Learning Resources</h2>
+        <p class="mb-0">
+            Access learning materials uploaded by your teachers.
+        </p>
+    </div>
+
+    <div class="resource-card">
+
+        <h4 class="mb-4">Available Course Materials</h4>
+
+        @if (Model.Resources.Count == 0)
+        {
+            <div class="alert alert-info">
+                No learning resources are available for your enrolled courses yet.
+            </div>
+        }
+        else
+        {
+            <div class="row g-3">
+
+                @foreach (var resource in Model.Resources)
+                {
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="card shadow-sm h-100">
+
+                            <div class="card-body">
+
+                                <h5 class="card-title">
+                                    📄 @resource.Title
+                                </h5>
+
+                                <p class="text-muted">
+                                    @(string.IsNullOrWhiteSpace(resource.Description)
+                                        ? "No description provided."
+                                        : resource.Description)
+                                </p>
+
+                                <hr />
+
+                                <p>
+                                    <strong>File:</strong>
+                                    @resource.OriginalFileName
+                                </p>
+
+                                <p>
+                                    <strong>Size:</strong>
+                                    @((resource.FileSize / 1024.0).ToString("N0")) KB
+                                </p>
+
+                                <p class="text-muted small">
+                                    Uploaded:
+                                    @resource.UploadedAt.ToString("dd-MMM-yyyy")
+                                </p>
+
+                                <a asp-page-handler="Download"
+                                   asp-route-id="@resource.ResourceId"
+                                   class="btn download-btn mt-2">
+                                    ⬇ Download Resource
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</div>

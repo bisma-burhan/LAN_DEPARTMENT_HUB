@@ -1,154 +1,145 @@
 ﻿@page
-@model LAN_Department_Hub.Pages.StudentAttendanceModel
+@model LAN_Department_Hub.Pages.StudentAcademicQAModel
 
 @{
-    ViewData["Title"] = "My Attendance";
+    ViewData["Title"] = "Academic Q&A";
 }
 
-<div class="container mt-4">
+<div class="container py-4">
 
-    <h2>My Attendance</h2>
-
-    <p class="text-muted">
-        View your course-wise attendance and attendance history.
-    </p>
-
-    <hr />
-
-    <!-- COURSE-WISE ATTENDANCE SUMMARY -->
-
-    <div class="card shadow-sm p-4 mb-4">
-
-        <h4 class="mb-3">Course-wise Attendance Summary</h4>
-
-        @if (Model.AttendanceSummary.Any())
-        {
-            <div class="table-responsive">
-
-                <table class="table table-bordered table-striped">
-
-                    <thead class="table-dark">
-                        <tr>
-                            <th>Course Code</th>
-                            <th>Course Name</th>
-                            <th>Total Sessions</th>
-                            <th>Present</th>
-                            <th>Absent</th>
-                            <th>Attendance Percentage</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        @foreach (var item in Model.AttendanceSummary)
-                        {
-                            <tr>
-                                <td>@item.CourseCode</td>
-                                <td>@item.CourseName</td>
-                                <td>@item.TotalSessions</td>
-                                <td class="text-success">
-                                    @item.PresentCount
-                                </td>
-                                <td class="text-danger">
-                                    @item.AbsentCount
-                                </td>
-                                <td>
-                                    <strong>
-                                        @item.AttendancePercentage.ToString("0.00")%
-                                    </strong>
-                                </td>
-                            </tr>
-                        }
-
-                    </tbody>
-
-                </table>
-
-            </div>
-        }
-        else
-        {
-            <div class="alert alert-info">
-                No attendance summary is available yet.
-            </div>
-        }
-
+    <div class="mb-4">
+        <h2>🎓 Academic Q&A</h2>
+        <p class="text-muted">
+            Ask academic questions and learn through discussions
+            with teachers and fellow students.
+        </p>
     </div>
 
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
 
-    <!-- INDIVIDUAL ATTENDANCE RECORDS -->
+    <div asp-validation-summary="ModelOnly"
+         class="alert alert-danger"></div>
 
-    <div class="card shadow-sm p-4 mb-4">
+    <!-- ASK QUESTION FORM -->
+    <div class="card shadow-sm mb-4">
 
-        <h4 class="mb-3">My Attendance History</h4>
+        <div class="card-header">
+            <h5 class="mb-0">➕ Ask a Question</h5>
+        </div>
 
-        @if (Model.AttendanceRecords.Any())
-        {
-            <div class="table-responsive">
+        <div class="card-body">
 
-                <table class="table table-bordered table-striped">
+            <form method="post" asp-page-handler="AskQuestion">
 
-                    <thead class="table-dark">
-                        <tr>
-                            <th>Session ID</th>
-                            <th>Course Code</th>
-                            <th>Course Name</th>
-                            <th>Date</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
+                <div class="mb-3">
+                    <label class="form-label">Select Course</label>
 
-                    <tbody>
+                    <select asp-for="NewQuestion.TeacherCourseId"
+                            class="form-select"
+                            required>
 
-                        @foreach (var record in Model.AttendanceRecords)
+                        <option value="">-- Select Your Course --</option>
+
+                        @foreach (var course in Model.AvailableCourses)
                         {
-                            <tr>
-                                <td>@record.AttendanceSessionId</td>
-
-                                <td>@record.CourseCode</td>
-
-                                <td>@record.CourseName</td>
-
-                                <td>
-                                    @record.SessionDate.ToString("dd MMM yyyy")
-                                </td>
-
-                                <td>
-                                    @if (record.Status == "Present")
-                                    {
-                                        <span class="badge bg-success">
-                                            Present
-                                        </span>
-                                    }
-                                    else
-                                    {
-                                        <span class="badge bg-danger">
-                                            Absent
-                                        </span>
-                                    }
-                                </td>
-                            </tr>
+                            <option value="@course.TeacherCourseId">
+                                @course.CourseName - @course.BatchName
+                                (Teacher: @course.TeacherName)
+                            </option>
                         }
 
-                    </tbody>
+                    </select>
 
-                </table>
+                    <span asp-validation-for="NewQuestion.TeacherCourseId"
+                          class="text-danger"></span>
+                </div>
 
-            </div>
-        }
-        else
-        {
-            <div class="alert alert-info">
-                No attendance records are available yet.
-            </div>
-        }
+                <div class="mb-3">
+                    <label class="form-label">Question Title</label>
 
+                    <input asp-for="NewQuestion.QuestionTitle"
+                           class="form-control"
+                           maxlength="200"
+                           required
+                           placeholder="Enter your question title..." />
+
+                    <span asp-validation-for="NewQuestion.QuestionTitle"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Question Details</label>
+
+                    <textarea asp-for="NewQuestion.QuestionText"
+                              class="form-control"
+                              rows="4"
+                              maxlength="2000"
+                              required
+                              placeholder="Explain your academic question..."></textarea>
+
+                    <span asp-validation-for="NewQuestion.QuestionText"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Post Question
+                </button>
+
+            </form>
+
+        </div>
     </div>
 
+    <!-- ALL ACADEMIC QUESTIONS -->
+    <div class="card shadow-sm">
 
-    <a asp-page="/StudentDashboard"
-       class="btn btn-secondary">
-        Back to Dashboard
-    </a>
+        <div class="card-header">
+            <h5 class="mb-0">💬 Academic Discussions</h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.Questions.Any())
+            {
+                @foreach (var question in Model.Questions)
+                {
+                    <div class="border rounded p-3 mb-3">
+
+                        <h5>@question.QuestionTitle</h5>
+
+                        <p>@question.QuestionText</p>
+
+                        <div class="mb-2">
+                            <span class="badge bg-info">
+                                @question.CourseName
+                            </span>
+                        </div>
+
+                        <small class="text-muted">
+                            Posted by: @question.StudentName
+                            |
+                            @question.PostedAt.ToString("dd MMM yyyy")
+                        </small>
+
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center py-4">
+                    <h6>No Academic Questions Yet</h6>
+                    <p class="text-muted">
+                        Be the first student to ask a question.
+                    </p>
+                </div>
+            }
+
+        </div>
+    </div>
 
 </div>

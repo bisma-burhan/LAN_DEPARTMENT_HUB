@@ -1,0 +1,159 @@
+﻿@page
+@model LAN_Department_Hub.Pages.TeacherQuestionBankModel
+
+@{
+    ViewData["Title"] = "Teacher Question Bank";
+}
+
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h2>📚 Teacher Question Bank</h2>
+        <p class="text-muted">
+            Create and manage DSA questions for your assigned courses.
+        </p>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div asp-validation-summary="ModelOnly"
+         class="alert alert-danger"></div>
+
+    <!-- ADD QUESTION FORM -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">➕ Add New Question</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post" asp-page-handler="AddQuestion">
+
+                <div class="mb-3">
+                    <label class="form-label">Select Course</label>
+
+                    <select asp-for="NewQuestion.TeacherCourseId"
+                            class="form-select" required>
+
+                        <option value="">-- Select Course --</option>
+
+                        @foreach (var course in Model.AssignedCourses)
+                        {
+                            <option value="@course.TeacherCourseId">
+                                @course.CourseName - @course.BatchName
+                            </option>
+                        }
+                    </select>
+
+                    <span asp-validation-for="NewQuestion.TeacherCourseId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Question Topic</label>
+
+                    <input asp-for="NewQuestion.Topic"
+                           class="form-control"
+                           placeholder="Example: Arrays, Stack, Queue" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Difficulty Level</label>
+
+                    <select asp-for="NewQuestion.DifficultyLevel"
+                            class="form-select">
+
+                        <option value="">-- Select Difficulty --</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Question</label>
+
+                    <textarea asp-for="NewQuestion.QuestionText"
+                              class="form-control"
+                              rows="4"
+                              maxlength="1000"
+                              required
+                              placeholder="Enter your DSA question..."></textarea>
+
+                    <span asp-validation-for="NewQuestion.QuestionText"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Question
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- EXISTING QUESTIONS -->
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h5 class="mb-0">📝 My Questions</h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.Questions.Any())
+            {
+                @foreach (var question in Model.Questions)
+                {
+                    <div class="border rounded p-3 mb-3">
+
+                        <h6>@question.CourseName</h6>
+
+                        <p class="mb-2">
+                            @question.QuestionText
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-2">
+
+                            @if (!string.IsNullOrEmpty(question.Topic))
+                            {
+                                <span class="badge bg-info">
+                                    @question.Topic
+                                </span>
+                            }
+
+                            @if (!string.IsNullOrEmpty(question.DifficultyLevel))
+                            {
+                                <span class="badge bg-secondary">
+                                    @question.DifficultyLevel
+                                </span>
+                            }
+
+                        </div>
+
+                        <small class="text-muted d-block mt-2">
+                            Added: @question.CreatedAt.ToString("dd MMM yyyy")
+                        </small>
+
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center py-4">
+                    <h6>No Questions Added Yet</h6>
+                    <p class="text-muted">
+                        Add your first DSA question using the form above.
+                    </p>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

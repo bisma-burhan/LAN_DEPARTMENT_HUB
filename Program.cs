@@ -78,6 +78,11 @@ builder.Services.AddScoped<GradeRepository>();
 builder.Services.AddScoped<AttendanceRepository>();
 builder.Services.AddScoped<QuizRepository>();
 builder.Services.AddScoped<StudentQuizRepository>();
+builder.Services.AddScoped<ResourceRepository>();
+// Module 6 - Questions Repositories
+builder.Services.AddScoped<AcademicQuestionRepository>();
+builder.Services.AddScoped<AcademicAnswerRepository>();
+builder.Services.AddScoped<TeacherQuestionBankRepository>();
 
 
 // ==========================================
