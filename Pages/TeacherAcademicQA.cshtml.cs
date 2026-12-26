@@ -1,9 +1,12 @@
 
 using LAN_Department_Hub.DATA;
 using LAN_Department_Hub.MODELS;
+using LAN_Department_Hub.DSA;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Linq;
+using System.Text.Json;
 
 namespace LAN_Department_Hub.Pages
 {
@@ -26,6 +29,9 @@ namespace LAN_Department_Hub.Pages
         public Dictionary<int, List<AcademicAnswer>> AnswersByQuestion
         { get; set; } = new();
 
+        // Stack history: most recently viewed question first
+        public List<AcademicQuestion> ViewedQuestions { get; set; } = new();
+
         [BindProperty]
         public AcademicAnswer NewAnswer { get; set; } = new();
 
@@ -38,7 +44,44 @@ namespace LAN_Department_Hub.Pages
                 : 0;
         }
 
-        // Load teacher's questions and their answers
+        // Restore Stack from Session
+        private StackDSA<int> GetHistoryStack()
+        {
+            string? json = HttpContext.Session.GetString(
+                "TeacherQAStackHistory");
+
+            List<int> ids = string.IsNullOrEmpty(json)
+                ? new List<int>()
+                : JsonSerializer.Deserialize<List<int>>(json)
+                    ?? new List<int>();
+
+            StackDSA<int> stack = new StackDSA<int>();
+
+            // Restore original Stack order
+            for (int i = ids.Count - 1; i >= 0; i--)
+            {
+                stack.Push(ids[i]);
+            }
+
+            return stack;
+        }
+
+        // Save Stack into Session
+        private void SaveHistoryStack(StackDSA<int> stack)
+        {
+            List<int> ids = new();
+
+            while (!stack.IsEmpty())
+            {
+                ids.Add(stack.Pop());
+            }
+
+            HttpContext.Session.SetString(
+                "TeacherQAStackHistory",
+                JsonSerializer.Serialize(ids));
+        }
+
+        // Load teacher's questions and answers using Queue (FIFO)
         private async Task LoadDataAsync(int teacherId)
         {
             Questions =
@@ -53,6 +96,62 @@ namespace LAN_Department_Hub.Pages
                     await _answerRepository.GetAnswersWithUserNamesAsync(
                         question.AcademicQuestionId);
             }
+
+            // QUEUE: Process unanswered questions first
+            QueueDSA<AcademicQuestion> pendingQueue =
+                new QueueDSA<AcademicQuestion>();
+
+            var pendingQuestions = Questions
+                .Where(q =>
+                    !AnswersByQuestion[q.AcademicQuestionId]
+                        .Any(a => a.UserRole == "Teacher"))
+                .OrderBy(q => q.PostedAt)
+                .ToList();
+
+            foreach (var question in pendingQuestions)
+            {
+                pendingQueue.Enqueue(question);
+            }
+
+            List<AcademicQuestion> fifoQuestions = new();
+
+            while (!pendingQueue.IsEmpty())
+            {
+                AcademicQuestion? question = pendingQueue.Dequeue();
+
+                if (question != null)
+                {
+                    fifoQuestions.Add(question);
+                }
+            }
+
+            var answeredQuestions = Questions
+                .Where(q =>
+                    AnswersByQuestion[q.AcademicQuestionId]
+                        .Any(a => a.UserRole == "Teacher"))
+                .ToList();
+
+            Questions = fifoQuestions
+                .Concat(answeredQuestions)
+                .ToList();
+
+            // STACK: Load recently viewed question history
+            ViewedQuestions.Clear();
+
+            StackDSA<int> historyStack = GetHistoryStack();
+
+            while (!historyStack.IsEmpty())
+            {
+                int questionId = historyStack.Pop();
+
+                var question = Questions.FirstOrDefault(
+                    q => q.AcademicQuestionId == questionId);
+
+                if (question != null)
+                {
+                    ViewedQuestions.Add(question);
+                }
+            }
         }
 
         // Display teacher academic Q&A
@@ -66,6 +165,54 @@ namespace LAN_Department_Hub.Pages
             await LoadDataAsync(teacherId);
 
             return Page();
+        }
+
+        // Add selected question to Stack history
+        public async Task<IActionResult> OnPostViewQuestionAsync(
+            int questionId)
+        {
+            int teacherId = GetTeacherId();
+
+            if (teacherId <= 0)
+                return Forbid();
+
+            var questions =
+                await _questionRepository.GetQuestionsForTeacherAsync(
+                    teacherId);
+
+            bool questionExists = questions.Any(
+                q => q.AcademicQuestionId == questionId);
+
+            if (!questionExists)
+                return NotFound();
+
+            StackDSA<int> historyStack = GetHistoryStack();
+
+            historyStack.Push(questionId);
+
+            SaveHistoryStack(historyStack);
+
+            return RedirectToPage();
+        }
+
+        // Remove latest question from Stack history
+        public IActionResult OnPostBackHistory()
+        {
+            int teacherId = GetTeacherId();
+
+            if (teacherId <= 0)
+                return Forbid();
+
+            StackDSA<int> historyStack = GetHistoryStack();
+
+            if (!historyStack.IsEmpty())
+            {
+                historyStack.Pop();
+            }
+
+            SaveHistoryStack(historyStack);
+
+            return RedirectToPage();
         }
 
         // Submit teacher's answer
@@ -93,7 +240,7 @@ namespace LAN_Department_Hub.Pages
                 return RedirectToPage();
             }
 
-            // Verify question belongs to this teacher's assigned course
+            // Verify question belongs to teacher's assigned course
             Questions =
                 await _questionRepository.GetQuestionsForTeacherAsync(
                     teacherId);

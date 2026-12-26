@@ -28,6 +28,46 @@
         </div>
     }
 
+    <!-- STACK HISTORY SECTION -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h5 class="text-primary">
+                📚 Recently Viewed Questions (Stack)
+            </h5>
+
+            <p class="text-muted small">
+                Stack follows LIFO (Last In, First Out).
+                The most recently viewed question appears first.
+            </p>
+
+            @if (Model.ViewedQuestions.Count > 0)
+            {
+                <ol>
+                    @foreach (var viewed in Model.ViewedQuestions)
+                    {
+                        <li class="mb-2">
+                            <strong>@viewed.QuestionTitle</strong>
+                        </li>
+                    }
+                </ol>
+
+                <form method="post" asp-page-handler="BackHistory">
+                    <button type="submit" class="btn btn-outline-primary btn-sm">
+                        ↩ Back History (Pop)
+                    </button>
+                </form>
+            }
+            else
+            {
+                <p class="text-muted mb-0">
+                    No questions viewed yet. Select a question below.
+                </p>
+            }
+
+        </div>
+    </div>
+
     <h4 class="mb-3">Student Questions</h4>
 
     @if (Model.Questions.Count == 0)
@@ -58,6 +98,21 @@
                         <strong>Posted:</strong>
                         @question.PostedAt.ToString("dd MMM yyyy")
                     </div>
+
+                    <!-- STACK PUSH BUTTON -->
+                    <form method="post" asp-page-handler="ViewQuestion"
+                          class="mb-3">
+
+                        <input type="hidden"
+                               name="questionId"
+                               value="@question.AcademicQuestionId" />
+
+                        <button type="submit"
+                                class="btn btn-outline-primary btn-sm">
+                            👁 View / Add to Stack History (Push)
+                        </button>
+
+                    </form>
 
                     <hr />
 

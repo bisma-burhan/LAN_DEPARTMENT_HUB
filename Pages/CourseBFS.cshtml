@@ -1,0 +1,409 @@
+﻿@page
+@model LAN_Department_Hub.Pages.CourseBFSModel
+
+@{
+    ViewData["Title"] = "Course Exploration";
+}
+
+<style>
+    .exploration-card {
+        border: none;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .exploration-heading,
+    .result-heading {
+        color: #247F6B;
+        font-weight: 700;
+    }
+
+    .algorithm-label {
+        color: #344B45;
+        font-weight: 600;
+    }
+
+    .start-course {
+        color: #247F6B;
+        font-weight: 700;
+    }
+
+    .start-button {
+        background: #27866F;
+        border: none;
+        color: white;
+        padding: 10px 22px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+        .start-button:hover {
+            background: #1D6D59;
+            color: white;
+        }
+
+    /* BFS LEVEL DESIGN */
+    .bfs-level-box {
+        background: #F0F8F5;
+        border: 1px solid #CDE5DB;
+        border-left: 5px solid #27866F;
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 14px;
+    }
+
+    .level-title {
+        color: #247F6B;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .bfs-node {
+        display: inline-block;
+        background: #27866F;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 8px;
+        margin: 5px;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    /* DFS DESIGN */
+    .dfs-node {
+        display: inline-block;
+        background: #376E5C;
+        color: white;
+        padding: 10px 14px;
+        border-radius: 8px;
+        margin: 5px 3px;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .traversal-arrow {
+        color: #27866F;
+        font-weight: bold;
+        margin: 0 3px;
+    }
+
+    /* STACK EXPLANATION */
+    .stack-panel {
+        background: #F0F8F5;
+        border: 1px solid #CDE5DB;
+        border-radius: 12px;
+        padding: 18px;
+        margin-top: 20px;
+    }
+
+    .stack-item {
+        background: #376E5C;
+        color: white;
+        padding: 10px;
+        margin: 5px auto;
+        border-radius: 7px;
+        text-align: center;
+        max-width: 220px;
+        font-weight: 600;
+    }
+
+    .stack-top {
+        border: 2px dashed #27866F;
+        padding: 8px;
+        border-radius: 8px;
+        text-align: center;
+        color: #247F6B;
+        font-weight: 700;
+        max-width: 250px;
+        margin: 10px auto;
+    }
+
+    .info-text {
+        color: #52665F;
+        font-size: 14px;
+    }
+
+    .traversal-section {
+        margin-top: 22px;
+    }
+</style>
+
+<div class="container mt-4 mb-5">
+
+    <div class="card shadow-sm exploration-card">
+
+        <div class="card-body p-4">
+
+            <h2 class="mb-3 exploration-heading">
+                🔍 Course Exploration (BFS & DFS)
+            </h2>
+
+            <p class="text-muted">
+                Explore connected courses using graph traversal
+                algorithms: Breadth First Search and Depth First Search.
+            </p>
+
+            <form method="get">
+
+                <div class="mb-3">
+                    <label class="form-label algorithm-label">
+                        Select Starting Course
+                    </label>
+
+                    <select name="startCourseId"
+                            class="form-select"
+                            required>
+
+                        <option value="">-- Select Course --</option>
+
+                        @foreach (var course in Model.Courses)
+                        {
+                            <option value="@course.BatchCourseId"
+                                    selected="@(Model.SelectedCourseId == course.BatchCourseId)">
+                                @course.CourseCode - @course.CourseName
+                            </option>
+                        }
+
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label algorithm-label">
+                        Select DSA Algorithm
+                    </label>
+
+                    <select name="algorithm" class="form-select">
+
+                        <option value="BFS"
+                                selected="@(Model.SelectedAlgorithm == "BFS")">
+                            BFS - Breadth First Search (Queue)
+                        </option>
+
+                        <option value="DFS"
+                                selected="@(Model.SelectedAlgorithm == "DFS")">
+                            DFS - Depth First Search (Stack)
+                        </option>
+
+                    </select>
+                </div>
+
+                <button type="submit" class="btn start-button">
+                    Start Traversal →
+                </button>
+
+            </form>
+
+            @if (Model.SelectedCourseId.HasValue)
+            {
+                <hr class="my-4" />
+
+                <h4 class="result-heading">
+                    @Model.SelectedAlgorithm Traversal Result
+                </h4>
+
+                <p>
+                    Starting Course:
+                    <strong class="start-course">
+                        @Model.SelectedCourseName
+                    </strong>
+                </p>
+
+                <!-- BFS RESULTS -->
+                @if (Model.SelectedAlgorithm == "BFS")
+                {
+                    <div class="traversal-section">
+
+                        <h5 class="result-heading">
+                            🌿 BFS - Level by Level Exploration
+                        </h5>
+
+                        <p class="info-text">
+                            BFS uses a Queue (FIFO). It visits the starting
+                            course first, then explores its connected courses
+                            level by level.
+                        </p>
+
+                        @if (Model.BFSLevels.Any())
+                        {
+                            @for (int i = 0; i < Model.BFSLevels.Count; i++)
+                            {
+                                <div class="bfs-level-box">
+
+                                    <div class="level-title">
+                                        Level @i
+                                    </div>
+
+                                    <div>
+                                        @foreach (var courseId in Model.BFSLevels[i])
+                                        {
+                                            var course = Model.Courses.FirstOrDefault(
+                                                c => c.BatchCourseId == courseId);
+
+                                            @if (course != null)
+                                            {
+                                                <span class="bfs-node">
+                                                    @course.CourseCode - @course.CourseName
+                                                </span>
+                                            }
+                                        }
+                                    </div>
+
+                                </div>
+                            }
+
+                            <div class="stack-panel">
+
+                                <h6 class="result-heading">
+                                    Queue Working (FIFO)
+                                </h6>
+
+                                <p class="info-text">
+                                    1. Enqueue: Add a connected course at the rear
+                                    of the queue.
+                                </p>
+
+                                <p class="info-text">
+                                    2. Dequeue: Remove and visit the course
+                                    at the front.
+                                </p>
+
+                                <p class="info-text mb-0">
+                                    3. Repeat until the queue becomes empty.
+                                </p>
+
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning">
+                                No connected courses found.
+                                Please add course connections first.
+                            </div>
+                        }
+
+                    </div>
+                }
+                else
+                {
+                    <!-- DFS RESULTS -->
+                    <div class="traversal-section">
+
+                        <h5 class="result-heading">
+                            🌳 DFS - Depth First Exploration
+                        </h5>
+
+                        <p class="info-text">
+                            DFS uses a Stack (LIFO). It explores one path
+                            deeply before returning to explore another path.
+                        </p>
+
+                        @if (Model.DFSTraversalResult.Any())
+                        {
+                            <div class="bfs-level-box">
+
+                                <h6 class="result-heading">
+                                    DFS Traversal Path
+                                </h6>
+
+                                <div class="mt-3">
+
+                                    @for (int i = 0; i < Model.DFSTraversalResult.Count; i++)
+                                    {
+                                        var course = Model.Courses.FirstOrDefault(
+                                            c => c.BatchCourseId == Model.DFSTraversalResult[i]);
+
+                                        @if (course != null)
+                                        {
+                                            <span class="dfs-node">
+                                                @(i + 1). @course.CourseName
+                                            </span>
+
+                                            @if (i < Model.DFSTraversalResult.Count - 1)
+                                            {
+                                                <span class="traversal-arrow">→</span>
+                                            }
+                                        }
+                                    }
+
+                                </div>
+
+                            </div>
+
+                            <!-- STACK VISUALIZATION -->
+                            <div class="stack-panel">
+
+                                <h5 class="result-heading">
+                                    📚 How Stack Works in DFS
+                                </h5>
+
+                                <p class="info-text">
+                                    Stack follows LIFO (Last In, First Out).
+                                    The most recently pushed course is popped first.
+                                </p>
+
+                                <div class="stack-top">
+                                    TOP OF STACK
+                                </div>
+
+                                <div class="stack-item">
+                                    Latest Pushed Course
+                                </div>
+
+                                <div class="stack-item">
+                                    Previously Pushed Course
+                                </div>
+
+                                <div class="stack-item">
+                                    Earlier Pushed Course
+                                </div>
+
+                                <div class="stack-top">
+                                    BOTTOM OF STACK
+                                </div>
+
+                                <hr />
+
+                                <h6 class="result-heading">
+                                    Stack Operations
+                                </h6>
+
+                                <p class="info-text">
+                                    <strong>Push:</strong>
+                                    Add a newly discovered course to the top
+                                    of the stack.
+                                </p>
+
+                                <p class="info-text">
+                                    <strong>Pop:</strong>
+                                    Remove the top course and visit it.
+                                </p>
+
+                                <p class="info-text mb-0">
+                                    <strong>Peek:</strong>
+                                    View the top course without removing it.
+                                </p>
+
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning">
+                                No connected courses found.
+                                Please add course connections first.
+                            </div>
+                        }
+
+                    </div>
+                }
+            }
+
+            @if (!Model.Courses.Any())
+            {
+                <div class="alert alert-warning mt-3">
+                    No courses are currently available for your account.
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

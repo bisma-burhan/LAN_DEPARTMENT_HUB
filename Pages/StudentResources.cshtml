@@ -58,11 +58,54 @@
     <div class="resource-card">
 
         <h4 class="mb-4">Available Course Materials</h4>
+        <!-- BINARY SEARCH -->
+        <form method="get" class="mb-4">
+
+            <label class="form-label fw-bold">
+                Search Resource by Title
+            </label>
+
+            <div class="input-group">
+
+                <input type="text"
+                       name="searchTitle"
+                       value="@Model.SearchTitle"
+                       class="form-control"
+                       placeholder="Enter exact resource title..." />
+
+                <button type="submit" class="btn btn-success">
+                    🔍 Search
+                </button>
+
+                <a asp-page="/StudentResources"
+                   class="btn btn-secondary">
+                    Reset
+                </a>
+
+            </div>
+
+            <small class="text-muted">
+                Binary Search is used to find resources by their exact title.
+            </small>
+
+        </form>
 
         @if (Model.Resources.Count == 0)
         {
             <div class="alert alert-info">
-                No learning resources are available for your enrolled courses yet.
+                @if (!string.IsNullOrWhiteSpace(Model.SearchTitle))
+                {
+                    <span>
+                        No resource found with title:
+                        <strong>@Model.SearchTitle</strong>
+                    </span>
+                }
+                else
+                {
+                    <span>
+                        No learning resources are available for your enrolled courses yet.
+                    </span>
+                }
             </div>
         }
         else

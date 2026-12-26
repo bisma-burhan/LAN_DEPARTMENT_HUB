@@ -11,6 +11,16 @@ var builder = WebApplication.CreateBuilder(args);
 // ==========================================
 builder.Services.AddRazorPages();
 
+// Stack DSA - Session storage for question history
+builder.Services.AddDistributedMemoryCache();
+
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
 // ==========================================
 // 2. AUTHENTICATION
 // ==========================================
@@ -60,6 +70,7 @@ builder.Services.AddScoped<TeacherRepository>();
 builder.Services.AddScoped<TeacherService>();
 
 builder.Services.AddScoped<TeacherCourseRepository>();
+builder.Services.AddScoped<CourseConnectionRepository>();
 builder.Services.AddScoped<TeacherCourseService>();
 
 // ==========================================
@@ -102,6 +113,8 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseRouting();
+
+app.UseSession();
 
 app.UseAuthentication();
 

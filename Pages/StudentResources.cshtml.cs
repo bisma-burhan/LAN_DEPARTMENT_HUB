@@ -5,6 +5,10 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using LAN_Department_Hub.DSA;
+using System.Linq;
+
+
 
 namespace LAN_Department_Hub.Pages
 {
@@ -23,6 +27,7 @@ namespace LAN_Department_Hub.Pages
         }
 
         public List<Resource> Resources { get; set; } = new();
+        public string? SearchTitle { get; set; }
 
         private int GetStudentId()
         {
@@ -34,7 +39,7 @@ namespace LAN_Department_Hub.Pages
         }
 
         // LOAD STUDENT RESOURCES
-        public async Task<IActionResult> OnGetAsync()
+        public async Task<IActionResult> OnGetAsync(string? searchTitle)
         {
             int studentId = GetStudentId();
 
@@ -44,9 +49,34 @@ namespace LAN_Department_Hub.Pages
             Resources =
                 await _resourceRepository.GetResourcesForStudentAsync(studentId);
 
+            // Sort resources alphabetically for Binary Search
+            Resources = Resources
+                .OrderBy(r => r.Title, StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            SearchTitle = searchTitle;
+
+            // Apply Binary Search when a title is entered
+            if (!string.IsNullOrWhiteSpace(SearchTitle))
+            {
+                int index = BinarySearch.SearchResourceByTitle(
+                    Resources, SearchTitle.Trim());
+
+                if (index >= 0)
+                {
+                    Resources = new List<Resource>
+            {
+                Resources[index]
+            };
+                }
+                else
+                {
+                    Resources = new List<Resource>();
+                }
+            }
+
             return Page();
         }
-
         // DOWNLOAD STUDENT RESOURCE
         public async Task<IActionResult> OnGetDownloadAsync(int id)
         {
